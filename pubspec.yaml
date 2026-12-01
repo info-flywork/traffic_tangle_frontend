@@ -49,9 +49,18 @@ dev_dependencies:
   json_serializable: ^6.14.1
   very_good_analysis: ^10.3.0
   flutter_gen_runner: ^5.15.0
+  flutter_launcher_icons: ^0.14.4
   bloc_test: ^10.0.0
   mocktail: ^1.0.5
   drift_dev: ^2.34.0
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/branding/app_icon.png
+  adaptive_icon_background: "#98B6FC"
+  adaptive_icon_foreground: assets/branding/app_icon.png
+  remove_alpha_ios: true
 
 flutter:
   uses-material-design: true
