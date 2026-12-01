@@ -1,0 +1,17 @@
+<svg width="52" height="24" viewBox="0 0 52 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_i_11_92)">
+<path d="M52 14C52 19.5228 47.5228 24 42 24L10 24C4.47715 24 0 19.5228 0 14V4C0 1.79086 1.79086 0 4 0L48 0C50.2091 0 52 1.79086 52 4V14Z" fill="#2F7BEA"/>
+<path d="M26 16.6667C25.3872 16.6667 24.7804 16.546 24.2142 16.3115C23.648 16.0769 23.1335 15.7332 22.7002 15.2999C22.2668 14.8665 21.9231 14.3521 21.6886 13.7859C21.4541 13.2197 21.3334 12.6129 21.3334 12C21.3334 11.3872 21.4541 10.7804 21.6886 10.2142C21.9231 9.64798 22.2668 9.13353 22.7002 8.70019C23.1335 8.26685 23.648 7.9231 24.2142 7.68858C24.7804 7.45406 25.3872 7.33335 26 7.33335C26.6129 7.33335 27.2197 7.45406 27.7859 7.68858C28.3521 7.9231 28.8665 8.26685 29.2999 8.70019C29.7332 9.13353 30.0769 9.64798 30.3115 10.2142C30.546 10.7804 30.6667 11.3872 30.6667 12C30.6667 12.6129 30.546 13.2197 30.3115 13.7859C30.0769 14.3521 29.7332 14.8665 29.2999 15.2999C28.8665 15.7332 28.3521 16.0769 27.7859 16.3115C27.2197 16.546 26.6129 16.6667 26 16.6667Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_i_11_92" x="0" y="0" width="52" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-3"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_11_92"/>
+</filter>
+</defs>
+</svg>

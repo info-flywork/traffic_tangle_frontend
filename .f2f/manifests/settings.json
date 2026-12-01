@@ -1,0 +1,49 @@
+{
+  "screen": "settings",
+  "dir": "settings",
+  "view": "SettingsView",
+  "bloc": "SettingsBloc",
+  "startEvent": "SettingsStarted",
+  "route": {
+    "name": "settings",
+    "path": "/settings"
+  },
+  "di": [
+    {
+      "type": "lazySingleton",
+      "class": "SettingsRepository",
+      "import": "lib/data/repository/settings_repository.dart",
+      "deps": 1
+    },
+    {
+      "type": "factory",
+      "class": "SettingsBloc",
+      "import": "lib/presentation/settings/bloc/settings_bloc.dart",
+      "deps": 1
+    }
+  ],
+  "strings": {
+    "en": {
+      "settings": {
+        "title": "Ayarlar",
+        "section_audio_title": "Ses ve oyun",
+        "sound_effects_label": "Ses efektleri",
+        "music_label": "Müzik",
+        "vibration_label": "Titreşim",
+        "language_label": "Dil",
+        "language_value": "Türkçe",
+        "version_label": "Sürüm 1.0.0",
+        "privacy_support_label": "Gizlilik ve destek",
+        "back_label": "Geri",
+        "version_format": "Sürüm {}"
+      }
+    }
+  },
+  "assumptions": [
+    "Gizlilik bağlantısı StringConstants.privacyUrl (PRIVACY_URL ile değişir; varsayılan yer tutucu https://example.com/privacy — yayın öncesi gerçek URL verilmeli)",
+    "Dil satırı: uygulamada tek dil var; dokunuş cihazın uygulama ayarlarını açar (app_settings)",
+    "Sürüm satırı package_info_plus'tan 'Sürüm {}' biçimiyle; sürüm okunamazsa gizlenir",
+    "Açılış mock'u yok: ayarlar SharedPreferences'ta (SettingsRepository), ağ ucu yok"
+  ],
+  "mocks": []
+}

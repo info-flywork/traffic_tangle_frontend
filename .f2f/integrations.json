@@ -1,0 +1,56 @@
+{
+  "package": "traffic_tangle",
+  "files": [
+    "lib/core/auth/auth_gateway.dart",
+    "lib/core/auth/mock_auth_gateway.dart",
+    "lib/core/integrations/integration_config.dart",
+    "lib/core/integrations/integrations.dart",
+    "lib/core/network/interceptors/firebase_token_interceptor.dart",
+    "lib/core/notifications/local_notification_service.dart",
+    "lib/core/purchases/purchase_service.dart",
+    "lib/core/purchases/revenuecat_purchase_service.dart",
+    "lib/core/push/push_service.dart",
+    "lib/core/session/session_manager.dart",
+    "lib/data/model/auth/sync_result.dart",
+    "lib/data/model/billing/entitlements.dart",
+    "test/core/integrations_test.dart",
+    "lib/core/auth/device_auth_gateway.dart",
+    "test/core/device_auth_gateway_test.dart"
+  ],
+  "apiUrl": "https://traffictangle.fly-work.com",
+  "realApiDefault": true,
+  "mockRoutes": [
+    "POST /auth/sync",
+    "GET /me/entitlements",
+    "POST /billing/sync",
+    "POST /auth/device",
+    "POST /auth/refresh"
+  ],
+  "androidPostNotifications": true,
+  "localHttp": {
+    "ios": true,
+    "android": true
+  },
+  "devPort": 3101,
+  "androidDesugaring": true,
+  "deps": [
+    "crypto:^3.0.7",
+    "purchases_flutter:^10.16.0",
+    "purchases_ui_flutter:^10.16.0",
+    "flutter_local_notifications:^22.3.2",
+    "timezone:^0.11.2",
+    "flutter_timezone:^5.1.1"
+  ],
+  "auth": "device",
+  "config": {
+    "RC_APPLE_KEY": true,
+    "RC_GOOGLE_KEY": true
+  },
+  "entitlement": "premium",
+  "ios": {
+    "googleUrlScheme": false,
+    "entitlements": false,
+    "backgroundPush": false,
+    "deploymentTarget": true
+  }
+}

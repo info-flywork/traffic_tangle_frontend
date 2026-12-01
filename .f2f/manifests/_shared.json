@@ -1,0 +1,36 @@
+{
+  "screen": "_shared",
+  "dir": "_shared",
+  "view": "-",
+  "bloc": "-",
+  "route": {"name": "-", "path": "-"},
+  "di": [],
+  "strings": {
+    "en": {
+      "common": {"close": "Close"},
+      "dialogs": {
+        "level_locked_title": "Level {level} is locked",
+        "level_locked_body": "Levels unlock in order. Finish Level {required} first.",
+        "level_locked_play": "Play Level {required}",
+        "level_locked_ok": "OK",
+        "stars_missing_title": "{missing} levels to go",
+        "stars_missing_body": "{building} needs {required} levels, you have {current}. Play levels to keep going.",
+        "stars_missing_play": "Play a level",
+        "stars_missing_cancel": "Not now"
+      }
+    },
+    "tr": {
+      "common": {"close": "Kapat"},
+      "dialogs": {
+        "level_locked_title": "Bölüm {level} kilitli",
+        "level_locked_body": "Bölümler sırayla açılır. Önce Bölüm {required_acc} bitir.",
+        "level_locked_play": "Bölüm {required_acc} oyna",
+        "level_locked_ok": "Tamam",
+        "stars_missing_title": "{missing} bölüm eksik",
+        "stars_missing_body": "{building} için {required} bölüm gerekiyor, sende {current} var. Bölüm oynayarak ilerle.",
+        "stars_missing_play": "Bölüm oyna",
+        "stars_missing_cancel": "Vazgeç"
+      }
+    }
+  }
+}

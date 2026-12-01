@@ -1,0 +1,5 @@
+tags:
+  golden:
+    description: Figma referansıyla karşılaştırılan golden ekran görüntüleri (G5)
+  flow:
+    description: Uygulama akış testleri — dokunma ve navigasyon zinciri (G6, f2f-flow-qa)

@@ -1,0 +1,20 @@
+# Figma ince ayrıntıları — puzzle_50
+- 'img/bg-game' 430×1044: görsel FILL → BoxFit.cover
+- 'img/clock' 22×22: görsel FIT → BoxFit.contain
+- 'img/car-red-2' 76×34: görsel FIT → BoxFit.contain
+- 'img/car-blue-2' 34×76: görsel FIT → BoxFit.contain
+- 'img/car-green-2' 34×76: görsel FIT → BoxFit.contain
+- 'img/car-red-2' 34×76: görsel FIT → BoxFit.contain
+- 'img/car-blue-2' 76×34: görsel FIT → BoxFit.contain
+- 'img/car-green-2' 76×34: görsel FIT → BoxFit.contain
+- 'Gate Red left': -90.0° döndürülmüş — gerçek boyut 52×24 (dış kutu 24×52 değil), üst öğede (8.0, 203.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Gate Yellow right': +90.0° döndürülmüş — gerçek boyut 52×24 (dış kutu 24×52 değil), üst öğede (388.0, 235.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Gate Green bottom': -180.0° döndürülmüş — gerçek boyut 52×24, üst öğede (245.0, 388.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Car Blue 3 V': +90.0° döndürülmüş — gerçek boyut 80×38 (dış kutu 38×80 değil), üst öğede (154.0, 33.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Car Green 2 V': +90.0° döndürülmüş — gerçek boyut 80×38 (dış kutu 38×80 değil), üst öğede (283.0, 35.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Car Red 2 V': +90.0° döndürülmüş — gerçek boyut 80×38 (dış kutu 38×80 değil), üst öğede (323.0, 74.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Car Blue 2 V': +90.0° döndürülmüş — gerçek boyut 80×38 (dış kutu 38×80 değil), üst öğede (194.0, 161.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Car Red 2 V': +90.0° döndürülmüş — gerçek boyut 80×38 (dış kutu 38×80 değil), üst öğede (112.0, 118.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Fill': linear gradyan soldan sağa, duraklar: 0.00 #4DBF4D, 1.00 #FACC33
+- 'ColorPicker': 4 öğe sabit 40 px genişlikte (içeriğe göre daralmaz)
+- 'ToolBar': 4 öğe alanı eşit paylaşır (her biri Expanded, ~92 px) — içeriğe göre daralmaz / genişlemez

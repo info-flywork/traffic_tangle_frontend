@@ -1,0 +1,139 @@
+{
+  "runId": "2026-11-26T06:15:40.765Z",
+  "mode": "backend",
+  "project": "/home/f2f/data/jobs/81191f67b8b0/project",
+  "fileKey": "backend",
+  "createdAt": "2026-11-26T06:15:40.765Z",
+  "steps": [
+    {
+      "id": "backend:contract",
+      "status": "done",
+      "startedAt": "2026-11-26T06:15:40.766Z",
+      "durationMs": 154,
+      "costUsd": 0,
+      "finishedAt": "2026-11-26T06:15:40.921Z"
+    },
+    {
+      "id": "backend:scaffold",
+      "status": "done",
+      "startedAt": "2026-11-26T06:15:40.921Z",
+      "durationMs": 218,
+      "costUsd": 0,
+      "finishedAt": "2026-11-26T06:15:41.140Z"
+    },
+    {
+      "id": "backend:design",
+      "status": "done",
+      "startedAt": "2026-11-26T06:36:34.347Z",
+      "note": "f2f-api-designer başarısız: Failed to authenticate: OAuth token revoked. Please log in again or contact your administrator.",
+      "finishedAt": "2026-11-26T06:40:53.926Z",
+      "durationMs": 259579,
+      "costUsd": 1.7480053999999998
+    },
+    {
+      "id": "backend:build:game",
+      "status": "done",
+      "startedAt": "2026-11-26T06:40:53.928Z",
+      "durationMs": 332820,
+      "costUsd": 1.6839217999999998,
+      "finishedAt": "2026-11-26T06:46:26.752Z"
+    },
+    {
+      "id": "backend:gates",
+      "status": "done",
+      "startedAt": "2026-11-26T06:46:26.753Z",
+      "durationMs": 220591,
+      "costUsd": 0.22586920000000005,
+      "finishedAt": "2026-11-26T06:50:07.345Z"
+    },
+    {
+      "id": "backend:docs",
+      "status": "done",
+      "startedAt": "2026-11-26T06:50:07.345Z",
+      "durationMs": 66,
+      "costUsd": 0,
+      "finishedAt": "2026-11-26T06:50:07.412Z"
+    },
+    {
+      "id": "provision",
+      "status": "done",
+      "startedAt": "2026-11-26T06:50:07.413Z",
+      "durationMs": 24184,
+      "costUsd": 0,
+      "finishedAt": "2026-11-26T06:50:31.598Z"
+    },
+    {
+      "id": "flutter:integrations",
+      "status": "done",
+      "startedAt": "2026-11-26T06:50:31.599Z",
+      "durationMs": 135471,
+      "costUsd": 0,
+      "finishedAt": "2026-11-26T06:52:47.070Z"
+    },
+    {
+      "id": "flutter:bind",
+      "status": "done",
+      "startedAt": "2026-11-26T06:52:47.071Z",
+      "durationMs": 772962,
+      "costUsd": 3.5321363999999997,
+      "finishedAt": "2026-11-26T07:05:40.036Z"
+    },
+    {
+      "id": "flutter:coverage",
+      "status": "done",
+      "startedAt": "2026-11-26T07:05:40.037Z",
+      "durationMs": 80014,
+      "costUsd": 0.5234684000000001,
+      "finishedAt": "2026-11-26T07:07:00.051Z"
+    },
+    {
+      "id": "flutter:gates",
+      "status": "done",
+      "startedAt": "2026-11-26T07:07:00.055Z",
+      "durationMs": 91444,
+      "costUsd": 0,
+      "finishedAt": "2026-11-26T07:08:31.499Z"
+    },
+    {
+      "id": "flutter:e2e",
+      "status": "done",
+      "startedAt": "2026-11-26T07:08:31.501Z",
+      "durationMs": 448103,
+      "costUsd": 2.6719871,
+      "finishedAt": "2026-11-26T07:15:59.604Z"
+    },
+    {
+      "id": "flutter:e2e-gates",
+      "status": "done",
+      "startedAt": "2026-11-26T07:15:59.605Z",
+      "durationMs": 94664,
+      "costUsd": 0,
+      "finishedAt": "2026-11-26T07:17:34.269Z"
+    },
+    {
+      "id": "backend:e2e-gates",
+      "status": "done",
+      "startedAt": "2026-11-26T07:17:34.270Z",
+      "durationMs": 43023,
+      "costUsd": 0,
+      "finishedAt": "2026-11-26T07:18:17.293Z"
+    },
+    {
+      "id": "flutter:release",
+      "status": "done",
+      "startedAt": "2026-11-26T07:18:17.295Z",
+      "durationMs": 187,
+      "costUsd": 0,
+      "finishedAt": "2026-11-26T07:18:17.482Z"
+    },
+    {
+      "id": "flutter:commit",
+      "status": "done",
+      "startedAt": "2026-11-26T07:18:17.483Z",
+      "durationMs": 1,
+      "costUsd": 0,
+      "finishedAt": "2026-11-26T07:18:17.484Z"
+    }
+  ],
+  "totalCostUsd": 10.3854
+}

@@ -1,0 +1,87 @@
+{
+  "colors": {
+    "color_black_a8": "#14000000",
+    "color_blue_100": "#ECEEF1",
+    "color_blue_200": "#9FD3F2",
+    "color_blue_200_2": "#C9CED6",
+    "color_blue_400": "#2F7BEA",
+    "color_blue_400_2": "#3380F2",
+    "color_blue_500": "#2666E5",
+    "color_border": "#E6CFA0",
+    "color_green_500": "#4DBF4D",
+    "color_green_500_2": "#40BF4D",
+    "color_orange_200": "#E5DBC7",
+    "color_orange_300": "#CCB28C",
+    "color_orange_400_a60": "#99D9AD59",
+    "color_orange_600": "#7A5A3F",
+    "color_orange_800": "#4A2C17",
+    "color_orange_800_a18": "#2E4A2C17",
+    "color_orange_800_a25": "#404A2C17",
+    "color_red_500": "#E33333",
+    "color_text_primary": "#FFFFFF",
+    "color_yellow_100": "#FFF6E3",
+    "color_yellow_100_2": "#FFF7E5",
+    "color_yellow_100_3": "#FCF5E5",
+    "color_yellow_200": "#E5CFA1",
+    "color_yellow_200_2": "#FAE3A8",
+    "color_yellow_400": "#FACC33",
+    "color_yellow_400_2": "#FACC26",
+    "color_yellow_400_3": "#FFCC33",
+    "color_yellow_400_a70": "#B2FFCC33"
+  },
+  "textStyles": {
+    "body15Bold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 15,
+      "fontWeight": 700,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "body15ExtraBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 15,
+      "fontWeight": 800,
+      "lineHeight": 15.75,
+      "letterSpacing": 0
+    },
+    "body16ExtraBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 16,
+      "fontWeight": 800,
+      "lineHeight": 16.8,
+      "letterSpacing": 0
+    },
+    "body17SemiBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 17,
+      "fontWeight": 600,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "display40ExtraBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 40,
+      "fontWeight": 800,
+      "lineHeight": 44,
+      "letterSpacing": 0
+    },
+    "title22ExtraBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 22,
+      "fontWeight": 800,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    }
+  },
+  "fonts": [
+    {
+      "family": "Baloo 2",
+      "weights": [
+        600,
+        700,
+        800
+      ]
+    }
+  ],
+  "defaultFontFamily": "Baloo 2"
+}

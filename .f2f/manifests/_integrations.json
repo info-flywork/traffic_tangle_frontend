@@ -1,0 +1,79 @@
+{
+  "screen": "_integrations",
+  "dir": "_integrations",
+  "view": "-",
+  "bloc": "-",
+  "route": {
+    "name": "-",
+    "path": "-"
+  },
+  "di": [],
+  "strings": {},
+  "mocks": [
+    {
+      "method": "POST",
+      "path": "/auth/sync",
+      "file": "assets/mock/auth_sync.json"
+    },
+    {
+      "method": "GET",
+      "path": "/me/entitlements",
+      "file": "assets/mock/entitlements.json"
+    },
+    {
+      "method": "POST",
+      "path": "/billing/sync",
+      "file": "assets/mock/entitlements.json"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/device",
+      "file": "assets/mock/auth_device.json"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/refresh",
+      "file": "assets/mock/auth_refresh.json"
+    },
+    {
+      "method": "GET",
+      "path": "/me/bootstrap",
+      "file": "assets/mock/me_bootstrap.json"
+    },
+    {
+      "method": "GET",
+      "path": "/me/progress",
+      "file": "assets/mock/me_progress.json"
+    },
+    {
+      "method": "PATCH",
+      "path": "/me/progress",
+      "file": "assets/mock/me_progress.json"
+    },
+    {
+      "method": "POST",
+      "path": "/levels/:number/complete",
+      "file": "assets/mock/level_complete.json"
+    },
+    {
+      "method": "POST",
+      "path": "/wallet/spend",
+      "file": "assets/mock/wallet_spend.json"
+    },
+    {
+      "method": "POST",
+      "path": "/boosters/:type/use",
+      "file": "assets/mock/booster_use.json"
+    },
+    {
+      "method": "GET",
+      "path": "/city/next-building",
+      "file": "assets/mock/city_next_building.json"
+    },
+    {
+      "method": "POST",
+      "path": "/buildings/:id/renew",
+      "file": "assets/mock/building_renew.json"
+    }
+  ]
+}

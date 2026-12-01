@@ -1,0 +1,58 @@
+{
+  "fileKey": "Q34mUGz95bmtk4plIw2h7C",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "themes": {
+    "dark": false,
+    "source": [],
+    "pairs": [],
+    "darkOnly": [],
+    "candidates": [],
+    "variants": []
+  },
+  "formFactors": {
+    "phone": [
+      "129:2005",
+      "11:8",
+      "21:424",
+      "24:1250",
+      "24:1453",
+      "13:345",
+      "24:1595",
+      "24:1640",
+      "24:1707",
+      "94:2057",
+      "21:595",
+      "21:744",
+      "21:893",
+      "34:1505",
+      "34:1665",
+      "34:1829",
+      "38:1831",
+      "40:2165",
+      "109:2181",
+      "13:391",
+      "22:841",
+      "22:888",
+      "22:932",
+      "22:982",
+      "22:1118",
+      "11:352",
+      "11:155",
+      "22:1288"
+    ],
+    "tablet": [],
+    "orientation": "portrait",
+    "phoneDesignWidths": [
+      430
+    ],
+    "tabletStrategy": "centered-phone-layout"
+  },
+  "prototype": {
+    "navigations": [],
+    "elementAnimations": [],
+    "hasPrototype": false
+  }
+}

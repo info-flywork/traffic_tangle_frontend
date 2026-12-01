@@ -1,0 +1,18 @@
+{
+  "manual": [
+    "RevenueCat → Android uygulaması: Google Play servis hesabı JSON'unu ekle (formda verilmedi)",
+    "App Store Connect'te ürünleri aç: traffictangle_premium_monthly, traffictangle_premium_yearly (formda App Store Connect API anahtarı verilirse otomatik)",
+    "Google Play Console'da ürünleri aç: traffictangle_premium_monthly:monthly, traffictangle_premium_yearly:yearly (abonelik:temel plan)",
+    "RevenueCat → Paywalls: varsayılan offering için paywall tasarla (yoksa SDK paketleri listeleyen varsayılan paywall'ı gösterir)"
+  ],
+  "cdn": {
+    "folder": "traffic-tangle/",
+    "url": "https://agentsforf2f.b-cdn.net/traffic-tangle/"
+  },
+  "revenueCat": {
+    "projectId": "proj356b9e2a",
+    "products": 4,
+    "keptCatalog": false,
+    "createdInStore": []
+  }
+}

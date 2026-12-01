@@ -1,0 +1,36 @@
+{
+  "locale": "en",
+  "scores": {
+    "en": 0.0
+  },
+  "screens": {
+    "building_next": "en",
+    "building_renewed": "en",
+    "city_home": "en",
+    "door_locked": "en",
+    "final_200": "en",
+    "frozen_blockers": "en",
+    "game_board": "en",
+    "gate_opened": "en",
+    "hint_highlight": "en",
+    "hint_no_coin": "en",
+    "hint_none": "en",
+    "level_complete": "en",
+    "level_intro": "en",
+    "low_moves": "en",
+    "out_of_moves": "en",
+    "paused": "en",
+    "puzzle_50": "en",
+    "puzzle_alt": "en",
+    "reset_confirm": "en",
+    "resume_board": "en",
+    "screen_01_01_splash_typewriter": "en",
+    "section_locked": "en",
+    "section_select": "en",
+    "settings": "en",
+    "stars_missing": "en",
+    "tutorial": "en",
+    "world_complete": "en",
+    "wrong_color": "en"
+  }
+}

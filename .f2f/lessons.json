@@ -1,0 +1,32 @@
+[
+  {
+    "agent": "f2f-golden",
+    "lesson": "Golden fixture'ı Figma karesinin GÖRÜNEN durumunu taşımalı (sayaç, hedef sayısı, tahta yerleşimi, bölüm numarası); fixture'ı kodun varsayılan değerinde bırakma. Fixture Figma ile uyuşmuyorsa görsel kapı kod düzeltilerek geçilemez.",
+    "evidence": "visual kapısı 1 sa 28 dk, $9.72; 9 fixer turunun çoğu 'kalan fark fixture verisinden geliyor, fixture değiştirilemez' diyerek kodu değiştirmedi; 20 ekran eşiğin altında kabul edildi (accepted_issues.json)",
+    "severity": "high"
+  },
+  {
+    "agent": "f2f-screen-builder",
+    "lesson": "Ekranın okuduğu her repository ve bloc, aynı değişiklikte DI kaydıyla (injection) birlikte yazılmalı; kayıt eksikliği ilk kareden önce çöküşe yol açar. Yeni repository eklenince bootstrap/splash rotasının kurulduğu testle doğrulanmalı.",
+    "evidence": "flow kapısı: açılış rotasında bir repository DI'da kayıtlı değildi → uygulama açılışta çöktü; aynı eksiklik ayarlar ekranında da tekrarlandı (flow_qa.json, 2 error)",
+    "severity": "high"
+  },
+  {
+    "agent": "f2f-game-engine",
+    "lesson": "Animation controller / Ticker'ları initState'te ya da ilk kullanımda oluştur; dispose içinde late final ile yaratılan kontrolcü, ağaç söküldüğünde yeniden kurulup Ticker sızdırır. Nullable alan + dispose'ta yalnızca yaratılmışsa bırak.",
+    "evidence": "flow kapısı: oyun ekranından her çıkışta 'deactivated ancestor' ve 'animation still running' hatası; 9 oyun akış testinin hepsi bu hataya takıldı (flow_qa.json flow-game-tile-settle-dispose)",
+    "severity": "high"
+  },
+  {
+    "agent": "f2f-localizer",
+    "lesson": "Çeviri dosyalarını yazmadan önce tasarım metinlerinin dilini IR metinlerinden doğrula ve spec.locales'te yoksa ekle; dil algılama skoru düşükse spec'e değil metnin kendisine dayan. Dil uyuşmazlığı kararı beklemeden çeviri atlanırsa ekranlar yanlış dilde golden'a girer.",
+    "evidence": "plan ve shared adımları: spec.locales tek dil iken Figma metinleri başka dilde; dil algılama skoru 0.0; çeviri dosyası yazılmadı, shared dialog metinleri İngilizce kaldı (stars_missing golden 0.78); karar D-001 uygulanmadı",
+    "severity": "medium"
+  },
+  {
+    "agent": "f2f-game-engine",
+    "lesson": "İpucu / çözüm üreten fonksiyon, oturumun kısıtlarını (öğretici kilidi, yalnız belirli taşın sürüklenmesi) uygulamalı; kısıtlı oturumda tam çözücü adımını döndürmek ipucunu gösterilemez hâle getirir.",
+    "evidence": "flow kapısı: öğreticide yalnız bir öğe sürüklenebilirken ipucu boş dönüyordu; el işareti görünmedi (flow_qa.json flow-tutorial-hint, tutorial_hint_flow_test)",
+    "severity": "medium"
+  }
+]

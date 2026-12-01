@@ -1,0 +1,3 @@
+[
+ {"gate":"visual","rule":"visual_core","severity":"warning","file":"lib/core/dialogs/app_dialogs.dart","message":"section_locked: showLevelLocked diyaloğu Figma'ya göre ~10 px aşağıda (Figma üst 289, Flutter 299; yükseklik aynı) ve kapat (X) düğmesi/ içerik dikey ofseti uyuşmuyor. Diyalog dikey hizalama / alt boşluğunu Figma ile eşle.","screens":["section_locked"]}
+]

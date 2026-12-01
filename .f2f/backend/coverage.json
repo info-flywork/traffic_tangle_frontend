@@ -1,0 +1,13 @@
+{
+ "ok": false,
+ "calls": 7,
+ "backendEndpoints": 21,
+ "missingInBackend": [],
+ "unusedByApp": [
+  "PATCH /me/progress",
+  "POST /boosters/:type/use",
+  "POST /buildings/:id/renew",
+  "POST /levels/:number/complete",
+  "POST /wallet/spend"
+ ]
+}

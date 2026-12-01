@@ -1,0 +1,51 @@
+{
+  "colors": {
+    "color_black": "#000000",
+    "color_blue_600_a25": "#40285A96",
+    "color_blue_800": "#14285F",
+    "color_green_300_a55": "#8C8CFF50",
+    "color_green_400": "#96F53C",
+    "color_green_500_3": "#64E11E",
+    "color_green_500_4": "#50CD19",
+    "color_green_700_a0": "#00469614",
+    "color_green_800": "#0F5F19",
+    "color_orange_500": "#EB9614",
+    "color_white_a90": "#E5FFFFFF",
+    "color_yellow_100_4": "#F6E9CD",
+    "color_yellow_400_4": "#FFC428",
+    "color_yellow_50": "#FFFBEE",
+    "color_yellow_50_2": "#FFFAEB"
+  },
+  "textStyles": {
+    "display28ExtraBold2": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 28,
+      "fontWeight": 800,
+      "lineHeight": 32,
+      "letterSpacing": 0
+    },
+    "display46ExtraBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 46,
+      "fontWeight": 800,
+      "lineHeight": 50,
+      "letterSpacing": 0.92
+    },
+    "title24ExtraBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 24,
+      "fontWeight": 800,
+      "lineHeight": 30,
+      "letterSpacing": 0
+    }
+  },
+  "fonts": [
+    {
+      "family": "Baloo 2",
+      "weights": [
+        800
+      ]
+    }
+  ],
+  "defaultFontFamily": "Baloo 2"
+}

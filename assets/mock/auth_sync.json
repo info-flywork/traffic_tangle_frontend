@@ -1,0 +1,11 @@
+{
+  "status": "success",
+  "message": "ok",
+  "data": {
+    "user": {
+      "id": "user_demo",
+      "locale": "tr"
+    },
+    "created": false
+  }
+}

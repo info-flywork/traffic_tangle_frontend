@@ -1,0 +1,67 @@
+{
+  "phase": "plan",
+  "kind": "product",
+  "topic": "Başarısızlık ölçütü: süre mi hamle mi? (HUD süre gösteriyor, dev notlar hamle diyor)",
+  "context": [
+    "HUD: 'Süre 01:24' + çubuk; out_of_moves karesi 'Süren bitti' + '+15 saniye satın al 100'",
+    "dev not game_board: 'Hamle sayacı 0 olur ve araç kalırsa Hamle bitti. Kalan 3 hamlede uyarı'; low_moves 'Son 3 hamle'; level_intro 'Hamle sınırı: 12'; level_intro dev not 'varsa hamle sınırı'",
+    "paused: 'Bölüm 9 · 9 hamle kaldı'"
+  ],
+  "impact": "high",
+  "options": [
+    {
+      "id": "a",
+      "summary": "Yalnızca süre sınırı; hamle sayılır ama sınır yok (Son 3 hamle bandı → kullanılmaz, Hamle sınırı metni kalkar)"
+    },
+    {
+      "id": "b",
+      "summary": "Yalnızca hamle sınırı; HUD süresi geçen süreyi gösterir, out_of_moves metni 'Hamlen bitti' + '+5 hamle' olur (Figma metinleri değişir)"
+    },
+    {
+      "id": "c",
+      "summary": "İkisi birden: her bölümde süre sınırı (HUD, Süren bitti, +15 sn); bazı bölümlerde ek hamle sınırı (intro'da gösterilir, kalan 3'te uyarı, 0'da aynı kartın hamle metni + '+5 hamle 100')"
+    }
+  ],
+  "proposal": {
+    "by": "f2f-planner",
+    "option": "c",
+    "confidence": 0.55,
+    "reversible": true,
+    "why": "Bütün Figma kareleri ve bütün dev notları korunur; dev not hamle sınırını zaten 'varsa' diye opsiyonel tanımlıyor"
+  },
+  "id": "D-002",
+  "opinions": [
+    {
+      "by": "f2f-product-critic",
+      "round": 1,
+      "stance": "support",
+      "option": "c",
+      "evidence": "Figma metinleri iki sınırı da içeriyor: paused.json'da 'Bölüm 9 · 9 hamle kaldı' (hamle sayacı) ve out_of_moves.json'da 'Süren bitti' + '+15 saniye satın al 100' (süre sınırı). game_board.json ve low_moves.json'daki 'Son 3 hamle' ve level_intro.json'daki 'Hamle sınırı: 12' ise dev notlarından geliyor. Seçenek a 'Bölüm 9 · 9 hamle kaldı' metnini, seçenek b ise 'Süren bitti' metnini ve HUD süresini bozar. Yalnız c, Figma'daki bütün kopyayı korur.",
+      "note": "Hamle sınırını yalnızca bazı bölümlere koymak ('varsa' notuyla uyumlu) iki baskıyı karıştırmadan tutar. Intro'da hedef ve hamle sınırının birlikte gösterilmesi, oyuncunun hangi sınırla karşılaşacağını önceden bilmesini sağlar.",
+      "risk": "Oyuncu iki farklı nedenle kaybedebilir. Süre bitti kartı ile hamle bitti kartının metinleri ayrışmazsa 'neden kaybettim' belirsizleşir. Ayrıca her iki kartta da ücretli devam (100 coin) olduğu için, hamle sınırlı bölümde 'süre satın al' işe yaramaz ve ödeme duvarı hissi doğabilir."
+    },
+    {
+      "by": "f2f-design-critic",
+      "round": 1,
+      "stance": "support",
+      "option": "c",
+      "evidence": "ref/out_of_moves.png: başlık 'Süren bitti', gövde 'Bölüm 9'da süren bitti, 2 araç kaldı', buton '+15 saniye satın al 100'. ir/screens/out_of_moves.json'da ayrıca 'Hamle bitti' metni ve 'altın harcayarak ek süre/hamle satın alınır' notu var. paused.json: 'Bölüm 9 · 9 hamle kaldı'. low_moves.json: 'Son 3 hamle'. level_intro.json: 'Hamle sınırı: 12' ve 'varsa hamle sınırı'. game_board.json: 'Figma'da hamle sayacı yok, Süre paneli (01:24) var'.",
+      "note": "Tasarım iki sınırı da gösteriyor. Süre HUD'da ve out_of_moves görselinde, hamle ise paused, level_intro, low_moves ve level_complete metinlerinde geçiyor. Yalnız c bunların hiçbirini silmiyor ya da yeniden yazmıyor. Hamle metinleri bu görselde değil, IR'daki ikinci metin olarak duruyor. Bu yüzden 'Hamle bitti' varyantı kartı yeni bir tasarım öğesi gibi eklenmemeli, aynı kartın metin varyantı olarak yapılmalı.",
+      "risk": "Figma'da hamle sayacı HUD'da görünmüyor (game_board.png'de yalnız Süre 01:24). Hamle sınırlı bölümde sayaç için yeni bir öğe uydurulması gerekir. Tasarımda olmayan bu öğe sadakati bozar. '+5 hamle 100' butonu da Figma'da yok. Bu yüzden ya HUD'a küçük bir hamle göstergesi eklenmeli ya da hamle yalnız paused ve intro'da gösterilmeli."
+    }
+  ],
+  "rounds": 1,
+  "costUsd": 0.3469,
+  "decision": {
+    "by": "f2f-arbiter",
+    "option": "c",
+    "rationale": "Figma'da süre sınırı her karede görünüyor (HUD 'Süre', 'Süreyi Dondur', out_of_moves'ta 'Süren bitti' ve '+15 saniye satın al'). Hamle de görünen metinlerde var ('Bölüm 9 · 9 hamle kaldı', 'Son 3 hamle', 'Hamle sınırı: 12', '9 hamlede bitirdin'). level_intro dev notu hamle sınırını 'varsa' diyerek isteğe bağlı tanımlıyor. İkisini birden koruyan tek seçenek c; prompt (description) boş olduğu için Figma belirleyici. HUD'a hamle sayacı eklenmez (Figma'da yok): hamle intro, paused ve low_moves'ta gösterilir. Hamle bittiğinde aynı out_of_moves kartının metin varyantı ('Hamle bitti') kullanılır.",
+    "rejected": {
+      "a": "Figma'daki low_moves karesini, 'Hamle sınırı: 12' ve 'X hamle kaldı' metinlerini işlevsiz bırakır",
+      "b": "Görünen 'Süren bitti' ve '+15 saniye satın al' metinlerini değiştirir, HUD'daki süreyi ve 'Süreyi Dondur' güçlendiricisini anlamsızlaştırır"
+    },
+    "howToChange": ".f2f/plan.json game bölümündeki bölüm verisi (timeLimit / moveLimit), lib/domain/game oyun motorundaki kaybetme koşulu ve out_of_moves kartının süre/hamle metin varyantı"
+  },
+  "path": "council",
+  "decidedAt": "2026-11-24T07:38:35.208Z"
+}

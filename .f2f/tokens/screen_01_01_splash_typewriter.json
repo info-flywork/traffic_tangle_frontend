@@ -1,0 +1,24 @@
+{
+  "colors": {
+    "color_bg_screen": "#03624C",
+    "color_text_primary": "#FFFFFF"
+  },
+  "textStyles": {
+    "display64Regular": {
+      "fontFamily": "Cal Sans",
+      "fontSize": 64,
+      "fontWeight": 400,
+      "lineHeight": 52,
+      "letterSpacing": -3.2
+    }
+  },
+  "fonts": [
+    {
+      "family": "Cal Sans",
+      "weights": [
+        400
+      ]
+    }
+  ],
+  "defaultFontFamily": "Cal Sans"
+}

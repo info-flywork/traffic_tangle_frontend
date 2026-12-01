@@ -1,0 +1,31 @@
+{
+  "screen": "splash",
+  "dir": "splash",
+  "view": "SplashView",
+  "bloc": "SplashBloc",
+  "startEvent": "SplashStarted",
+  "route": {
+    "name": "splash",
+    "path": "/splash",
+    "initial": true
+  },
+  "di": [
+    {
+      "type": "factory",
+      "class": "SplashBloc",
+      "import": "lib/presentation/splash/bloc/splash_bloc.dart",
+      "deps": 4
+    }
+  ],
+  "strings": {
+    "en": {
+      "splash": {
+        "brand_name": "flywork"
+      }
+    }
+  },
+  "assumptions": [
+    "Müzik SoundManager.startMusic() ile view initState'te başlar (ayar kapalıysa SoundManager susturur)",
+    "Yükleme hatasında splash takılmasın diye şehre yönlendirilir"
+  ]
+}

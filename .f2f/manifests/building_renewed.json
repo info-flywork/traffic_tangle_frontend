@@ -1,0 +1,38 @@
+{
+  "screen": "building_renewed",
+  "dir": "building_renewed",
+  "view": "BuildingRenewedView",
+  "bloc": "BuildingRenewedBloc",
+  "route": {
+    "name": "buildingRenewed",
+    "path": "/building-renewed"
+  },
+  "di": [
+    {
+      "type": "factory",
+      "class": "BuildingRenewedBloc",
+      "import": "lib/presentation/building_renewed/bloc/building_renewed_bloc.dart",
+      "deps": 2
+    }
+  ],
+  "strings": {
+    "en": {
+      "building_renewed": {
+        "town_name": "Güneşli Kasaba",
+        "coin_balance": "400",
+        "title": "{} yenilendi!",
+        "subtitle": "Kasabana yeni bir bina kazandırdın. Sıradaki bina: {}.",
+        "reward_amount": "+200",
+        "cta_continue": "Devam et"
+      }
+    }
+  },
+  "assumptions": [
+    "Rota extra'sı (Building, AR-31) view'da GoRouterState'ten okunur; extra yoksa şehre yönlenir",
+    "Görsel: yalnızca img_building_library_renewed var, bütün binalar onu kullanır (Building.renewedImage notu)",
+    "Kasaba adı hapı statik 'Güneşli Kasaba' (Building'de kasaba adı yok; tek kasaba tasarımda)",
+    "Devam et kart girişi + coin sayacı (AppMotion.slow+medium) bitince aktif; zamanlayıcı view mixin'inde",
+    "Ödül renewBuilding içinde kaydedilir; coin pili dokunulmaz (mağaza yok)",
+    "Konfeti eklenmedi (Figma'da yok); AppRewardLayout kart girişi animasyonu kullanıldı"
+  ]
+}

@@ -1,0 +1,34 @@
+part of '../store_view.dart';
+
+mixin StoreViewMixin on State<StoreView> {
+  StoreBloc get _bloc => context.read<StoreBloc>();
+  int _missing = 0;
+
+  void onRemoveAds() => ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(LocaleKeys.store_coming_soon.tr())),
+  );
+
+  void onBuyPack(StoreProduct product) =>
+      _bloc.add(StoreProductBought(product));
+
+  /// Güçlendirici: önce onay, onaylanırsa satın alma.
+  Future<void> onBoosterTap(StoreBooster booster) async {
+    _missing = booster.price - _bloc.state.progress.coins;
+    final ok = await _showPopup<bool>(
+      context,
+      (_) => _StoreConfirmPopup(booster: booster),
+    );
+    if ((ok ?? false) && mounted) _bloc.add(StoreBoosterBought(booster));
+  }
+
+  Future<void> onResult(BuildContext context, StoreState state) async {
+    final result = state.result!;
+    await _showPopup<void>(
+      context,
+      (_) => result is StoreNotEnoughCoins
+          ? _StoreNoCoinPopup(missing: _missing)
+          : _StoreSuccessPopup(result: result),
+    );
+    if (mounted) _bloc.add(const StoreResultShown());
+  }
+}

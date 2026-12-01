@@ -1,0 +1,19 @@
+{
+  "ok": false,
+  "fixed": [
+    "ios/Runner/PrivacyInfo.xcprivacy güncellendi (özellikler değişti)"
+  ],
+  "issues": [
+    {
+      "gate": "release",
+      "rule": "REL-3",
+      "severity": "error",
+      "message": "giriş var ama uygulama içinden hesap silme yok — App Store 5.1.1(v): ayarlarda \"Hesabı sil\" → onay → SessionManager.deleteAccount (FB-7)"
+    }
+  ],
+  "features": [
+    "auth",
+    "content",
+    "purchases"
+  ]
+}

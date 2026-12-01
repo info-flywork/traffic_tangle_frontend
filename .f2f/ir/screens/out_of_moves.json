@@ -1,0 +1,710 @@
+{
+  "screenId": "out_of_moves",
+  "figmaNodeId": "22:841",
+  "generatedBy": "figma_to_ir",
+  "frame": {
+    "width": 430,
+    "height": 930
+  },
+  "background": "color_blue_200",
+  "ignoredNodes": [],
+  "tree": {
+    "nodeId": "22:841",
+    "kind": "column",
+    "name": "OutOfMovesView",
+    "layout": {
+      "padding": [
+        16,
+        54,
+        16,
+        34
+      ],
+      "gap": 16,
+      "mainAxis": "start",
+      "crossAxis": "center",
+      "width": "fill",
+      "height": "fill"
+    },
+    "style": {
+      "background": "color_blue_200"
+    },
+    "children": [
+      {
+        "nodeId": "22:842",
+        "kind": "image",
+        "name": "GameBackground",
+        "ref": "img_bg_game",
+        "layout": {
+          "width": 430,
+          "height": 930,
+          "position": {
+            "left": 0,
+            "top": 0
+          }
+        },
+        "props": {
+          "fit": "cover",
+          "absolute": true
+        }
+      },
+      {
+        "nodeId": "22:843",
+        "kind": "row",
+        "name": "TopBar",
+        "layout": {
+          "mainAxis": "spaceBetween",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug"
+        },
+        "children": [
+          {
+            "nodeId": "22:845",
+            "kind": "button",
+            "name": "LevelPill",
+            "layout": {
+              "padding": [
+                26.0,
+                2.0,
+                26.0,
+                2.0
+              ],
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": 44,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 999,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 4,
+                  "blur": 12,
+                  "spread": 0,
+                  "color": "color_orange_800_a18"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I22:845;9:26",
+                "kind": "text",
+                "name": "LevelPillTitle",
+                "ref": "I22:845;9:26",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I22:845;9:26"
+            }
+          },
+          {
+            "nodeId": "22:846",
+            "kind": "button",
+            "name": "CoinPill",
+            "layout": {
+              "padding": [
+                8.0,
+                2.0,
+                16.0,
+                2.0
+              ],
+              "gap": 6,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": 44,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 999,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 4,
+                  "blur": 12,
+                  "spread": 0,
+                  "color": "color_orange_800_a18"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I22:846;9:21",
+                "kind": "stack",
+                "name": "CoinPillIcon",
+                "layout": {
+                  "width": 32,
+                  "height": 32
+                },
+                "children": [
+                  {
+                    "nodeId": "I22:846;9:21;8:46",
+                    "kind": "image",
+                    "name": "ImgCoin",
+                    "ref": "img_coin_2",
+                    "layout": {
+                      "width": 32,
+                      "height": 32,
+                      "position": {
+                        "left": 0,
+                        "top": 0
+                      }
+                    },
+                    "props": {
+                      "fit": "contain"
+                    }
+                  }
+                ]
+              },
+              {
+                "nodeId": "I22:846;9:23",
+                "kind": "text",
+                "name": "CoinPillValue",
+                "ref": "I22:846;9:23",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I22:846;9:23"
+            }
+          }
+        ]
+      },
+      {
+        "nodeId": "22:847",
+        "kind": "spacer",
+        "name": "OutOfMovesSpacer",
+        "layout": {
+          "width": 10,
+          "height": "fill"
+        }
+      },
+      {
+        "nodeId": "22:848",
+        "kind": "column",
+        "name": "ResultCard",
+        "layout": {
+          "padding": [
+            26.0,
+            26.0,
+            26.0,
+            26.0
+          ],
+          "gap": 16,
+          "mainAxis": "start",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug",
+          "strokeInset": 2.0
+        },
+        "style": {
+          "background": "color_yellow_100",
+          "radius": 24,
+          "border": {
+            "color": "color_border",
+            "width": 2,
+            "align": "inside"
+          },
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "color_orange_800_a18"
+            }
+          ]
+        },
+        "children": [
+          {
+            "nodeId": "22:866",
+            "kind": "row",
+            "name": "RestartBadge",
+            "layout": {
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": 88,
+              "height": 88
+            },
+            "style": {
+              "background": "color_yellow_100_5",
+              "radius": 44
+            },
+            "children": [
+              {
+                "nodeId": "22:867",
+                "kind": "icon",
+                "name": "RestartIcon",
+                "ref": "ic_restart",
+                "layout": {
+                  "width": 48,
+                  "height": 48
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "22:850",
+            "kind": "column",
+            "name": "ModalHeader",
+            "layout": {
+              "padding": [
+                40,
+                0,
+                40,
+                0
+              ],
+              "gap": 8,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "I22:850;9:160",
+                "kind": "text",
+                "name": "ModalHeaderTitle",
+                "ref": "I22:850;9:160",
+                "layout": {
+                  "width": "fill",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              },
+              {
+                "nodeId": "I22:850;9:161",
+                "kind": "text",
+                "name": "ModalHeaderBody",
+                "ref": "I22:850;9:161",
+                "layout": {
+                  "width": "fill",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "22:854",
+            "kind": "column",
+            "name": "ResultCardActions",
+            "layout": {
+              "gap": 14,
+              "mainAxis": "start",
+              "crossAxis": "start",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "22:855",
+                "kind": "button",
+                "name": "RetryButton",
+                "layout": {
+                  "padding": [
+                    28,
+                    0,
+                    28,
+                    0
+                  ],
+                  "gap": 10,
+                  "mainAxis": "center",
+                  "crossAxis": "center",
+                  "width": "fill",
+                  "height": 68
+                },
+                "style": {
+                  "background": "color_primary",
+                  "radius": 18,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 5,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_green_700"
+                    },
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_white_a35",
+                      "inset": true
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "nodeId": "I22:855;8:3",
+                    "kind": "icon",
+                    "name": "RetryButtonIcon",
+                    "ref": "ic_asset_8",
+                    "layout": {
+                      "width": 28,
+                      "height": 28
+                    }
+                  },
+                  {
+                    "nodeId": "I22:855;8:5",
+                    "kind": "text",
+                    "name": "RetryButtonLabel",
+                    "ref": "I22:855;8:5",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  }
+                ],
+                "props": {
+                  "axis": "row",
+                  "labelRef": "I22:855;8:5"
+                }
+              },
+              {
+                "nodeId": "89:1873",
+                "kind": "button",
+                "name": "AddTimeButton",
+                "layout": {
+                  "gap": 8,
+                  "mainAxis": "center",
+                  "crossAxis": "center",
+                  "width": "fill",
+                  "height": 56
+                },
+                "style": {
+                  "background": "color_blue_400",
+                  "radius": 18,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 5,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_blue_600"
+                    },
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_white_a35",
+                      "inset": true
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "nodeId": "89:1874",
+                    "kind": "text",
+                    "name": "AddTimeButtonLabel",
+                    "ref": "89:1874",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  },
+                  {
+                    "nodeId": "89:1875",
+                    "kind": "stack",
+                    "name": "AddTimeButtonCoin",
+                    "layout": {
+                      "width": 24,
+                      "height": 24
+                    },
+                    "children": [
+                      {
+                        "nodeId": "I89:1875;8:46",
+                        "kind": "image",
+                        "name": "ButtonAddTimeCoinImgCoin",
+                        "ref": "img_coin_2",
+                        "layout": {
+                          "width": 24,
+                          "height": 24,
+                          "position": {
+                            "left": 0,
+                            "top": 0
+                          }
+                        },
+                        "props": {
+                          "fit": "contain"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "nodeId": "89:1877",
+                    "kind": "text",
+                    "name": "AddTimeButtonPrice",
+                    "ref": "89:1877",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  }
+                ],
+                "props": {
+                  "axis": "row",
+                  "labelRef": "89:1874"
+                }
+              },
+              {
+                "nodeId": "22:856",
+                "kind": "button",
+                "name": "BackToCityButton",
+                "layout": {
+                  "padding": [
+                    20,
+                    0,
+                    20,
+                    0
+                  ],
+                  "gap": 10,
+                  "mainAxis": "center",
+                  "crossAxis": "center",
+                  "width": "fill",
+                  "height": 56
+                },
+                "style": {
+                  "background": "color_blue_400",
+                  "radius": 18,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 5,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_blue_600"
+                    },
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_white_a35",
+                      "inset": true
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "nodeId": "I22:856;8:15",
+                    "kind": "icon",
+                    "name": "BackToCityButtonIcon",
+                    "ref": "ic_asset_2",
+                    "layout": {
+                      "width": 22,
+                      "height": 22
+                    }
+                  },
+                  {
+                    "nodeId": "I22:856;8:17",
+                    "kind": "text",
+                    "name": "BackToCityButtonLabel",
+                    "ref": "I22:856;8:17",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  }
+                ],
+                "props": {
+                  "axis": "row",
+                  "labelRef": "I22:856;8:17"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "22:857",
+        "kind": "spacer",
+        "name": "OutOfMovesSpacer2",
+        "layout": {
+          "width": 10,
+          "height": "fill"
+        }
+      }
+    ]
+  },
+  "texts": [
+    {
+      "nodeId": "I22:845;9:26",
+      "value": "Bölüm 9",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "out_of_moves.level_pill_title",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I22:846;9:23",
+      "value": "400",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "out_of_moves.coin_balance",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I22:850;9:160",
+      "value": "Süren bitti",
+      "style": "display28ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "out_of_moves.title",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "I22:850;9:161",
+      "value": "Bölüm 9’da süren bitti, 2 araç kaldı. Altın harcayarak süre satın alıp devam edebilirsin.",
+      "style": "body17SemiBold",
+      "color": "color_orange_600",
+      "i18nKey": "out_of_moves.body",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I22:855;8:5",
+      "value": "Tekrar dene",
+      "style": "title24ExtraBold",
+      "color": "color_text_primary",
+      "i18nKey": "out_of_moves.retry_cta",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "89:1874",
+      "value": "+15 saniye satın al",
+      "style": "title18ExtraBold",
+      "color": "color_text_primary",
+      "i18nKey": "out_of_moves.add_time_cta",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "89:1877",
+      "value": "100",
+      "style": "title18ExtraBold",
+      "color": "color_text_primary",
+      "i18nKey": "out_of_moves.add_time_price",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I22:856;8:17",
+      "value": "Şehre dön",
+      "style": "title18ExtraBold",
+      "color": "color_text_primary",
+      "i18nKey": "out_of_moves.back_to_city_cta",
+      "isDynamic": false
+    }
+  ],
+  "assets": [
+    {
+      "name": "img_bg_game",
+      "type": "png",
+      "file": "assets/images/img_bg_game.png",
+      "width": 860,
+      "height": 1860,
+      "usedBy": [
+        "22:842"
+      ]
+    },
+    {
+      "name": "img_coin_2",
+      "type": "png",
+      "file": "assets/images/img_coin_2.png",
+      "width": 760,
+      "height": 768,
+      "usedBy": [
+        "I22:846;9:21;8:46",
+        "I89:1875;8:46"
+      ]
+    },
+    {
+      "name": "ic_restart",
+      "type": "svg",
+      "file": "assets/icons/ic_restart.svg",
+      "width": 48,
+      "height": 48,
+      "usedBy": [
+        "22:867"
+      ]
+    },
+    {
+      "name": "ic_asset_8",
+      "type": "svg",
+      "file": "assets/icons/ic_asset_8.svg",
+      "width": 28,
+      "height": 28,
+      "usedBy": [
+        "I22:855;8:3"
+      ]
+    },
+    {
+      "name": "ic_asset_2",
+      "type": "svg",
+      "file": "assets/icons/ic_asset_2.svg",
+      "width": 22,
+      "height": 22,
+      "usedBy": [
+        "I22:856;8:15"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "nodeId": "22:855",
+      "trigger": "tap",
+      "intent": "action:retry_level",
+      "target": null
+    },
+    {
+      "nodeId": "89:1873",
+      "trigger": "tap",
+      "intent": "action:buy_extra_time",
+      "target": null
+    },
+    {
+      "nodeId": "22:856",
+      "trigger": "tap",
+      "intent": "navigate:city_home",
+      "target": "city_home"
+    }
+  ],
+  "notes": [
+    "Cilalama: etkileşimler dev notlarına göre yazıldı; bölüm ve coin pilleri yalnızca gösterge (dev notta dokunma davranışı yok, etkileşim kaldırıldı).",
+    "Arka plan (img_bg_game, 430x930) tam ekran; kodda ekranın en altında Stack taban katmanı, üstteki içerik üzerine biner.",
+    "Ek süre satın alma: yetersiz altında Mağaza'ya yönlendirir (dev not). Mağaza IR'da ekran olarak yok; hedef karar isteğinde.",
+    "Tekrar dene: bölüm baştan, hamle hakkı yenilenir, ilerleme kaybolmaz (dev not). Hedef ekran belirsiz; action:retry_level.",
+    "Rozet (ic_restart) 88 px daire içinde ortalı. İkon adları ic_asset_8 / ic_asset_2 genel; ASSET denetiminde kontrol."
+  ],
+  "devNotes": [
+    "Hamle bitti",
+    "Süren bitti: altın harcayarak ek süre/hamle satın alınır; yetersiz altında Mağaza'ya yönlendir.",
+    "Tekrar dene → bölüm baştan, hamle hakkı yenilenir. Şehre dön → Şehir. İlerleme kaybolmaz."
+  ]
+}

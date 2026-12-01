@@ -1,0 +1,61 @@
+{
+  "phase": "plan",
+  "kind": "product",
+  "topic": "Öğreticide 'Öğreticiyi atla' butonu var, dev not 'Atla yok' diyor",
+  "context": [
+    "tutorial IR: 'Öğreticiyi atla' (11:150)",
+    "dev not tutorial: 'Atla yok; yarım kalırsa sonraki açılışta baştan başlar'"
+  ],
+  "impact": "low",
+  "options": [
+    {
+      "id": "a",
+      "summary": "Buton gösterilir ve çalışır: tutorialSeen=true, şehre git"
+    },
+    {
+      "id": "b",
+      "summary": "Buton gizlenir (dev not); öğretici tamamlanmadan geçilmez"
+    }
+  ],
+  "proposal": {
+    "by": "f2f-planner",
+    "option": "a",
+    "confidence": 0.6,
+    "reversible": true,
+    "why": "Görünüm tasarımdan; görünen buton çalışmak zorunda (AR-26); B01–B03 ipucu ücretsiz olduğu için atlayan oyuncu takılmaz"
+  },
+  "id": "D-005",
+  "opinions": [
+    {
+      "by": "f2f-product-critic",
+      "round": 1,
+      "stance": "support",
+      "option": "a",
+      "evidence": "tutorial.json: 11:150 kind=button, SkipRowButtonLabel 'Öğreticiyi atla' (i18nKey tutorial.skip_button), intent action:ogreticiyi_atla; dev notu 'Atla yok' (çelişki açık, ir notes satır 2703 ve 2711); AR-26 gereği görünen eylem çalışmalı; mobil puzzle oyunlarında atlama alışılmış kalıp",
+      "note": "Tasarımda görünen butonun işlevsiz kalması kabul edilemez; a seçeneğinde atlayınca tutorialSeen=true yazılması öğreticinin bir daha gösterilmemesi anlamına gelir, bu beklenen davranış. Dev notunun 'Atla yok' tercihi tasarım kanıtıyla çeliştiği için kararın tasarımcıyla netleştirilmesi iyi olur.",
+      "risk": "Atlayan oyuncu el işaretçisinin sürükleme mekaniğini öğrenmeden B01'e geçebilir; B01–B03 ipuçlarının bunu karşıladığı varsayımı repoda doğrulanmadı."
+    },
+    {
+      "by": "f2f-design-critic",
+      "round": 1,
+      "stance": "support",
+      "option": "a",
+      "evidence": "ref/tutorial.png: tahta ile alt güçlendirici çubuğu arasında ortalanmış belirgin krem pill buton 'Öğreticiyi atla'; ir/screens/tutorial.json satır 2445 (value 'Öğreticiyi atla'), 2694 (intent action:ogreticiyi_atla), 2703 (çelişki notu)",
+      "note": "Figma'da buton açıkça çizilmiş ve intent'i tanımlı; tasarıma sadakat için gösterilip çalışmalı. Dev notu ('Atla yok') tek satırlık bir metin, görsel kanıt ise baskın. b seçeneğinde tahta ile alt çubuk arasında boş bir alan kalıp yerleşim tasarımdan sapar.",
+      "risk": "Karar a ise 'Atla yok; yarım kalırsa baştan başlar' davranışı sessizce düşer. Tasarımda 'Adım 1/3' görünüyor; atlama sonrası adım göstergesi ve ipucu çerçevesi kalmayacağından, atlanan öğretici ekranının normal oyun görünümüne (hint_none.png / game_board.png) geçişi doğrulanmadı."
+    }
+  ],
+  "rounds": 1,
+  "costUsd": 0.2449,
+  "decision": {
+    "by": "f2f-arbiter",
+    "option": "a",
+    "rationale": "Figma tutorial frame'inde 'Öğreticiyi atla' butonu çizili ve intent'i tanımlı (IR 11:150, satır 2445/2694); prompt bu konuda bir şey söylemediği için tasarım tek satırlık 'Atla yok' dev notundan önce gelir ve AR-26 görünen eylemin çalışmasını şart koşar. Notun 'yarım kalırsa baştan başlar' kısmı atlanmayan durumda korunur.",
+    "rejected": {
+      "b": "Figma'da açıkça görünen buton ve intent kaldırılır, yerleşim tasarımdan sapar; dev notu görsel kanıttan zayıftır"
+    },
+    "howToChange": "lib/presentation/tutorial/view/mixin/tutorial_view_mixin.dart: Öğreticiyi atla handler'ı (tutorialSeen=true + şehir route'u) ve tutorial view'daki skip butonu (i18n tutorial.skip_button)"
+  },
+  "path": "council",
+  "decidedAt": "2026-11-24T07:41:09.192Z"
+}

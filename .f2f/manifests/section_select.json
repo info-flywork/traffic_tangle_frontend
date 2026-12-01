@@ -1,0 +1,53 @@
+{
+  "screen": "section_select",
+  "dir": "section_select",
+  "view": "SectionSelectView",
+  "bloc": "SectionSelectBloc",
+  "startEvent": "SectionSelectStarted",
+  "route": {
+    "name": "sectionSelect",
+    "path": "/levels"
+  },
+  "di": [
+    {
+      "type": "factory",
+      "class": "SectionSelectBloc",
+      "import": "lib/presentation/section_select/bloc/section_select_bloc.dart",
+      "deps": 2
+    }
+  ],
+  "strings": {
+    "en": {
+      "section_select": {
+        "title": "Bölüm seç",
+        "world_title": "Dünya {} · {} bölüm",
+        "level_number_1": "1",
+        "level_number_2": "2",
+        "level_number_3": "3",
+        "level_number_4": "4",
+        "level_number_5": "5",
+        "level_number_6": "6",
+        "level_number_7": "7",
+        "level_number_8": "8",
+        "level_number_9": "9",
+        "level_number_10": "10",
+        "level_number_11": "11",
+        "level_number_12": "12",
+        "level_number_13": "13",
+        "level_number_14": "14",
+        "level_number_15": "15",
+        "level_number_16": "16",
+        "level_number_17": "17",
+        "level_number_18": "18",
+        "level_number_19": "19",
+        "level_number_20": "20",
+        "back_label": "Geri"
+      }
+    }
+  },
+  "assumptions": [
+    "Dünyalar arası geçiş yalnız yatay kaydırma (Figma'da ok / sekme yok)",
+    "Açık (tamamlanmamış) karo: aynı yıldız %35 opak; kilitli karo: ic_level_N kilit karosu",
+    "section_locked yerleşimi yerine plan kararı #6: LevelLockedDialog section_select üzerinde açılır"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "phase": "plan",
+  "kind": "out-of-scope",
+  "topic": "Mağaza yok: coin yetersizken (ek süre, renk kutusu) ne olacak?",
+  "context": [
+    "dev not out_of_moves: 'yetersiz altında Mağaza'ya yönlendir'; hint_no_coin: 'Mağaza'ya gitme seçeneği eklenebilir'",
+    "Figma'da mağaza karesi yok; building_renewed coin pili IR'da action:open_store varsayımı"
+  ],
+  "impact": "high",
+  "options": [
+    {
+      "id": "a",
+      "summary": "Mağaza yok: yetersiz coin'de 'Yetersiz coin' kartı (hint_no_coin düzeni, fiyat metni değişken: 100 / 150); coin pilleri dokunulmaz"
+    },
+    {
+      "id": "b",
+      "summary": "Basit mağaza ekranı (coin paketleri, mock satın alma) — Figma'da yok, uygulama dilinden türetilir"
+    }
+  ],
+  "proposal": {
+    "by": "f2f-planner",
+    "option": "a",
+    "confidence": 0.75,
+    "reversible": true,
+    "why": "Skill: Figma'da olmayan ekran / mağaza öğesi uydurma; coin bölüm bitirerek kazanılıyor (kart metni bunu söylüyor)"
+  },
+  "id": "D-004",
+  "opinions": [
+    {
+      "by": "f2f-product-critic",
+      "round": 1,
+      "stance": "support",
+      "option": "a",
+      "evidence": "Figma'da mağaza karesi yok (spec.json ekran listesinde store/shop ekranı yok); hint_no_coin (.f2f/ir/screens/hint_no_coin.json, ref/hint_no_coin.png) ve out_of_moves (.f2f/ir/screens/out_of_moves.json) düzeni mevcut ve ek ekran gerektirmiyor; D-004 bağlamındaki 'Figma'da mağaza karesi yok' notu b seçeneğini tasarım sadakatiyle çelişir hale getiriyor.",
+      "note": "Mağaza uydurmak (b) Figma'da olmayan ekran eklemek demek; yetersiz coin için mevcut 'Yetersiz coin' kartını ve tekrar deneme / bölüm yolunu kullanmak (a) daha az ürün riski taşıyor. building_renewed'daki coin pili için ya dokunma davranışını kaldırın ya da devre dışı gösterin; 'open_store' hedefi olmayan bir buton kullanıcıda çıkmaz yaratır.",
+      "risk": "Oyuncu coin bitince ilerleyemeyip oyunu bırakabilir; yalnızca bölüm tamamlayarak coin kazanma yolu ve kartın açık metni bu boşluğu kapatmalı. Coin pilinin dokunma davranışı netleşmezse 'Yakında' tarzı ölü eylem oluşur."
+    },
+    {
+      "by": "f2f-arch-critic",
+      "round": 1,
+      "stance": "support",
+      "option": "a",
+      "evidence": "rules/arch_rules.yaml AR-07 (satır 77-82: showDialog/SnackBar yasak) ve AR-25 (satır 226-230: sheet useRootNavigator=true); .f2f/ir/screens/building_renewed.json:585 (intent action:open_store, target null) ve :602 (not: bu pill için hedef tanımlı değil)",
+      "note": "Mağaza ekranı Figma'da yok ve yeni route, durum ve sahte satın alma akışı gerektirir; mevcut hint_no_coin / out_of_moves düzenleri yeterli ve BLoC/golden testi kapsamı küçük kalır. building_renewed'daki open_store etkileşimi kaldırılmalı ya da pill devre dışı gösterilmeli.",
+      "risk": "Coin bittiğinde oyuncu ilerleyemez; yalnızca bölüm tamamlayarak coin kazanma yolu ve kartın açık metni bu boşluğu kapatmalı. open_store etkileşimi temizlenmezse hedefsiz (ölü) bir dokunma kalır."
+    }
+  ],
+  "rounds": 1,
+  "costUsd": 0.1903,
+  "decision": {
+    "by": "f2f-arbiter",
+    "option": "a",
+    "rationale": "Figma'da mağaza ekranı yok; hint_no_coin karesi yetersiz coin durumunu 'Yetersiz coin' kartı, 'Bölüm bitirerek coin kazanırsın' metni ve tek 'Oynamaya devam et' düğmesiyle zaten tanımlıyor. Fiyatlar (İpucu 100, Renk Kutusu 150) aynı görselde görünüyor. spec.json'da description olmadığından prompt bir mağaza da istemiyor.",
+    "rejected": {
+      "b": "Figma'da mağaza ya da coin paketi karesi yok; tasarımda olmayan bir ekran, route ve sahte satın alma akışı eklemek hem tasarım sadakatine hem de kapsama aykırı."
+    },
+    "howToChange": "Yetersiz coin kartı: plan.json'daki hint_no_coin dialog'u (core/dialogs, AppDialogs). Fiyat metni ek süre / renk kutusu / ipucu için değişken. Coin pili: building_renewed (ve oyun HUD'u) coin pill widget'ında open_store dokunma davranışı kaldırıldı. İleride mağaza istenirse yeni route + pill onTap buraya bağlanır."
+  },
+  "path": "council",
+  "decidedAt": "2026-11-24T07:40:24.130Z"
+}

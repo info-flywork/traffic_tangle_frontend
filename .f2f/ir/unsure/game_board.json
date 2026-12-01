@@ -1,0 +1,7 @@
+[
+  "76:1830 'ColorPicker': auto-layout içinde serbest konumlu öğe (Check) — Stack ile üst üste bindir",
+  "80:2030 'HintBubble': auto-layout içinde serbest konumlu öğe (Tail) — Stack ile üst üste bindir",
+  "I81:2096;81:2024 'Tool Süreyi Dondur': auto-layout içinde serbest konumlu öğe (Badge) — Stack ile üst üste bindir",
+  "I81:2096;81:2029 'Tool Sihirli Çubuk': auto-layout içinde serbest konumlu öğe (Badge) — Stack ile üst üste bindir",
+  "21:595 'game-board': auto-layout içinde serbest konumlu öğe (img/bg-game, Arrow L, Arrow R) — Stack ile üst üste bindir"
+]

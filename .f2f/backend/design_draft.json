@@ -1,0 +1,7 @@
+{
+  "draft": true,
+  "modules": [],
+  "notes": [
+    "Taslak (tools/backend_design_draft.py): gruplama yol kaynağına göre, tablo sütunları mock'tan tahmin. Tasarımcı: modülleri birleştir / böl, tabloları kesinleştir (tablesHint → tables), her uca behavior / access / cache / errors yaz, eksik uçları (gap) ekle."
+  ]
+}

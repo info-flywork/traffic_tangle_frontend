@@ -1,0 +1,86 @@
+[
+  {
+    "id": "flow-splash-settings-di",
+    "gate": "flow",
+    "rule": "flow-splash-route",
+    "severity": "error",
+    "file": "lib/core/di/injection.dart",
+    "line": null,
+    "column": null,
+    "message": "SettingsRepository DI'da kayıtlı değil; SplashBloc (splash_bloc.dart:17) kurulamıyor ve uygulama açılışta çöküyor (GetIt: SettingsRepository is not registered). Test: first_launch_flow_test.",
+    "expected": "SettingsRepository lazySingleton olarak injection.dart'a kaydedilmeli (game.json / settings.json manifest'lerinin beklediği gibi)",
+    "screen": "splash"
+  },
+  {
+    "id": "flow-game-tile-settle-dispose",
+    "gate": "flow",
+    "rule": "flow-dispose",
+    "severity": "error",
+    "file": "lib/presentation/game/view/widgets/game_board_area.dart",
+    "line": 168,
+    "column": null,
+    "message": "_GameCarTileState._settle late final olarak tanımlı ve yalnızca _end'de kullanılıyor; sürüklenmemiş bir araç kartı dispose edildiğinde kontrolcü dispose'ta ilk kez yaratılıyor (vsync ile deactivated state'te ancestor araması: 'Looking up a deactivated widget's ancestor') ve Ticker sızıyor ('An animation is still running even after the widget tree was disposed'). Oyun ekranından her çıkışta tetiklenir; 9 oyun akış testinin hepsi buna takılıyor.",
+    "expected": "_settle initState'te (ya da ilk kullanımda) oluşturulmalı; dispose yalnızca yaratılmış kontrolcüyü bırakmalı (ör. AnimationController? _settle)",
+    "screen": "game"
+  },
+  {
+    "id": "flow-tutorial-hint-unrestricted",
+    "gate": "flow",
+    "rule": "flow-tutorial-hint",
+    "severity": "error",
+    "file": "lib/domain/game/game_session.dart",
+    "line": 212,
+    "column": null,
+    "message": "findHint() kısıtlı oturumda bile tüm çözücünün ilk adımını döndürüyor; öğreticinin ilk adımında yalnız kırmızı araç sürüklenebilir ama tutorialHint null geliyor, el işareti görünmüyor. Test: tutorial_hint_flow_test.",
+    "expected": "Öğretici adımında el işareti sürüklenebilir (sıradaki) aracı ve kapısını göstermeli; findHint _onlyCar'a göre seçmeli",
+    "screen": "game"
+  },
+  {
+    "id": "flow-vertical-car-drag",
+    "gate": "flow",
+    "rule": "flow-drag-axis",
+    "severity": "error",
+    "file": "lib/presentation/game/view/widgets/game_board_area.dart",
+    "line": 240,
+    "column": null,
+    "message": "Dikey araç sürüklemeye tepki vermiyor: bölüm 1'de yatay araçlar (0, 2) 1 hücre kayıyor, dikey araç (1, mavi) için aynı jest hareket üretmiyor (hamle 0). BLoC'a doğrudan GameCarDropped(1, 1) gönderilince araç kayıyor, yani motor doğru; sorun jest / pan yolunda. Widget testinde kanıtlandı; cihazda doğrulanmalı (kanıt yetersizse bu issue düşürülebilir).",
+    "expected": "Dikey araç kendi ekseninde sürüklenince yatay araçla aynı şekilde hücre hücre kayar ve hamle sayılır",
+    "screen": "game"
+  },
+  {
+    "id": "flow-city-play-hero-crash",
+    "gate": "flow",
+    "rule": "flow-navigation",
+    "severity": "error",
+    "file": "lib/presentation/city_home/view/widgets/city_home_play_wrap.dart",
+    "line": null,
+    "column": null,
+    "message": "Şehir → OYNA (push game) geçişinde Hero ağacı çöküyor: 'Null check operator used on a null value' Element.widget, Hero._allHeroesFor. Tekrarlanabilir (city_play_flow_test). Kök neden doğrulanmadı; Hero etiketi ya da geçiş sırasında deaktive olan öğe olası.",
+    "expected": "Şehirden oyuna geçiş ve geri dönüş istisnasız çalışır",
+    "screen": "city_home"
+  },
+  {
+    "id": "flow-game-skeleton-overflow",
+    "gate": "flow",
+    "rule": "flow-layout",
+    "severity": "warning",
+    "file": "lib/presentation/game/view/widgets/game_skeleton_body.dart",
+    "line": 16,
+    "column": null,
+    "message": "430×930 çerçevede oyun yükleme iskeleti Column'u 6 px taşırıyor (RenderFlex overflow); 430×1044'te taşma yok.",
+    "expected": "Yükleme iskeleti ekran yüksekliğine esnek sığmalı (Expanded / FittedBox)",
+    "screen": "game"
+  },
+  {
+    "id": "flow-settings-bloc-di",
+    "gate": "flow",
+    "rule": "flow-navigation",
+    "severity": "error",
+    "file": "lib/core/di/injection.dart",
+    "line": null,
+    "column": null,
+    "message": "SettingsBloc DI'da kayıtlı değil (GetIt: Object/factory with type SettingsBloc is not registered). Şehir → dişli → Ayarlar açılışta ekran kurulamıyor. Test: city_settings_nav_flow_test. SettingsRepository de eksik (flow-splash-settings-di).",
+    "expected": "SettingsBloc registerFactory ve SettingsRepository lazySingleton injection.dart'ta kayıtlı olmalı",
+    "screen": "settings"
+  }
+]

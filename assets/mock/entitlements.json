@@ -1,0 +1,8 @@
+{
+  "status": "success",
+  "message": "ok",
+  "data": {
+    "is_premium": false,
+    "entitlements": []
+  }
+}

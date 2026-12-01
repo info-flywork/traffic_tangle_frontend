@@ -1,0 +1,55 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/stopwatch-gold">
+<path id="Vector" d="M13.5158 12.2262L9.80012 15.5718C8.77405 16.4957 8.69121 18.0764 9.61509 19.1025L10.9533 20.5888C11.8772 21.6149 13.458 21.6977 14.484 20.7738L18.1998 17.4282C19.2258 16.5043 19.3087 14.9236 18.3848 13.8975L17.0465 12.4112C16.1227 11.3851 14.5419 11.3023 13.5158 12.2262Z" fill="url(#paint0_linear_6_2)" stroke-width="1.5" stroke="#A8680E"/>
+<path id="Vector_2" d="M54.1998 15.5718L50.4841 12.2262C49.458 11.3023 47.8773 11.3851 46.9534 12.4112L45.6151 13.8975C44.6913 14.9236 44.7741 16.5043 45.8002 17.4282L49.5159 20.7738C50.542 21.6977 52.1227 21.6149 53.0466 20.5888L54.3848 19.1025C55.3087 18.0764 55.2259 16.4957 54.1998 15.5718Z" fill="url(#paint1_linear_6_2)" stroke-width="1.5" stroke="#A8680E"/>
+<path id="Vector_3" d="M35.5 7H28.5V14H35.5V7Z" fill="url(#paint2_linear_6_2)" stroke-width="1.5" stroke="#A8680E"/>
+<path id="Vector_4" d="M37 2H27C25.3431 2 24 3.34315 24 5V6C24 7.65685 25.3431 9 27 9H37C38.6569 9 40 7.65685 40 6V5C40 3.34315 38.6569 2 37 2Z" fill="url(#paint3_linear_6_2)" stroke-width="1.5" stroke="#A8680E"/>
+<path id="Vector_5" d="M32 62C45.8071 62 57 50.8071 57 37C57 23.1929 45.8071 12 32 12C18.1929 12 7 23.1929 7 37C7 50.8071 18.1929 62 32 62Z" fill="url(#paint4_linear_6_2)" stroke-width="2" stroke="#A8680E"/>
+<path id="Vector_6" d="M32 56C42.4934 56 51 47.4934 51 37C51 26.5066 42.4934 18 32 18C21.5066 18 13 26.5066 13 37C13 47.4934 21.5066 56 32 56Z" fill="url(#paint5_linear_6_2)" stroke-width="2" stroke="#D99A2B"/>
+<g id="Vector_7">
+<path d="M32 20.5V23.5ZM32 50.5V53.5ZM15.5 37H18.5ZM45.5 37H48.5Z" fill="black"/>
+<path d="M32 20.5V23.5M32 50.5V53.5M15.5 37H18.5M45.5 37H48.5" stroke-width="2" stroke-linecap="round" stroke="#B88A55"/>
+</g>
+<g id="Vector_8">
+<path d="M32 37V25.5Z" fill="black"/>
+<path d="M32 37V25.5" stroke-width="3.5" stroke-linecap="round" stroke="#5A3418"/>
+</g>
+<g id="Vector_9">
+<path d="M32 37L40.5 40.5Z" fill="black"/>
+<path d="M32 37L40.5 40.5" stroke-width="3.5" stroke-linecap="round" stroke="#5A3418"/>
+</g>
+<path id="Vector_10" d="M32 40C33.6569 40 35 38.6569 35 37C35 35.3431 33.6569 34 32 34C30.3431 34 29 35.3431 29 37C29 38.6569 30.3431 40 32 40Z" fill="#5A3418"/>
+<path id="Vector_11" d="M14 30C14.9333 27.2066 16.5032 24.6684 18.5858 22.5858C20.6684 20.5032 23.2066 18.9333 26 18" stroke-width="3" stroke-linecap="round" stroke="white" stroke-opacity="0.6"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_6_2" x1="7.94226" y1="17.2446" x2="12.6262" y2="22.4467" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE38E"/>
+<stop offset="0.5" stop-color="#F5B52E"/>
+<stop offset="1" stop-color="#C97E0E"/>
+</linearGradient>
+<linearGradient id="paint1_linear_6_2" x1="48.6262" y1="10.5533" x2="43.9423" y2="15.7554" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE38E"/>
+<stop offset="0.5" stop-color="#F5B52E"/>
+<stop offset="1" stop-color="#C97E0E"/>
+</linearGradient>
+<linearGradient id="paint2_linear_6_2" x1="28.5" y1="7" x2="28.5" y2="14" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE38E"/>
+<stop offset="0.5" stop-color="#F5B52E"/>
+<stop offset="1" stop-color="#C97E0E"/>
+</linearGradient>
+<linearGradient id="paint3_linear_6_2" x1="24" y1="2" x2="24" y2="9" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE38E"/>
+<stop offset="0.5" stop-color="#F5B52E"/>
+<stop offset="1" stop-color="#C97E0E"/>
+</linearGradient>
+<linearGradient id="paint4_linear_6_2" x1="7" y1="12" x2="7" y2="62" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE38E"/>
+<stop offset="0.5" stop-color="#F5B52E"/>
+<stop offset="1" stop-color="#C97E0E"/>
+</linearGradient>
+<linearGradient id="paint5_linear_6_2" x1="13" y1="18" x2="13" y2="56" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFFBEF"/>
+<stop offset="1" stop-color="#F5E3BE"/>
+</linearGradient>
+</defs>
+</svg>

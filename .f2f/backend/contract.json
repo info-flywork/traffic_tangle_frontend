@@ -1,0 +1,1048 @@
+{
+ "project": "/home/f2f/data/jobs/81191f67b8b0/project",
+ "endpoints": [
+  {
+   "method": "POST",
+   "path": "/auth/sync",
+   "mock": "assets/mock/auth_sync.json",
+   "mockEmpty": null,
+   "mockData": {
+    "user": {
+     "id": "user_demo",
+     "locale": "tr"
+    },
+    "created": false
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "user": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "locale": {
+        "type": "string"
+       }
+      }
+     },
+     "created": {
+      "type": "boolean"
+     }
+    }
+   },
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/auth/sync",
+     "file": "lib/core/session/session_manager.dart",
+     "line": 72,
+     "dartMethod": "Future<SyncResult> _sync() async {",
+     "responseType": "SyncResult",
+     "parserModel": "SyncResult.fromJson",
+     "query": null,
+     "body": null
+    }
+   ],
+   "models": [
+    {
+     "name": "SyncResult",
+     "file": "lib/data/model/auth/sync_result.dart"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/me/entitlements",
+   "mock": "assets/mock/entitlements.json",
+   "mockEmpty": null,
+   "mockData": {
+    "is_premium": false,
+    "entitlements": []
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "is_premium": {
+      "type": "boolean"
+     },
+     "entitlements": {
+      "type": "array",
+      "items": {}
+     }
+    }
+   },
+   "calls": [],
+   "models": []
+  },
+  {
+   "method": "POST",
+   "path": "/billing/sync",
+   "mock": "assets/mock/entitlements.json",
+   "mockEmpty": null,
+   "mockData": {
+    "is_premium": false,
+    "entitlements": []
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "is_premium": {
+      "type": "boolean"
+     },
+     "entitlements": {
+      "type": "array",
+      "items": {}
+     }
+    }
+   },
+   "calls": [],
+   "models": []
+  },
+  {
+   "method": "POST",
+   "path": "/auth/device",
+   "mock": "assets/mock/auth_device.json",
+   "mockEmpty": null,
+   "mockData": {
+    "access_token": "mock.access.token",
+    "refresh_token": "mock-refresh-token-0123456789",
+    "expires_in": 3600,
+    "user": {
+     "id": "user_demo",
+     "locale": "tr"
+    },
+    "created": false
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "access_token": {
+      "type": "string"
+     },
+     "refresh_token": {
+      "type": "string"
+     },
+     "expires_in": {
+      "type": "integer"
+     },
+     "user": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "locale": {
+        "type": "string"
+       }
+      }
+     },
+     "created": {
+      "type": "boolean"
+     }
+    }
+   },
+   "calls": [],
+   "models": []
+  },
+  {
+   "method": "POST",
+   "path": "/auth/refresh",
+   "mock": "assets/mock/auth_refresh.json",
+   "mockEmpty": null,
+   "mockData": {
+    "access_token": "mock.access.token",
+    "refresh_token": "mock-refresh-token-0123456789",
+    "expires_in": 3600
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "access_token": {
+      "type": "string"
+     },
+     "refresh_token": {
+      "type": "string"
+     },
+     "expires_in": {
+      "type": "integer"
+     }
+    }
+   },
+   "calls": [],
+   "models": []
+  },
+  {
+   "method": "GET",
+   "path": "/me/bootstrap",
+   "mock": "assets/mock/me_bootstrap.json",
+   "mockEmpty": null,
+   "mockData": {
+    "progress": {
+     "coins": 300,
+     "stars": 0,
+     "completed_levels": [],
+     "highest_unlocked_level": 1,
+     "last_played_level": 1,
+     "freeze_time_count": 2,
+     "magic_wand_count": 1,
+     "tutorial_seen": false,
+     "finale_shown": false,
+     "renewed_building_ids": []
+    },
+    "next_building": {
+     "id": "town1_fountain",
+     "name": "Kasaba Çeşmesi",
+     "short_name": "Çeşme",
+     "world_number": 1,
+     "index": 1,
+     "total_in_world": 10,
+     "required_stars": 2,
+     "image": "img_building_library",
+     "renewed_image": "img_building_library_renewed",
+     "renew_reward": 200,
+     "is_renewed": false
+    },
+    "premium": false,
+    "server_time": "2026-11-26T09:00:00.000Z"
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "progress": {
+      "type": "object",
+      "properties": {
+       "coins": {
+        "type": "integer"
+       },
+       "stars": {
+        "type": "integer"
+       },
+       "completed_levels": {
+        "type": "array",
+        "items": {}
+       },
+       "highest_unlocked_level": {
+        "type": "integer"
+       },
+       "last_played_level": {
+        "type": "integer"
+       },
+       "freeze_time_count": {
+        "type": "integer"
+       },
+       "magic_wand_count": {
+        "type": "integer"
+       },
+       "tutorial_seen": {
+        "type": "boolean"
+       },
+       "finale_shown": {
+        "type": "boolean"
+       },
+       "renewed_building_ids": {
+        "type": "array",
+        "items": {}
+       }
+      }
+     },
+     "next_building": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "short_name": {
+        "type": "string"
+       },
+       "world_number": {
+        "type": "integer"
+       },
+       "index": {
+        "type": "integer"
+       },
+       "total_in_world": {
+        "type": "integer"
+       },
+       "required_stars": {
+        "type": "integer"
+       },
+       "image": {
+        "type": "string"
+       },
+       "renewed_image": {
+        "type": "string"
+       },
+       "renew_reward": {
+        "type": "integer"
+       },
+       "is_renewed": {
+        "type": "boolean"
+       }
+      }
+     },
+     "premium": {
+      "type": "boolean"
+     },
+     "server_time": {
+      "type": "string"
+     }
+    }
+   },
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/me/bootstrap",
+     "file": "lib/data/repository/progress_remote.dart",
+     "line": 131,
+     "dartMethod": "Future<PlayerProgress?> fetchBootstrap() async {",
+     "responseType": "_Bootstrap",
+     "parserModel": "_Bootstrap.fromJson",
+     "query": null,
+     "body": null
+    }
+   ],
+   "models": [
+    {
+     "name": "_Bootstrap",
+     "file": "lib/data/repository/progress_remote.dart"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/me/progress",
+   "mock": "assets/mock/me_progress.json",
+   "mockEmpty": null,
+   "mockData": {
+    "coins": 300,
+    "stars": 0,
+    "completed_levels": [],
+    "highest_unlocked_level": 1,
+    "last_played_level": 1,
+    "freeze_time_count": 2,
+    "magic_wand_count": 1,
+    "tutorial_seen": false,
+    "finale_shown": false,
+    "renewed_building_ids": []
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "coins": {
+      "type": "integer"
+     },
+     "stars": {
+      "type": "integer"
+     },
+     "completed_levels": {
+      "type": "array",
+      "items": {}
+     },
+     "highest_unlocked_level": {
+      "type": "integer"
+     },
+     "last_played_level": {
+      "type": "integer"
+     },
+     "freeze_time_count": {
+      "type": "integer"
+     },
+     "magic_wand_count": {
+      "type": "integer"
+     },
+     "tutorial_seen": {
+      "type": "boolean"
+     },
+     "finale_shown": {
+      "type": "boolean"
+     },
+     "renewed_building_ids": {
+      "type": "array",
+      "items": {}
+     }
+    }
+   },
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/me/progress",
+     "file": "lib/data/repository/progress_remote.dart",
+     "line": 140,
+     "dartMethod": "Future<PlayerProgress?> fetchBootstrap() async {",
+     "responseType": "PlayerProgress",
+     "parserModel": "PlayerProgress.fromJson",
+     "query": null,
+     "body": null
+    }
+   ],
+   "models": [
+    {
+     "name": "PlayerProgress",
+     "file": "lib/data/model/progress/player_progress.dart"
+    }
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/me/progress",
+   "mock": "assets/mock/me_progress.json",
+   "mockEmpty": null,
+   "mockData": {
+    "coins": 300,
+    "stars": 0,
+    "completed_levels": [],
+    "highest_unlocked_level": 1,
+    "last_played_level": 1,
+    "freeze_time_count": 2,
+    "magic_wand_count": 1,
+    "tutorial_seen": false,
+    "finale_shown": false,
+    "renewed_building_ids": []
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "coins": {
+      "type": "integer"
+     },
+     "stars": {
+      "type": "integer"
+     },
+     "completed_levels": {
+      "type": "array",
+      "items": {}
+     },
+     "highest_unlocked_level": {
+      "type": "integer"
+     },
+     "last_played_level": {
+      "type": "integer"
+     },
+     "freeze_time_count": {
+      "type": "integer"
+     },
+     "magic_wand_count": {
+      "type": "integer"
+     },
+     "tutorial_seen": {
+      "type": "boolean"
+     },
+     "finale_shown": {
+      "type": "boolean"
+     },
+     "renewed_building_ids": {
+      "type": "array",
+      "items": {}
+     }
+    }
+   },
+   "calls": [],
+   "models": []
+  },
+  {
+   "method": "POST",
+   "path": "/levels/:number/complete",
+   "mock": "assets/mock/level_complete.json",
+   "mockEmpty": null,
+   "mockData": {
+    "result": {
+     "level_number": 1,
+     "moves_used": 6,
+     "coins_earned": 50,
+     "stars_earned": 1,
+     "world_bonus": 0,
+     "finale_bonus": 0,
+     "coin_balance": 350,
+     "kind": "level",
+     "next_world_name": null,
+     "building_ready": false
+    },
+    "progress": {
+     "coins": 350,
+     "stars": 1,
+     "completed_levels": [
+      1
+     ],
+     "highest_unlocked_level": 2,
+     "last_played_level": 2,
+     "freeze_time_count": 2,
+     "magic_wand_count": 1,
+     "tutorial_seen": false,
+     "finale_shown": false,
+     "renewed_building_ids": []
+    }
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "result": {
+      "type": "object",
+      "properties": {
+       "level_number": {
+        "type": "integer"
+       },
+       "moves_used": {
+        "type": "integer"
+       },
+       "coins_earned": {
+        "type": "integer"
+       },
+       "stars_earned": {
+        "type": "integer"
+       },
+       "world_bonus": {
+        "type": "integer"
+       },
+       "finale_bonus": {
+        "type": "integer"
+       },
+       "coin_balance": {
+        "type": "integer"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "next_world_name": {
+        "nullable": true
+       },
+       "building_ready": {
+        "type": "boolean"
+       }
+      }
+     },
+     "progress": {
+      "type": "object",
+      "properties": {
+       "coins": {
+        "type": "integer"
+       },
+       "stars": {
+        "type": "integer"
+       },
+       "completed_levels": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "highest_unlocked_level": {
+        "type": "integer"
+       },
+       "last_played_level": {
+        "type": "integer"
+       },
+       "freeze_time_count": {
+        "type": "integer"
+       },
+       "magic_wand_count": {
+        "type": "integer"
+       },
+       "tutorial_seen": {
+        "type": "boolean"
+       },
+       "finale_shown": {
+        "type": "boolean"
+       },
+       "renewed_building_ids": {
+        "type": "array",
+        "items": {}
+       }
+      }
+     }
+    }
+   },
+   "calls": [],
+   "models": []
+  },
+  {
+   "method": "POST",
+   "path": "/wallet/spend",
+   "mock": "assets/mock/wallet_spend.json",
+   "mockEmpty": null,
+   "mockData": {
+    "spent": 100,
+    "progress": {
+     "coins": 200,
+     "stars": 0,
+     "completed_levels": [],
+     "highest_unlocked_level": 1,
+     "last_played_level": 1,
+     "freeze_time_count": 2,
+     "magic_wand_count": 1,
+     "tutorial_seen": false,
+     "finale_shown": false,
+     "renewed_building_ids": []
+    }
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "spent": {
+      "type": "integer"
+     },
+     "progress": {
+      "type": "object",
+      "properties": {
+       "coins": {
+        "type": "integer"
+       },
+       "stars": {
+        "type": "integer"
+       },
+       "completed_levels": {
+        "type": "array",
+        "items": {}
+       },
+       "highest_unlocked_level": {
+        "type": "integer"
+       },
+       "last_played_level": {
+        "type": "integer"
+       },
+       "freeze_time_count": {
+        "type": "integer"
+       },
+       "magic_wand_count": {
+        "type": "integer"
+       },
+       "tutorial_seen": {
+        "type": "boolean"
+       },
+       "finale_shown": {
+        "type": "boolean"
+       },
+       "renewed_building_ids": {
+        "type": "array",
+        "items": {}
+       }
+      }
+     }
+    }
+   },
+   "calls": [],
+   "models": []
+  },
+  {
+   "method": "POST",
+   "path": "/boosters/:type/use",
+   "mock": "assets/mock/booster_use.json",
+   "mockEmpty": null,
+   "mockData": {
+    "progress": {
+     "coins": 300,
+     "stars": 0,
+     "completed_levels": [],
+     "highest_unlocked_level": 1,
+     "last_played_level": 1,
+     "freeze_time_count": 1,
+     "magic_wand_count": 1,
+     "tutorial_seen": false,
+     "finale_shown": false,
+     "renewed_building_ids": []
+    }
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "progress": {
+      "type": "object",
+      "properties": {
+       "coins": {
+        "type": "integer"
+       },
+       "stars": {
+        "type": "integer"
+       },
+       "completed_levels": {
+        "type": "array",
+        "items": {}
+       },
+       "highest_unlocked_level": {
+        "type": "integer"
+       },
+       "last_played_level": {
+        "type": "integer"
+       },
+       "freeze_time_count": {
+        "type": "integer"
+       },
+       "magic_wand_count": {
+        "type": "integer"
+       },
+       "tutorial_seen": {
+        "type": "boolean"
+       },
+       "finale_shown": {
+        "type": "boolean"
+       },
+       "renewed_building_ids": {
+        "type": "array",
+        "items": {}
+       }
+      }
+     }
+    }
+   },
+   "calls": [],
+   "models": []
+  },
+  {
+   "method": "GET",
+   "path": "/city/next-building",
+   "mock": "assets/mock/city_next_building.json",
+   "mockEmpty": null,
+   "mockData": {
+    "building": {
+     "id": "town1_fountain",
+     "name": "Kasaba Çeşmesi",
+     "short_name": "Çeşme",
+     "world_number": 1,
+     "index": 1,
+     "total_in_world": 10,
+     "required_stars": 2,
+     "image": "img_building_library",
+     "renewed_image": "img_building_library_renewed",
+     "renew_reward": 200,
+     "is_renewed": false
+    }
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "building": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "short_name": {
+        "type": "string"
+       },
+       "world_number": {
+        "type": "integer"
+       },
+       "index": {
+        "type": "integer"
+       },
+       "total_in_world": {
+        "type": "integer"
+       },
+       "required_stars": {
+        "type": "integer"
+       },
+       "image": {
+        "type": "string"
+       },
+       "renewed_image": {
+        "type": "string"
+       },
+       "renew_reward": {
+        "type": "integer"
+       },
+       "is_renewed": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   },
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/city/next-building",
+     "file": "lib/data/repository/progress_remote.dart",
+     "line": 148,
+     "dartMethod": "Future<Building?> fetchNextBuilding() async {",
+     "responseType": "_NextBuilding",
+     "parserModel": "_NextBuilding.fromJson",
+     "query": null,
+     "body": null
+    }
+   ],
+   "models": [
+    {
+     "name": "_NextBuilding",
+     "file": "lib/data/repository/progress_remote.dart"
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/buildings/:id/renew",
+   "mock": "assets/mock/building_renew.json",
+   "mockEmpty": null,
+   "mockData": {
+    "building": {
+     "id": "town1_fountain",
+     "name": "Kasaba Çeşmesi",
+     "short_name": "Çeşme",
+     "world_number": 1,
+     "index": 1,
+     "total_in_world": 10,
+     "required_stars": 2,
+     "image": "img_building_library",
+     "renewed_image": "img_building_library_renewed",
+     "renew_reward": 200,
+     "is_renewed": true
+    },
+    "reward": 200,
+    "progress": {
+     "coins": 300,
+     "stars": 0,
+     "completed_levels": [],
+     "highest_unlocked_level": 1,
+     "last_played_level": 1,
+     "freeze_time_count": 2,
+     "magic_wand_count": 1,
+     "tutorial_seen": false,
+     "finale_shown": false,
+     "renewed_building_ids": [
+      "town1_fountain"
+     ]
+    }
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "building": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "short_name": {
+        "type": "string"
+       },
+       "world_number": {
+        "type": "integer"
+       },
+       "index": {
+        "type": "integer"
+       },
+       "total_in_world": {
+        "type": "integer"
+       },
+       "required_stars": {
+        "type": "integer"
+       },
+       "image": {
+        "type": "string"
+       },
+       "renewed_image": {
+        "type": "string"
+       },
+       "renew_reward": {
+        "type": "integer"
+       },
+       "is_renewed": {
+        "type": "boolean"
+       }
+      }
+     },
+     "reward": {
+      "type": "integer"
+     },
+     "progress": {
+      "type": "object",
+      "properties": {
+       "coins": {
+        "type": "integer"
+       },
+       "stars": {
+        "type": "integer"
+       },
+       "completed_levels": {
+        "type": "array",
+        "items": {}
+       },
+       "highest_unlocked_level": {
+        "type": "integer"
+       },
+       "last_played_level": {
+        "type": "integer"
+       },
+       "freeze_time_count": {
+        "type": "integer"
+       },
+       "magic_wand_count": {
+        "type": "integer"
+       },
+       "tutorial_seen": {
+        "type": "boolean"
+       },
+       "finale_shown": {
+        "type": "boolean"
+       },
+       "renewed_building_ids": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "calls": [],
+   "models": []
+  },
+  {
+   "method": "GET",
+   "path": "/jobs/:id",
+   "mock": "assets/mock/task_status.json",
+   "mockEmpty": null,
+   "mockData": {
+    "id": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+    "kind": "demo",
+    "status": "done",
+    "stage": null,
+    "progress": 100,
+    "eta_s": null,
+    "result": {},
+    "error": null
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "stage": {
+      "nullable": true
+     },
+     "progress": {
+      "type": "integer"
+     },
+     "eta_s": {
+      "nullable": true
+     },
+     "result": {
+      "type": "object",
+      "properties": {}
+     },
+     "error": {
+      "nullable": true
+     }
+    }
+   },
+   "calls": [
+    {
+     "method": "GET",
+     "path": "/jobs/:id",
+     "file": "lib/domain/task/task_repository.dart",
+     "line": 25,
+     "dartMethod": "for (var i = 0; ; i++) {",
+     "responseType": "TaskStatus",
+     "parserModel": "TaskStatus.fromJson",
+     "query": null,
+     "body": null
+    }
+   ],
+   "models": [
+    {
+     "name": "TaskStatus",
+     "file": "lib/data/model/task/task_status.dart"
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/media",
+   "mock": "assets/mock/media_upload.json",
+   "mockEmpty": null,
+   "mockData": {
+    "id": "8f0d2c1e-1b7a-4d55-9c3e-1a2b3c4d5e6f",
+    "url": "https://picsum.photos/id/64/1080/1080.webp",
+    "thumb_url": "https://picsum.photos/id/64/320/320.webp",
+    "width": 1080,
+    "height": 1080,
+    "blurhash": "LEHV6nWB2yk8pyo0adR*.7kCMdnj"
+   },
+   "responseSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "thumb_url": {
+      "type": "string"
+     },
+     "width": {
+      "type": "integer"
+     },
+     "height": {
+      "type": "integer"
+     },
+     "blurhash": {
+      "type": "string"
+     }
+    }
+   },
+   "calls": [
+    {
+     "method": "POST",
+     "path": "/media",
+     "file": "lib/domain/media/media_repository.dart",
+     "line": 19,
+     "dartMethod": null,
+     "responseType": "MediaAsset",
+     "multipart": true,
+     "parserModel": "MediaAsset.fromJson",
+     "query": null,
+     "body": null
+    }
+   ],
+   "models": [
+    {
+     "name": "MediaAsset",
+     "file": "lib/data/model/media/media_asset.dart"
+    }
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/media/:id",
+   "mock": "assets/mock/ok.json",
+   "mockEmpty": null,
+   "mockData": null,
+   "responseSchema": {
+    "nullable": true
+   },
+   "calls": [
+    {
+     "method": "DELETE",
+     "path": "/media/:id",
+     "file": "lib/domain/media/media_repository.dart",
+     "line": 28,
+     "dartMethod": null,
+     "responseType": "void",
+     "parserModel": null,
+     "query": null,
+     "body": null
+    }
+   ],
+   "models": []
+  }
+ ],
+ "unroutedCalls": []
+}

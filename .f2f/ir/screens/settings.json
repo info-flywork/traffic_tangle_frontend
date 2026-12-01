@@ -1,0 +1,733 @@
+{
+  "screenId": "settings",
+  "figmaNodeId": "24:1707",
+  "generatedBy": "figma_to_ir",
+  "frame": {
+    "width": 430,
+    "height": 930
+  },
+  "background": "color_blue_200",
+  "ignoredNodes": [],
+  "tree": {
+    "nodeId": "24:1707",
+    "kind": "column",
+    "name": "SettingsView",
+    "layout": {
+      "padding": [
+        16,
+        54,
+        16,
+        34
+      ],
+      "gap": 16,
+      "mainAxis": "start",
+      "crossAxis": "center",
+      "width": "fill",
+      "height": "fill"
+    },
+    "style": {
+      "background": "color_blue_200"
+    },
+    "children": [
+      {
+        "nodeId": "24:1708",
+        "kind": "image",
+        "name": "CityBackdrop",
+        "ref": "img_bg_city",
+        "layout": {
+          "width": 430,
+          "height": 930,
+          "position": {
+            "left": 0,
+            "top": 0
+          }
+        },
+        "props": {
+          "fit": "cover",
+          "absolute": true
+        }
+      },
+      {
+        "nodeId": "24:1709",
+        "kind": "row",
+        "name": "TopBar",
+        "layout": {
+          "mainAxis": "spaceBetween",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug"
+        },
+        "children": [
+          {
+            "nodeId": "24:1710",
+            "kind": "icon",
+            "name": "BackIconButton",
+            "ref": "ic_button_6",
+            "layout": {
+              "width": 48,
+              "height": 48
+            },
+            "props": {
+              "bleed": [
+                12,
+                8,
+                12,
+                16
+              ]
+            }
+          },
+          {
+            "nodeId": "24:1711",
+            "kind": "button",
+            "name": "SettingsTitlePill",
+            "layout": {
+              "padding": [
+                26.0,
+                2.0,
+                26.0,
+                2.0
+              ],
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": 44,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 999,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 4,
+                  "blur": 12,
+                  "spread": 0,
+                  "color": "color_orange_800_a18"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I24:1711;9:26",
+                "kind": "text",
+                "name": "TitlePillTitle",
+                "ref": "I24:1711;9:26",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I24:1711;9:26"
+            }
+          },
+          {
+            "nodeId": "26:1505",
+            "kind": "spacer",
+            "name": "TitleBalanceSpacer",
+            "layout": {
+              "width": 48,
+              "height": 48
+            }
+          }
+        ]
+      },
+      {
+        "nodeId": "24:1713",
+        "kind": "spacer",
+        "name": "TopSpacer",
+        "layout": {
+          "width": 10,
+          "height": "fill"
+        }
+      },
+      {
+        "nodeId": "24:1714",
+        "kind": "column",
+        "name": "SettingsCard",
+        "layout": {
+          "padding": [
+            18.0,
+            18.0,
+            18.0,
+            22.0
+          ],
+          "gap": 4,
+          "mainAxis": "start",
+          "crossAxis": "start",
+          "width": "fill",
+          "height": "hug",
+          "strokeInset": 2.0
+        },
+        "style": {
+          "background": "color_yellow_100",
+          "radius": 24,
+          "border": {
+            "color": "color_border",
+            "width": 2,
+            "align": "inside"
+          },
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "color_orange_800_a18"
+            }
+          ]
+        },
+        "children": [
+          {
+            "nodeId": "24:1737",
+            "kind": "text",
+            "name": "AudioSectionTitle",
+            "ref": "24:1737",
+            "layout": {
+              "width": "hug",
+              "height": "hug"
+            }
+          },
+          {
+            "nodeId": "24:1738",
+            "kind": "row",
+            "name": "SoundEffectsRow",
+            "layout": {
+              "mainAxis": "spaceBetween",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "24:1739",
+                "kind": "text",
+                "name": "SoundEffectsLabel",
+                "ref": "24:1739",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              },
+              {
+                "nodeId": "24:1740",
+                "kind": "switch",
+                "name": "SoundEffectsSwitch",
+                "layout": {
+                  "padding": [
+                    4,
+                    0,
+                    4,
+                    0
+                  ],
+                  "mainAxis": "end",
+                  "crossAxis": "center",
+                  "width": 56,
+                  "height": 32
+                },
+                "style": {
+                  "background": "color_primary",
+                  "radius": 999
+                },
+                "props": {
+                  "value": true
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "24:1742",
+            "kind": "row",
+            "name": "MusicRow",
+            "layout": {
+              "mainAxis": "spaceBetween",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "24:1743",
+                "kind": "text",
+                "name": "MusicLabel",
+                "ref": "24:1743",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              },
+              {
+                "nodeId": "24:1744",
+                "kind": "switch",
+                "name": "MusicSwitch",
+                "layout": {
+                  "padding": [
+                    4,
+                    0,
+                    4,
+                    0
+                  ],
+                  "mainAxis": "end",
+                  "crossAxis": "center",
+                  "width": 56,
+                  "height": 32
+                },
+                "style": {
+                  "background": "color_primary",
+                  "radius": 999
+                },
+                "props": {
+                  "value": true
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "24:1746",
+            "kind": "row",
+            "name": "VibrationRow",
+            "layout": {
+              "mainAxis": "spaceBetween",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "24:1747",
+                "kind": "text",
+                "name": "VibrationLabel",
+                "ref": "24:1747",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              },
+              {
+                "nodeId": "24:1748",
+                "kind": "switch",
+                "name": "VibrationSwitch",
+                "layout": {
+                  "padding": [
+                    4,
+                    0,
+                    4,
+                    0
+                  ],
+                  "mainAxis": "start",
+                  "crossAxis": "center",
+                  "width": 56,
+                  "height": 32
+                },
+                "style": {
+                  "background": "color_gray_200",
+                  "radius": 999
+                },
+                "props": {
+                  "value": false
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "24:1750",
+            "kind": "row",
+            "name": "LanguageRow",
+            "layout": {
+              "mainAxis": "spaceBetween",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "24:1751",
+                "kind": "text",
+                "name": "LanguageLabel",
+                "ref": "24:1751",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              },
+              {
+                "nodeId": "24:1752",
+                "kind": "row",
+                "name": "LanguageValueRow",
+                "layout": {
+                  "gap": 4,
+                  "mainAxis": "start",
+                  "crossAxis": "center",
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "children": [
+                  {
+                    "nodeId": "24:1753",
+                    "kind": "text",
+                    "name": "LanguageValue",
+                    "ref": "24:1753",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  },
+                  {
+                    "nodeId": "24:1754",
+                    "kind": "icon",
+                    "name": "LanguageChevron",
+                    "ref": "ic_arrow_right",
+                    "layout": {
+                      "width": 24,
+                      "height": 24
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeId": "24:1757",
+            "kind": "text",
+            "name": "VersionLabel",
+            "ref": "24:1757",
+            "layout": {
+              "width": "hug",
+              "height": "hug"
+            }
+          }
+        ]
+      },
+      {
+        "nodeId": "24:1726",
+        "kind": "spacer",
+        "name": "BottomSpacer",
+        "layout": {
+          "width": 10,
+          "height": "fill"
+        }
+      },
+      {
+        "nodeId": "24:1727",
+        "kind": "column",
+        "name": "SettingsActions",
+        "layout": {
+          "gap": 14,
+          "mainAxis": "start",
+          "crossAxis": "start",
+          "width": "fill",
+          "height": "hug"
+        },
+        "children": [
+          {
+            "nodeId": "24:1728",
+            "kind": "button",
+            "name": "PrivacySupportButton",
+            "layout": {
+              "padding": [
+                22.0,
+                2.0,
+                22.0,
+                2.0
+              ],
+              "gap": 10,
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": 56,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 18,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 5,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_border"
+                },
+                {
+                  "x": 0,
+                  "y": 2,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_white_a35",
+                  "inset": true
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I24:1728;8:33",
+                "kind": "text",
+                "name": "PrivacySupportLabel",
+                "ref": "I24:1728;8:33",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I24:1728;8:33"
+            }
+          },
+          {
+            "nodeId": "24:1729",
+            "kind": "button",
+            "name": "BackButton",
+            "layout": {
+              "padding": [
+                20,
+                0,
+                20,
+                0
+              ],
+              "gap": 10,
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": 56
+            },
+            "style": {
+              "background": "color_blue_400",
+              "radius": 18,
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 5,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_blue_600"
+                },
+                {
+                  "x": 0,
+                  "y": 2,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_white_a35",
+                  "inset": true
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I24:1729;8:15",
+                "kind": "icon",
+                "name": "BackButtonIcon",
+                "ref": "ic_asset_6",
+                "layout": {
+                  "width": 22,
+                  "height": 22
+                }
+              },
+              {
+                "nodeId": "I24:1729;8:17",
+                "kind": "text",
+                "name": "BackButtonLabel",
+                "ref": "I24:1729;8:17",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I24:1729;8:17"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "texts": [
+    {
+      "nodeId": "I24:1711;9:26",
+      "value": "Ayarlar",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "settings.title"
+    },
+    {
+      "nodeId": "24:1737",
+      "value": "Ses ve oyun",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "settings.section_audio_title"
+    },
+    {
+      "nodeId": "24:1739",
+      "value": "Ses efektleri",
+      "style": "body17SemiBold",
+      "color": "color_orange_800",
+      "i18nKey": "settings.sound_effects_label"
+    },
+    {
+      "nodeId": "24:1743",
+      "value": "Müzik",
+      "style": "body17SemiBold",
+      "color": "color_orange_800",
+      "i18nKey": "settings.music_label"
+    },
+    {
+      "nodeId": "24:1747",
+      "value": "Titreşim",
+      "style": "body17SemiBold",
+      "color": "color_orange_800",
+      "i18nKey": "settings.vibration_label"
+    },
+    {
+      "nodeId": "24:1751",
+      "value": "Dil",
+      "style": "body17SemiBold",
+      "color": "color_orange_800",
+      "i18nKey": "settings.language_label"
+    },
+    {
+      "nodeId": "24:1753",
+      "value": "Türkçe",
+      "style": "body15Bold",
+      "color": "color_orange_600",
+      "i18nKey": "settings.language_value",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "24:1757",
+      "value": "Sürüm 1.0.0",
+      "style": "caption13SemiBold",
+      "color": "color_orange_600",
+      "i18nKey": "settings.version_label",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I24:1728;8:33",
+      "value": "Gizlilik ve destek",
+      "style": "title18ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "settings.privacy_support_label"
+    },
+    {
+      "nodeId": "I24:1729;8:17",
+      "value": "Geri",
+      "style": "title18ExtraBold",
+      "color": "color_text_primary",
+      "i18nKey": "settings.back_label"
+    }
+  ],
+  "assets": [
+    {
+      "name": "img_bg_city",
+      "type": "png",
+      "file": "assets/images/img_bg_city.png",
+      "width": 860,
+      "height": 1860,
+      "usedBy": [
+        "24:1708"
+      ]
+    },
+    {
+      "name": "ic_button_6",
+      "type": "svg",
+      "file": "assets/icons/ic_button_6.svg",
+      "width": 48,
+      "height": 48,
+      "usedBy": [
+        "24:1710"
+      ]
+    },
+    {
+      "name": "ic_arrow_right",
+      "type": "svg",
+      "file": "assets/icons/ic_arrow_right.svg",
+      "width": 24,
+      "height": 24,
+      "usedBy": [
+        "24:1754"
+      ]
+    },
+    {
+      "name": "ic_asset_6",
+      "type": "svg",
+      "file": "assets/icons/ic_asset_6.svg",
+      "width": 22,
+      "height": 22,
+      "usedBy": [
+        "I24:1729;8:15"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "nodeId": "24:1710",
+      "trigger": "tap",
+      "intent": "navigate:back",
+      "target": null
+    },
+    {
+      "nodeId": "24:1740",
+      "trigger": "toggle",
+      "intent": "toggle:sound_effects",
+      "target": null
+    },
+    {
+      "nodeId": "24:1744",
+      "trigger": "toggle",
+      "intent": "toggle:music",
+      "target": null
+    },
+    {
+      "nodeId": "24:1748",
+      "trigger": "toggle",
+      "intent": "toggle:vibration",
+      "target": null
+    },
+    {
+      "nodeId": "24:1750",
+      "trigger": "tap",
+      "intent": "action:open_language_picker",
+      "target": null
+    },
+    {
+      "nodeId": "24:1728",
+      "trigger": "tap",
+      "intent": "action:open_privacy_support",
+      "target": null
+    },
+    {
+      "nodeId": "24:1729",
+      "trigger": "tap",
+      "intent": "navigate:back",
+      "target": null
+    }
+  ],
+  "notes": [
+    "Ses efektleri, müzik ve titreşim anahtarları anında kaydedilir ve uygulanır (toggle:sound_effects / music / vibration).",
+    "Geri (BackIconButton, BackButton) → navigate:back: açıldığı yere döner (Şehir veya Duraklatma); oyun içinden açıldıysa bölüm durumu korunur.",
+    "language_value (seçili dil) ve version_label (uygulama sürümü) dinamik.",
+    "[varsayıldı] LanguageRow → action:open_language_picker: dev notta dil seçimi yok; satırdaki ok bir seçici açar varsayımıyla eklendi.",
+    "[varsayıldı] PrivacySupportButton → action:open_privacy_support: dev notta yok.",
+    "SettingsTitlePill (Ayarlar başlığı) dokunulamaz: etkileşim kaldırıldı.",
+    "Serbest konumlu img_bg_city (CityBackdrop) tam ekran arka plan: Stack ile en altta."
+  ],
+  "devNotes": [
+    "Ayarlar",
+    "Ses, müzik, titreşim anahtarları anında kaydedilir ve uygulanır.",
+    "Geri: açıldığı yere döner (Şehir veya Duraklatma). Oyun içinden açıldıysa bölüm durumu korunur."
+  ]
+}

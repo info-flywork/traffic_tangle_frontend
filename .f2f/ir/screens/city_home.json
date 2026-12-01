@@ -1,0 +1,475 @@
+{
+  "screenId": "city_home",
+  "figmaNodeId": "24:1250",
+  "generatedBy": "figma_to_ir",
+  "frame": {
+    "width": 430,
+    "height": 930
+  },
+  "background": "color_black",
+  "ignoredNodes": [],
+  "tree": {
+    "nodeId": "24:1250",
+    "kind": "column",
+    "name": "CityHomeView",
+    "layout": {
+      "mainAxis": "start",
+      "crossAxis": "center",
+      "width": "fill",
+      "height": "fill"
+    },
+    "style": {
+      "background": "color_black"
+    },
+    "children": [
+      {
+        "nodeId": "60:1837",
+        "kind": "image",
+        "name": "CityHomeImage",
+        "ref": "img_city_home_background",
+        "layout": {
+          "width": 430,
+          "height": 930,
+          "position": {
+            "left": 0,
+            "top": 0
+          }
+        },
+        "props": {
+          "fit": "cover",
+          "absolute": true
+        }
+      },
+      {
+        "nodeId": "60:1858",
+        "kind": "row",
+        "name": "TopBar",
+        "layout": {
+          "padding": [
+            20,
+            54,
+            20,
+            0
+          ],
+          "gap": 12,
+          "mainAxis": "start",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug"
+        },
+        "children": [
+          {
+            "nodeId": "60:1859",
+            "kind": "row",
+            "name": "StarPill",
+            "layout": {
+              "padding": [
+                8.0,
+                2.0,
+                26.0,
+                2.0
+              ],
+              "gap": 14,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": 44,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "gradient": {
+                "type": "linear",
+                "stops": [
+                  {
+                    "position": 0,
+                    "color": "color_yellow_50"
+                  },
+                  {
+                    "position": 1,
+                    "color": "color_yellow_100_4"
+                  }
+                ],
+                "angle": 90,
+                "from": [
+                  0.5,
+                  0
+                ],
+                "to": [
+                  0.5,
+                  1
+                ]
+              },
+              "radius": 22,
+              "border": {
+                "color": "color_white_a90",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 3,
+                  "blur": 6,
+                  "spread": 0,
+                  "color": "color_blue_600_a25"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "60:1860",
+                "kind": "icon",
+                "name": "StarIcon",
+                "ref": "ic_star",
+                "layout": {
+                  "width": 34,
+                  "height": 34
+                }
+              },
+              {
+                "nodeId": "60:1862",
+                "kind": "text",
+                "name": "StarPillValue",
+                "ref": "60:1862",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "60:1863",
+            "kind": "spacer",
+            "name": "TopBarSpacer",
+            "layout": {
+              "width": "fill",
+              "height": 10
+            }
+          },
+          {
+            "nodeId": "60:1864",
+            "kind": "row",
+            "name": "CoinPill",
+            "layout": {
+              "padding": [
+                8.0,
+                2.0,
+                26.0,
+                2.0
+              ],
+              "gap": 14,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": 44,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "gradient": {
+                "type": "linear",
+                "stops": [
+                  {
+                    "position": 0,
+                    "color": "color_yellow_50"
+                  },
+                  {
+                    "position": 1,
+                    "color": "color_yellow_100_4"
+                  }
+                ],
+                "angle": 90,
+                "from": [
+                  0.5,
+                  0
+                ],
+                "to": [
+                  0.5,
+                  1
+                ]
+              },
+              "radius": 22,
+              "border": {
+                "color": "color_white_a90",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 3,
+                  "blur": 6,
+                  "spread": 0,
+                  "color": "color_blue_600_a25"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "60:1865",
+                "kind": "card",
+                "name": "Coin",
+                "layout": {
+                  "width": 34,
+                  "height": 34
+                },
+                "style": {
+                  "background": "color_yellow_400_4",
+                  "border": {
+                    "color": "color_orange_500",
+                    "width": 3,
+                    "align": "inside"
+                  }
+                },
+                "props": {
+                  "shape": "circle"
+                }
+              },
+              {
+                "nodeId": "60:1866",
+                "kind": "text",
+                "name": "CoinPillValue",
+                "ref": "60:1866",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "60:1867",
+            "kind": "icon",
+            "name": "SettingsButton",
+            "ref": "ic_settings_button",
+            "layout": {
+              "width": 46,
+              "height": 46
+            },
+            "props": {
+              "bleed": [
+                6,
+                3,
+                6,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "nodeId": "72:1828",
+        "kind": "spacer",
+        "name": "CityHomeSpacer",
+        "layout": {
+          "mainAxis": "start",
+          "crossAxis": "start",
+          "width": "fill",
+          "height": "fill"
+        }
+      },
+      {
+        "nodeId": "60:1907",
+        "kind": "column",
+        "name": "PlayWrap",
+        "layout": {
+          "padding": [
+            68,
+            8,
+            68,
+            56
+          ],
+          "mainAxis": "start",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug"
+        },
+        "children": [
+          {
+            "nodeId": "60:1908",
+            "kind": "column",
+            "name": "PlayButton",
+            "layout": {
+              "padding": [
+                0,
+                14,
+                0,
+                16
+              ],
+              "gap": -2,
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "style": {
+              "gradient": {
+                "type": "linear",
+                "stops": [
+                  {
+                    "position": 0,
+                    "color": "color_green_400"
+                  },
+                  {
+                    "position": 0.5,
+                    "color": "color_green_500_3"
+                  },
+                  {
+                    "position": 1,
+                    "color": "color_green_500_4"
+                  }
+                ],
+                "angle": 0,
+                "from": [
+                  0,
+                  0.5
+                ],
+                "to": [
+                  1,
+                  0.5
+                ]
+              },
+              "radius": 44,
+              "border": {
+                "color": "color_yellow_50_2",
+                "width": 5,
+                "align": "outside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 6,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_green_700_a0"
+                },
+                {
+                  "x": 0,
+                  "y": 0,
+                  "blur": 18,
+                  "spread": 0,
+                  "color": "color_green_300_a55"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "60:1909",
+                "kind": "text",
+                "name": "PlayButtonTitle",
+                "ref": "60:1909",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              },
+              {
+                "nodeId": "60:1910",
+                "kind": "text",
+                "name": "PlayButtonSubtitle",
+                "ref": "60:1910",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "texts": [
+    {
+      "nodeId": "60:1862",
+      "value": "7",
+      "style": "title24ExtraBold",
+      "color": "color_blue_800",
+      "i18nKey": "city_home.star_count",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "60:1866",
+      "value": "350",
+      "style": "title24ExtraBold",
+      "color": "color_blue_800",
+      "i18nKey": "city_home.coin_count",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "60:1909",
+      "value": "OYNA",
+      "style": "display46ExtraBold",
+      "color": "color_green_800",
+      "i18nKey": "city_home.play_cta"
+    },
+    {
+      "nodeId": "60:1910",
+      "value": "Bölüm 9",
+      "style": "display28ExtraBold2",
+      "color": "color_green_800",
+      "i18nKey": "city_home.play_section_subtitle",
+      "isDynamic": true
+    }
+  ],
+  "assets": [
+    {
+      "name": "img_city_home_background",
+      "type": "png",
+      "file": "assets/images/img_city_home_background.png",
+      "width": 860,
+      "height": 1860,
+      "usedBy": [
+        "60:1837"
+      ]
+    },
+    {
+      "name": "ic_star",
+      "type": "svg",
+      "file": "assets/icons/ic_star.svg",
+      "width": 34,
+      "height": 34,
+      "usedBy": [
+        "60:1860"
+      ]
+    },
+    {
+      "name": "ic_settings_button",
+      "type": "svg",
+      "file": "assets/icons/ic_settings_button.svg",
+      "width": 46,
+      "height": 46,
+      "usedBy": [
+        "60:1867"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "nodeId": "60:1867",
+      "trigger": "tap",
+      "intent": "navigate:settings",
+      "target": null
+    },
+    {
+      "nodeId": "60:1908",
+      "trigger": "tap",
+      "intent": "navigate:level_intro",
+      "target": null
+    }
+  ],
+  "notes": [
+    "Arka plan (60:1837, city-home) tam ekran; TopBar ve PlayWrap Stack'te üstte. Serbest konumlu Background (24:1250) için Stack ile üst üste bindirilir.",
+    "Yıldız ve coin sayaçları yerel kayıttan okunur, değerler dinamik.",
+    "Dişli (60:1867) → settings (dev notu).",
+    "OYNA (60:1908) → level_intro. Varsayıldı: son bölümün başlangıcı; dev notunda OYNA hedefi yok.",
+    "'Bölüm seç' girişi bu ekranın IR'ında düğüm olarak yok; dev notunda var. Karar bekliyor.",
+    "Sıradaki bina kartı ve 'Yenile' vurgusu bu ekranda yok; bina dokunma alanı tanımlı değil (görsel içinde)."
+  ],
+  "devNotes": [
+    "Şehir ana sayfa",
+    "Üstte coin ve yıldız sayacı (yerel kayıttan). Bina, toplanan yıldıza göre yenilenir.",
+    "Bölüm seç → Bölüm seç ekranı; Sıradaki bina → yıldız gereksinimi; dişli → Ayarlar.",
+    "Yıldız yeterliyse bina kartında 'Yenile' vurgulanır."
+  ]
+}

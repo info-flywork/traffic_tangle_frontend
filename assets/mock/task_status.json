@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "message": "ok",
+  "data": {
+    "id": "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d",
+    "kind": "demo",
+    "status": "done",
+    "stage": null,
+    "progress": 100,
+    "eta_s": null,
+    "result": {},
+    "error": null
+  }
+}

@@ -1,0 +1,1099 @@
+{
+  "screens": [
+    {
+      "id": "splash",
+      "dir": "splash",
+      "kind": "screen",
+      "irFiles": [
+        "screen_01_01_splash_typewriter.json"
+      ],
+      "route": {
+        "name": "splash",
+        "path": "/splash",
+        "initial": true
+      },
+      "states": [
+        "SplashAnimating",
+        "SplashReady"
+      ],
+      "events": [
+        "SplashStarted",
+        "SplashAnimationFinished"
+      ],
+      "repositories": [
+        "ProgressRepository",
+        "SettingsRepository"
+      ],
+      "usesShared": [],
+      "notes": [
+        "'flywork' daktilo animasyonu ~2 sn (AppMotion ile, harf harf). Dokunarak geçilmez. Bu sürede ProgressRepository.watchProgress + getSavedGame + SettingsRepository paralel yüklenir ((a, b, c).wait — AR-38). Animasyon bir efekttir; yükleme bitince ek bekleme YOK (AR-36): yönlendirme = max(animasyon sonu, yükleme sonu).",
+        "Yönlendirme (dev not): tutorialSeen=false → context.go(game, extra: GameArgs.tutorial()); kayıtlı yarım bölüm varsa → context.go(game, extra: GameArgs.resume(savedGame)); diğer → context.go(city).",
+        "Arka plan düz yeşil (IR background), yazı display64Regular. Müzik burada SoundManager.startMusic() ile başlar (ayar açıksa)."
+      ]
+    },
+    {
+      "id": "city_home",
+      "dir": "city_home",
+      "kind": "screen",
+      "irFiles": [
+        "city_home.json"
+      ],
+      "route": {
+        "name": "city",
+        "path": "/city"
+      },
+      "persist": true,
+      "states": [
+        "CityHomeLoading",
+        "CityHomeLoaded",
+        "CityHomeError"
+      ],
+      "events": [
+        "CityHomeStarted",
+        "CityHomePlayTapped",
+        "CityHomeStarsTapped"
+      ],
+      "repositories": [
+        "ProgressRepository",
+        "CityRepository",
+        "LevelRepository"
+      ],
+      "usesShared": [
+        "AppCounterPill",
+        "AppIconCircleButton",
+        "AppBackdrop"
+      ],
+      "notes": [
+        "Tam ekran img_city_home_background; üstte yıldız pili (sol, cam stil: radius 22, kenarlık color_white_a90, gölge color_blue_600_a25), coin pili ve dişli (sağ).",
+        "OYNA / 'Bölüm N' (N = highestUnlockedLevel; hepsi bittiyse lastPlayedLevel) → context.push(game, extra: GameArgs.play(N)). Oyun ekranı bölüm başlıyor aşamasıyla açılır.",
+        "Dişli → push(settings). Yıldız pili → push(buildingNext) (konseye giden karar #3 — dev nottaki 'Sıradaki bina' girişi için tasarımda düğüm yok). Bölüm seç girişi: Sıradaki bina 'Bölüm oyna' ve oyun içi bölüm başlıyor geri dönüşü üzerinden (karar #3).",
+        "Yıldız yeterli ve sıradaki bina yenilenmemişse (CityRepository.nextBuilding.requiredStars <= stars) yıldız pili nabız animasyonuyla vurgulanır (dev not 'Yenile vurgusu' — görünüm Figma'yı değiştirmez, yalnızca AppMotion ölçek nabzı).",
+        "Veri yerel, her zaman var: hata durumu yalnızca kayıt okunamazsa (Tekrar dene). Liste yok → boş durum yok."
+      ]
+    },
+    {
+      "id": "building_next",
+      "dir": "building_next",
+      "kind": "screen",
+      "irFiles": [
+        "building_next.json",
+        "stars_missing.json"
+      ],
+      "route": {
+        "name": "buildingNext",
+        "path": "/building-next"
+      },
+      "states": [
+        "BuildingNextLoading",
+        "BuildingNextLoaded",
+        "BuildingNextAllRenewed",
+        "BuildingNextError"
+      ],
+      "events": [
+        "BuildingNextStarted",
+        "BuildingNextRenewTapped",
+        "BuildingNextPlayTapped"
+      ],
+      "repositories": [
+        "CityRepository",
+        "ProgressRepository"
+      ],
+      "usesShared": [
+        "AppTitlePill",
+        "AppIconCircleButton",
+        "AppCreamCard",
+        "AppProgressBar",
+        "AppGameButton",
+        "AppBackdrop"
+      ],
+      "notes": [
+        "Kart: bina görseli, ad, 'Bina 3/10' rozeti, eşik metni, AppProgressBar (stars / requiredStars), eksik metni (kırmızı).",
+        "Yenile: stars >= requiredStars → yeşil (primary) ve etkin; CityRepository.renewBuilding(id) → context.go(buildingRenewed, extra: Building). Yetersiz → Figma'daki gri kilitli görünüm (color_gray_200, kilit ikonu) ama dokunulabilir: AppDialogs.showStarsMissing(...) (stars_missing karesi bu dialogdur).",
+        "'Bölüm oyna' → push(sectionSelect) (dev not stars_missing: yıldız kazanılabilecek bölümler; karar #3). Geri ikon → pop.",
+        "Metinler tasarımdan: '10 bölüm', '3 bölüm eksik' — 1 yıldız = ilk kez bitirilen 1 bölüm olduğu için sayı yıldız eşiğiyle aynıdır (varsayım).",
+        "Kasabanın 10 binası da yenilendiyse BuildingNextAllRenewed: kart 'sıradaki dünyayı aç' bilgisine döner (AppEmptyState benzeri metin + Bölüm oyna)."
+      ]
+    },
+    {
+      "id": "building_renewed",
+      "dir": "building_renewed",
+      "kind": "screen",
+      "irFiles": [
+        "building_renewed.json"
+      ],
+      "route": {
+        "name": "buildingRenewed",
+        "path": "/building-renewed"
+      },
+      "states": [
+        "BuildingRenewedAnimating",
+        "BuildingRenewedReady"
+      ],
+      "events": [
+        "BuildingRenewedStarted",
+        "BuildingRenewedAnimationFinished"
+      ],
+      "repositories": [
+        "CityRepository",
+        "ProgressRepository"
+      ],
+      "usesShared": [
+        "AppRewardLayout",
+        "AppCounterPill",
+        "AppGameButton"
+      ],
+      "notes": [
+        "extra: Building (AR-31) — ekran ilk karede veriyle açılır. Görsel renewedImage; alt başlık 'Sıradaki bina: <shortName>' CityRepository.nextBuilding'den.",
+        "Ödül +200 coin renewBuilding içinde kaydedilir (ekran değil repository). Yenileme animasyonu (görsel çapraz geçiş + konfeti, AppMotion.slow) bitene kadar 'Devam et' pasif (dev not).",
+        "Devam et → context.go(city). Coin pili dokunulmaz (mağaza yok — karar #4)."
+      ]
+    },
+    {
+      "id": "section_select",
+      "dir": "section_select",
+      "kind": "screen",
+      "irFiles": [
+        "section_select.json",
+        "section_locked.json"
+      ],
+      "route": {
+        "name": "sectionSelect",
+        "path": "/levels"
+      },
+      "states": [
+        "SectionSelectLoading",
+        "SectionSelectLoaded",
+        "SectionSelectError"
+      ],
+      "events": [
+        "SectionSelectStarted",
+        "SectionSelectWorldChanged",
+        "SectionSelectLevelTapped"
+      ],
+      "repositories": [
+        "LevelRepository",
+        "ProgressRepository"
+      ],
+      "usesShared": [
+        "AppTitlePill",
+        "AppIconCircleButton",
+        "AppCreamCard",
+        "AppGameButton",
+        "AppBackdrop"
+      ],
+      "notes": [
+        "10 dünya × 20 bölüm. Kart 'Dünya N · 20 bölüm' + 5×4 karo ızgarası (64×64, radius 12, color_yellow_100, kenarlık color_border). Figma'da tam 20 karo — golden verisi 20 karo, hepsi 'tamamlandı' (dolu yıldız) olmalı.",
+        "Karo durumları (dev not): tamamlandı = sayı + dolu yıldız (img_star); açık = sayı + boş yıldız (aynı yıldız %35 opak / gri); kilitli = kilit ikonu (section_locked arka planındaki karolar). Durum PlayerProgress'ten hesaplanır (state'te, varlık değil).",
+        "Dünyalar arası yatay kaydırma (PageView, kartın içinde); açılışta lastPlayedLevel'ın dünyası. Figma'da ok / sekme yok — yalnız kaydırma (varsayım).",
+        "Açık / tamamlanmış karo → context.push(game, extra: GameArgs.play(n)). Kilitli karo → AppDialogs.showLevelLocked(lockedLevel: n, requiredLevel: highestUnlockedLevel, onPlay: → GameArgs.play(highestUnlockedLevel)).",
+        "Geri (ikon + alt 'Geri' butonu) → pop, yığında yoksa go(city).",
+        "section_locked karesinin arka planındaki kart ('Dünya 1 · Güneşli Kasaba 8/20', 'Sıradaki: Bölüm 9', 'Bölüm 9'u oyna', 'Şehre dön') section_select'ten farklı bir yerleşim; plan section_select yerleşimini kullanır (karar #6)."
+      ]
+    },
+    {
+      "id": "settings",
+      "dir": "settings",
+      "kind": "screen",
+      "irFiles": [
+        "settings.json"
+      ],
+      "route": {
+        "name": "settings",
+        "path": "/settings"
+      },
+      "states": [
+        "SettingsLoading",
+        "SettingsLoaded"
+      ],
+      "events": [
+        "SettingsStarted",
+        "SettingsSoundToggled",
+        "SettingsMusicToggled",
+        "SettingsVibrationToggled",
+        "SettingsPrivacyTapped"
+      ],
+      "repositories": [
+        "SettingsRepository"
+      ],
+      "usesShared": [
+        "AppTitlePill",
+        "AppIconCircleButton",
+        "AppCreamCard",
+        "AppGameButton",
+        "AppBackdrop"
+      ],
+      "notes": [
+        "Anahtarlar (56×32, açık color_primary, kapalı color_gray_200) anında SettingsRepository'ye yazılır ve SoundManager / HapticManager'a uygulanır (iyimser: önce state).",
+        "Dil satırı: uygulamanın tek dili gösterilir; dil kararı #1'e bağlı. Tek dil kalırsa satır bilgi satırıdır (ok ikonu kalır, dokunuş yok değil: cihazın uygulama dil ayarını açar — app_settings / openAppSettings; varsayım). Sürüm satırı package_info_plus'tan.",
+        "'Gizlilik ve destek' → url_launcher ile AppConfig.privacyUrl (mağaza gereği; mobile-release-readiness).",
+        "Geri → pop: açıldığı yere döner (Şehir ya da oyun içi duraklatma kartı — oyun ekranı yığında kaldığı için bölüm durumu korunur)."
+      ]
+    },
+    {
+      "id": "game",
+      "dir": "game",
+      "kind": "screen",
+      "irFiles": [
+        "tutorial.json",
+        "level_intro.json",
+        "game_board.json",
+        "puzzle_alt.json",
+        "puzzle_50.json",
+        "frozen_blockers.json",
+        "wrong_color.json",
+        "door_locked.json",
+        "gate_opened.json",
+        "low_moves.json",
+        "hint_highlight.json",
+        "hint_no_coin.json",
+        "hint_none.json",
+        "paused.json",
+        "reset_confirm.json",
+        "resume_board.json",
+        "out_of_moves.json"
+      ],
+      "route": {
+        "name": "game",
+        "path": "/game"
+      },
+      "states": [
+        "GameLoading",
+        "GameReady",
+        "GameError"
+      ],
+      "events": [
+        "GameStarted",
+        "GameIntroDismissed",
+        "GameCarMoved",
+        "GameMoveRejected",
+        "GameCarExited",
+        "GameGateOpened",
+        "GameNoticeDismissed",
+        "GameTimeUp",
+        "GamePauseTapped",
+        "GameResumeTapped",
+        "GameResetTapped",
+        "GameResetConfirmed",
+        "GameResetCancelled",
+        "GameHintTapped",
+        "GameColorBoxTapped",
+        "GameColorPicked",
+        "GameFreezeTapped",
+        "GameMagicWandTapped",
+        "GameCarWanded",
+        "GameExtraTimeBought",
+        "GameRetryTapped",
+        "GameResumeSavedTapped",
+        "GameRestartSavedTapped",
+        "GameTutorialStepDone",
+        "GameTutorialSkipped",
+        "GameAppBackgrounded"
+      ],
+      "repositories": [
+        "LevelRepository",
+        "ProgressRepository",
+        "SettingsRepository"
+      ],
+      "usesShared": [
+        "AppTitlePill",
+        "AppCounterPill",
+        "AppIconCircleButton",
+        "AppCreamCard",
+        "AppGameButton",
+        "AppBackdrop"
+      ],
+      "notes": [
+        "TEK oyun ekranı; 17 kare bu ekranın aşamalarıdır (plan.game.phases). Dialog / rota değildir. State: GameReady(phase, snapshot, coins, notice, freezeCount, wandCount, hintFree…). Saniye sayacı BLoC'a girmez: HUD süresi kontrolcünün ValueNotifier'ı (ValueListenableBuilder).",
+        "extra: GameArgs { mode: play | tutorial | resume, levelNumber, SavedGame? } — rota argümanı. Doğrudan açılırsa (extra yok) highestUnlockedLevel.",
+        "Yerleşim (yukarıdan): üst bar [duraklat 48 | (coin pili yalnız ipucu aşamalarında) | Bölüm N pili]; HUD kartı [Süre 01:24 + süre çubuğu | Kalan araçlar: renk/şekil çipleri x/y, bitince ✓]; bilgi / uyarı bandı (mavi color_blue_400; yanlış kapı kırmızı color_red_400); 4 renk göstergesi; tahta 356×356 (6×6; 8×8'de hücre küçülür, dokunma ≥44 px); alt araç çubuğu 4 kart (136 yükseklik): Süreyi Dondur (rozet stok), Sihirli Çubuk (rozet stok), Renk Kutusu (150), İpucu (100; B01–B03 'ücretsiz').",
+        "Tahta çizimi: sıra tabanlı → widget'lar (woodbloom kalıbı); araçlar img_car_<renk>_2 / img_car_yellow_3 (otobüs) / img_car_frozen_2 görselleri, kapılar ic_gate_* ikonları. Sürükleme ekseni araçta, hücreye oturma motorda (lib/domain/game). Geri dönen araç (yanlış kapı / kilitli kapı) AppMotion ile önceki hücreye kayar.",
+        "Bilgi bandı içeriği: intro (\"Bölüm N başlıyor\" + kural + 'Hamle sınırı: M'), seviye ipucu (Yeni düzen / 8×8 / donmuş araçlar), uyarılar (wrongColor 2 sn sonra ya da dokunuşla kapanır; doorLocked; gateOpened; lowMoves; hintHighlight). Bant metinleri LocaleKeys + args (renk adı, sayı).",
+        "Modal kartlar (scrim color_black_a8 benzeri + AppCreamCard 350 genişlik): paused, resetConfirm, hintNoCoin, hintNone, resumeOffer, outOfTime — oyun ekranının Stack'inde, showDialog DEĞİL. Modal açıkken tahta ve süre durur.",
+        "Sonuç: tüm araçlar çıkınca ProgressRepository.completeLevel → context.go(levelComplete, extra: LevelResult). Şehre dön → kayıt (saveGame) + go(city). Ayarlar → push(settings).",
+        "Uygulama arka plana gidince (WidgetsBindingObserver) paused aşaması + saveGame. Android geri: intro'da go(sectionSelect) (dev not: Geri → Bölüm seç), oynarken paused.",
+        "Dev not: Bölüm verisi (tahta, hamle sınırı) intro aşamasında LevelRepository.getLevel ile yüklenir; ekran sabit kodlanmaz."
+      ]
+    },
+    {
+      "id": "level_complete",
+      "dir": "level_complete",
+      "kind": "screen",
+      "irFiles": [
+        "level_complete.json",
+        "world_complete.json",
+        "final_200.json"
+      ],
+      "route": {
+        "name": "levelComplete",
+        "path": "/level-complete"
+      },
+      "states": [
+        "LevelCompleteAnimating",
+        "LevelCompleteReady"
+      ],
+      "events": [
+        "LevelCompleteStarted",
+        "LevelCompleteAnimationFinished",
+        "LevelCompleteNextTapped",
+        "LevelCompleteReplayTapped"
+      ],
+      "repositories": [
+        "ProgressRepository"
+      ],
+      "usesShared": [
+        "AppRewardLayout",
+        "AppCounterPill",
+        "AppGameButton"
+      ],
+      "notes": [
+        "extra: LevelResult (zorunlu; yoksa go(city)). kind: level → 'Bölüm tamamlandı!' (+50), world → 'Dünya N tamamlandı!' (+500, yeni dünya adı), finale → 'Final' pili, kupa görseli img_trophy, '200 bölümün hepsi bitti!' (+1000). Aynı düzen, farklı içerik → tek ekran.",
+        "Ödül repository'de zaten kaydedildi (completeLevel); ekran yalnızca coin sayacını eski → yeni değere sayarak gösterir. Ödül animasyonu bitene kadar butonlar pasif (dev not).",
+        "level: Sonraki bölüm → go(game, extra: GameArgs.play(n+1)); Şehre dön → go(city). world: Sonraki dünya → go(game, GameArgs.play(n+1)); Şehre dön → go(city). finale: Şehre dön → go(city); 'Bölümleri tekrar oyna' → go(sectionSelect) (dünya 1). Final bir kez: markFinaleShown.",
+        "buildingReady true ise şehre dönüşte yıldız pili vurgulanır (city_home)."
+      ]
+    }
+  ],
+  "sharedWidgets": [
+    {
+      "name": "title_pill",
+      "class": "AppTitlePill",
+      "file": "lib/core/widgets/app_title_pill.dart",
+      "usedBy": [
+        "building_next",
+        "section_select",
+        "settings",
+        "game",
+        "level_complete",
+        "building_renewed"
+      ],
+      "irRefs": [
+        "level_complete:13:398",
+        "building_next:13:354",
+        "game_board:21:598"
+      ],
+      "spec": "Üst bar başlık hapı. props: String label, VoidCallback? onTap (genelde null). Yükseklik 44, genişlik hug, yatay padding 26 (dikey 2), radius 999, zemin ColorName.colorYellow100, kenarlık 2 px ColorName.colorBorder (inside), gölge (0,4) blur 12 ColorName.colorOrange800A18. Metin AppTextStyles.title22ExtraBold, renk colorOrange800, tek satır."
+    },
+    {
+      "name": "counter_pill",
+      "class": "AppCounterPill",
+      "file": "lib/core/widgets/app_counter_pill.dart",
+      "usedBy": [
+        "city_home",
+        "building_renewed",
+        "level_complete",
+        "game"
+      ],
+      "irRefs": [
+        "level_complete:13:400",
+        "level_complete:13:421",
+        "city_home:StarPill"
+      ],
+      "spec": "İkon + değer hapı (coin bakiyesi, '+50' ödül, yıldız). props: AppCounterIcon icon (coin | star), String value, AppCounterPillStyle style = cream, bool animateValue = false (eski → yeni sayma, AppMotion.medium). cream: yükseklik 44, padding sol 8 sağ 16, gap 6, radius 999, zemin colorYellow100, kenarlık 2 colorBorder, gölge (0,4,12) colorOrange800A18; ikon 32×32 (Assets img_coin / img_star); değer title22ExtraBold colorOrange800. glass (city_home): padding sol 8 sağ 26, radius 22, kenarlık colorWhiteA90, gölge colorBlue600A25, zemin IR'daki. AppPressable ile sarılır yalnız onTap verilirse."
+    },
+    {
+      "name": "icon_circle_button",
+      "class": "AppIconCircleButton",
+      "file": "lib/core/widgets/app_icon_circle_button.dart",
+      "usedBy": [
+        "city_home",
+        "building_next",
+        "section_select",
+        "settings",
+        "game"
+      ],
+      "irRefs": [
+        "section_select:BackIconButton",
+        "game_board:PauseButton",
+        "city_home:SettingsButton",
+        "hint_no_coin:ModalCloseButton"
+      ],
+      "spec": "Yuvarlak ikon butonu (geri, duraklat, dişli, modal kapat X). props: SvgGenImage icon, VoidCallback onTap, double size = 48 (dişli 46), String semanticLabel (LocaleKeys). İkon SVG'si Figma'da dairesel zemini içeriyor → yalnızca ikon çizilir, dokunma alanı ≥48; AppPressable basma ölçeği."
+    },
+    {
+      "name": "game_button",
+      "class": "AppGameButton",
+      "file": "lib/core/widgets/app_game_button.dart",
+      "usedBy": [
+        "building_next",
+        "building_renewed",
+        "section_select",
+        "settings",
+        "game",
+        "level_complete"
+      ],
+      "irRefs": [
+        "level_complete:13:426",
+        "level_complete:13:432",
+        "paused:ResetLevelButton",
+        "hint_none:ContinueButton",
+        "building_next:BuildingRenewButton"
+      ],
+      "spec": "Oyunun 3B 'kalın tabanlı' butonu (mevcut AppButton uymuyor). props: String label, VoidCallback? onPressed, SvgGenImage? icon, AppGameButtonVariant variant (green | blue | red | cream | disabled), AppGameButtonSize size (large 68 | medium 56), Widget? trailing (ör. '100' coin), bool autofocus. Genişlik fill, radius 18, yatay padding large 28 / medium 20, gap 10, ikon large 28 / medium 22. Zemin + alt sert gölge (0,5, blur 0): green colorPrimary / colorGreen700; blue colorBlue400 / colorBlue600; red colorRed400 / colorRed600; cream colorYellow100 + 2 px colorBorder kenarlık / colorBorder; disabled colorGray200 / colorGray300 (kilit ikonu ile). Ayrıca iç üst parlama inset (0,2) colorWhiteA35. Etiket: large ≈ AppTextStyles.title22ExtraBold, medium ≈ body17/16ExtraBold — kesin stil IR label text'inden; renk beyaz, cream'de colorOrange800. Basınca 3 px aşağı iner ve gölge 2'ye düşer (AppMotion.fast); onPressed null → %50 opak. 'disabled' varyantı görünüm içindir, onPressed verilebilir (Yenile → yıldız eksik)."
+    },
+    {
+      "name": "cream_card",
+      "class": "AppCreamCard",
+      "file": "lib/core/widgets/app_cream_card.dart",
+      "usedBy": [
+        "building_next",
+        "section_select",
+        "settings",
+        "game",
+        "level_complete",
+        "building_renewed"
+      ],
+      "irRefs": [
+        "level_complete:13:406",
+        "paused:PauseModal",
+        "building_next:BuildingCard"
+      ],
+      "spec": "Krem kart / modal gövdesi. props: Widget child, EdgeInsets padding = all(26), double? width (modal 350), Widget? closeButton (sağ üst köşeye −8/−12 kaydırılmış AppIconCircleButton). radius 24, zemin colorYellow100, kenarlık 2 colorBorder, gölge (0,4,12) colorOrange800A18. Yardımcı AppCardHeader(title, body, Widget? badge): başlık display28ExtraBold colorOrange800 ortalı, gövde ortalı (IR ModalHeaderBody stili), yatay padding 40, gap 8; badge (88 px daire, ikon: kilit / ampul / coin / yeniden dene) başlığın üstünde."
+    },
+    {
+      "name": "progress_bar",
+      "class": "AppProgressBar",
+      "file": "lib/core/widgets/app_progress_bar.dart",
+      "usedBy": [
+        "building_next",
+        "game"
+      ],
+      "irRefs": [
+        "building_next:Track",
+        "stars_missing:ProgressTrack"
+      ],
+      "spec": "Yatay ilerleme çubuğu. props: double value (0–1), double height = 18, Color? fillColor (varsayılan colorPrimary), Color? trackColor (colorYellow100_5). radius 999; değer değişince AppMotion.medium ile dolar. Oyun HUD'unun süre çubuğunda (ince, renk süreye göre yeşil→sarı→kırmızı) da kullanılır."
+    },
+    {
+      "name": "backdrop",
+      "class": "AppBackdrop",
+      "file": "lib/core/widgets/app_backdrop.dart",
+      "usedBy": [
+        "city_home",
+        "building_next",
+        "section_select",
+        "settings",
+        "game",
+        "level_complete",
+        "building_renewed"
+      ],
+      "irRefs": [
+        "section_select:CityBackdrop",
+        "game_board:img_bg_game",
+        "level_complete:13:392"
+      ],
+      "spec": "Tam ekran arka plan görseli + üstünde içerik. props: AppBackdropImage image (city | game | celebrate | cityHome), Widget child, bool dimmed = false (modal scrim: colorBlackA8 benzeri karartma, IR Scrim rengi). Görsel BoxFit.cover, Positioned.fill, cacheWidth ekran genişliğine göre (AR-32). Child SafeArea içinde."
+    },
+    {
+      "name": "reward_layout",
+      "class": "AppRewardLayout",
+      "file": "lib/core/widgets/app_reward_layout.dart",
+      "usedBy": [
+        "level_complete",
+        "building_renewed"
+      ],
+      "irRefs": [
+        "level_complete:13:391",
+        "building_renewed:24:1595",
+        "final_200:22:932",
+        "world_complete:22:888"
+      ],
+      "spec": "Kutlama ekranı iskeleti: AppBackdrop(celebrate) + padding (16,54,16,34) + üst bar [AppTitlePill sol | AppCounterPill coin sağ] + Spacer + AppCreamCard (padding 26, gap 16: opsiyonel görsel (radius 16, building / trophy), AppCardHeader, ödül AppCounterPill '+N', eylemler gap 14) + Spacer. props: String pillLabel, int coinBalance, int? previousCoinBalance (sayma animasyonu), Widget? image, String title, String body, int reward, List<Widget> actions, bool actionsEnabled. Kart girişi AppEntrance ölçek+fade; actionsEnabled false iken butonlar IgnorePointer + %60 opak."
+    }
+  ],
+  "dialogs": [
+    {
+      "method": "showLevelLocked",
+      "widget": "LevelLockedDialog",
+      "irFile": "section_locked.json",
+      "usedBy": [
+        "section_select"
+      ],
+      "params": [
+        "int lockedLevel",
+        "int requiredLevel",
+        "VoidCallback onPlay"
+      ],
+      "notes": "AppCreamCard 350 + kapat X; 88 px kilit rozeti; başlık 'Bölüm {lockedLevel} kilitli', gövde 'Bölümler sırayla açılır. Önce Bölüm {requiredLevel}'u bitir.'; green large 'Bölüm {requiredLevel}'u oyna' → onPlay; cream medium 'Tamam' → kapat. Scrim dokunuşu kapatır (barrierDismissible true). Türkçe ek ('9'u') sayıya göre değişir — dil kararı #1'e bağlı; tr kalırsa ek yardımcı fonksiyonla."
+    },
+    {
+      "method": "showStarsMissing",
+      "widget": "StarsMissingDialog",
+      "irFile": "stars_missing.json",
+      "usedBy": [
+        "building_next"
+      ],
+      "params": [
+        "int missing",
+        "int required",
+        "int current",
+        "String buildingShortName",
+        "VoidCallback onPlay"
+      ],
+      "notes": "Başlık '{missing} bölüm eksik', gövde '{buildingShortName} için {required} bölüm gerekiyor, sende {current} var. Bölüm oynayarak ilerle.'; green large 'Bölüm oyna' → onPlay (building_next push(sectionSelect)); cream medium 'Vazgeç' ve X → kapat (Sıradaki bina'da kalır). Scrim dokunuşu kapatmaz (IR varsayımı)."
+    }
+  ],
+  "repositories": [
+    {
+      "class": "ProgressRepository",
+      "file": "lib/data/repository/progress_repository.dart",
+      "owner": "_game",
+      "notes": "Yerel kalıcı ilerleme (SharedPrefManager, JSON PlayerProgress + SavedGame). Bütün değişiklikler buradan (AR-29); BehaviorSubject/StreamController ile watchProgress canlı — coin / yıldız her ekranda aynı karede değişir. Ekonomi sabitleri GameConfig'ten (lib/domain/game/game_config.dart). Endpoint'ler ileride backend için sözleşme.",
+      "methods": [
+        {
+          "name": "watchProgress",
+          "returns": "Stream<PlayerProgress>",
+          "endpoint": "GET /me/progress",
+          "screens": [
+            "splash",
+            "city_home",
+            "building_next",
+            "section_select",
+            "game",
+            "level_complete",
+            "building_renewed"
+          ]
+        },
+        {
+          "name": "completeLevel",
+          "returns": "LevelResult",
+          "endpoint": "POST /levels/:number/complete",
+          "screens": [
+            "game"
+          ]
+        },
+        {
+          "name": "spendCoins",
+          "returns": "bool",
+          "endpoint": "POST /wallet/spend",
+          "screens": [
+            "game"
+          ],
+          "note": "amount + BoosterType (hint 100, colorBox 150, extraTime 100); yetersizse false, düşüm yok"
+        },
+        {
+          "name": "useBooster",
+          "returns": "bool",
+          "endpoint": "POST /boosters/:type/use",
+          "screens": [
+            "game"
+          ],
+          "note": "freezeTime / magicWand stoktan 1 düşer; stok 0 → false"
+        },
+        {
+          "name": "addCoins",
+          "returns": "void",
+          "endpoint": "POST /wallet/earn",
+          "screens": [
+            "building_renewed"
+          ],
+          "note": "bina yenileme ödülü CityRepository'den çağrılır"
+        },
+        {
+          "name": "setLastPlayedLevel",
+          "returns": "void",
+          "endpoint": "PUT /me/progress/last-played",
+          "screens": [
+            "game"
+          ]
+        },
+        {
+          "name": "markTutorialSeen",
+          "returns": "void",
+          "endpoint": "PUT /me/flags",
+          "screens": [
+            "game"
+          ]
+        },
+        {
+          "name": "markFinaleShown",
+          "returns": "void",
+          "endpoint": "PUT /me/flags",
+          "screens": [
+            "level_complete"
+          ]
+        },
+        {
+          "name": "getSavedGame",
+          "returns": "SavedGame?",
+          "endpoint": "GET /me/saved-game",
+          "screens": [
+            "splash",
+            "game"
+          ]
+        },
+        {
+          "name": "saveGame",
+          "returns": "void",
+          "endpoint": "PUT /me/saved-game",
+          "screens": [
+            "game"
+          ]
+        },
+        {
+          "name": "clearSavedGame",
+          "returns": "void",
+          "endpoint": "DELETE /me/saved-game",
+          "screens": [
+            "game"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "LevelRepository",
+      "file": "lib/data/repository/level_repository.dart",
+      "owner": "_game",
+      "notes": "Salt okunur katalog: assets/levels/levels.json (200 bölüm, f2f-game-engine üretir ve çözücüyle doğrular) + assets/data/worlds.json (10 dünya). Bellekte tutulur (ilk okumadan sonra anında).",
+      "methods": [
+        {
+          "name": "getLevel",
+          "returns": "LevelDefinition (lib/domain/game)",
+          "endpoint": "GET /levels/:number",
+          "screens": [
+            "game"
+          ]
+        },
+        {
+          "name": "listWorlds",
+          "returns": "List<World>",
+          "endpoint": "GET /worlds",
+          "screens": [
+            "section_select",
+            "city_home",
+            "level_complete"
+          ]
+        },
+        {
+          "name": "worldOf",
+          "returns": "World",
+          "screens": [
+            "section_select",
+            "game",
+            "level_complete"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "CityRepository",
+      "file": "lib/data/repository/city_repository.dart",
+      "owner": "building_next",
+      "notes": "Bina kataloğu assets/data/buildings.json (10 kasaba × 10 bina; eşikler artan, kasaba 1: 2,4,10,12,14,15,16,17,18,20 — 3. bina Kütüphane 10) + PlayerProgress.renewedBuildingIds. Yıldız harcanmaz (dev not).",
+      "methods": [
+        {
+          "name": "watchNextBuilding",
+          "returns": "Stream<Building?>",
+          "endpoint": "GET /city/next-building",
+          "screens": [
+            "city_home",
+            "building_next",
+            "building_renewed"
+          ]
+        },
+        {
+          "name": "renewBuilding",
+          "returns": "Building",
+          "endpoint": "POST /buildings/:id/renew",
+          "screens": [
+            "building_next"
+          ],
+          "note": "stars >= requiredStars değilse StarsMissing hatası; başarıda isRenewed + renewedBuildingIds + addCoins(renewReward)"
+        }
+      ]
+    },
+    {
+      "class": "SettingsRepository",
+      "file": "lib/data/repository/settings_repository.dart",
+      "owner": "settings",
+      "notes": "SharedPrefManager; watchSettings canlı — SoundManager / HapticManager dinler (DI'da singleton).",
+      "methods": [
+        {
+          "name": "watchSettings",
+          "returns": "Stream<GameSettings>",
+          "endpoint": "GET /me/settings",
+          "screens": [
+            "settings",
+            "splash",
+            "game"
+          ]
+        },
+        {
+          "name": "setSoundEffects",
+          "returns": "void",
+          "endpoint": "PUT /me/settings",
+          "screens": [
+            "settings"
+          ]
+        },
+        {
+          "name": "setMusic",
+          "returns": "void",
+          "endpoint": "PUT /me/settings",
+          "screens": [
+            "settings"
+          ]
+        },
+        {
+          "name": "setVibration",
+          "returns": "void",
+          "endpoint": "PUT /me/settings",
+          "screens": [
+            "settings"
+          ]
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "from": "splash",
+      "trigger": "auto: tutorialSeen=false",
+      "to": "game",
+      "mode": "go",
+      "extra": "GameArgs.tutorial()"
+    },
+    {
+      "from": "splash",
+      "trigger": "auto: kayıtlı yarım bölüm",
+      "to": "game",
+      "mode": "go",
+      "extra": "GameArgs.resume(SavedGame)"
+    },
+    {
+      "from": "splash",
+      "trigger": "auto: diğer",
+      "to": "city",
+      "mode": "go"
+    },
+    {
+      "from": "city_home",
+      "trigger": "OYNA / Bölüm N",
+      "to": "game",
+      "mode": "push",
+      "extra": "GameArgs.play(highestUnlockedLevel)"
+    },
+    {
+      "from": "city_home",
+      "trigger": "dişli",
+      "to": "settings",
+      "mode": "push"
+    },
+    {
+      "from": "city_home",
+      "trigger": "yıldız pili",
+      "to": "buildingNext",
+      "mode": "push"
+    },
+    {
+      "from": "building_next",
+      "trigger": "geri ikon",
+      "to": "back",
+      "mode": "back"
+    },
+    {
+      "from": "building_next",
+      "trigger": "Yenile (yıldız yeterli)",
+      "to": "buildingRenewed",
+      "mode": "go",
+      "extra": "Building"
+    },
+    {
+      "from": "building_next",
+      "trigger": "Yenile (yıldız yetersiz)",
+      "to": "showStarsMissing",
+      "mode": "dialog"
+    },
+    {
+      "from": "building_next",
+      "trigger": "Bölüm oyna",
+      "to": "sectionSelect",
+      "mode": "push"
+    },
+    {
+      "from": "showStarsMissing",
+      "trigger": "Bölüm oyna",
+      "to": "sectionSelect",
+      "mode": "push"
+    },
+    {
+      "from": "showStarsMissing",
+      "trigger": "Vazgeç / X",
+      "to": "back",
+      "mode": "back"
+    },
+    {
+      "from": "building_renewed",
+      "trigger": "Devam et",
+      "to": "city",
+      "mode": "go"
+    },
+    {
+      "from": "section_select",
+      "trigger": "açık / tamamlanmış karo",
+      "to": "game",
+      "mode": "push",
+      "extra": "GameArgs.play(n)"
+    },
+    {
+      "from": "section_select",
+      "trigger": "kilitli karo",
+      "to": "showLevelLocked",
+      "mode": "dialog"
+    },
+    {
+      "from": "showLevelLocked",
+      "trigger": "Bölüm N'u oyna",
+      "to": "game",
+      "mode": "push",
+      "extra": "GameArgs.play(requiredLevel)"
+    },
+    {
+      "from": "showLevelLocked",
+      "trigger": "Tamam / X / scrim",
+      "to": "back",
+      "mode": "back"
+    },
+    {
+      "from": "section_select",
+      "trigger": "Geri (ikon / alt buton)",
+      "to": "back",
+      "mode": "back"
+    },
+    {
+      "from": "settings",
+      "trigger": "Geri (ikon / alt buton)",
+      "to": "back",
+      "mode": "back"
+    },
+    {
+      "from": "game",
+      "trigger": "paused: Ayarlar",
+      "to": "settings",
+      "mode": "push"
+    },
+    {
+      "from": "game",
+      "trigger": "paused / resumeOffer / outOfTime: Şehre dön",
+      "to": "city",
+      "mode": "go"
+    },
+    {
+      "from": "game",
+      "trigger": "intro: Android geri",
+      "to": "sectionSelect",
+      "mode": "go"
+    },
+    {
+      "from": "game",
+      "trigger": "tüm araçlar çıktı",
+      "to": "levelComplete",
+      "mode": "go",
+      "extra": "LevelResult"
+    },
+    {
+      "from": "game",
+      "trigger": "tutorial bitti / Öğreticiyi atla",
+      "to": "city",
+      "mode": "go"
+    },
+    {
+      "from": "level_complete",
+      "trigger": "Sonraki bölüm / Sonraki dünya",
+      "to": "game",
+      "mode": "go",
+      "extra": "GameArgs.play(n+1)"
+    },
+    {
+      "from": "level_complete",
+      "trigger": "Şehre dön",
+      "to": "city",
+      "mode": "go"
+    },
+    {
+      "from": "level_complete",
+      "trigger": "finale: Bölümleri tekrar oyna",
+      "to": "sectionSelect",
+      "mode": "go"
+    }
+  ],
+  "game": {
+    "genre": "sıra tabanlı trafik bulmacası — renkli kapıdan çıkış (car jam / color gate)",
+    "realtime": false,
+    "reference": "woodbloom",
+    "screen": "game",
+    "coreLoop": "Aracı kendi ekseninde (yatay / dikey) sürükle → hücrelere oturur, her yeni hücre 1 hamle → kendi renginde kenar kapısına ulaşınca tahtadan çıkar → bütün araçlar çıkınca bölüm biter. Süre geri sayar; süre (ve varsa hamle sınırı) bitmeden tahtayı boşalt.",
+    "controls": [
+      "drag",
+      "tap"
+    ],
+    "rules": [
+      "Tahta N×M ızgara (6×6, bölüm 50'den itibaren 8×8'e kadar); boyut ve araçlar bölüm verisinden (dev not puzzle_alt).",
+      "Araç uzunluğu 2 (otomobil) ya da 3 (otobüs, img_car_yellow_3); yalnızca kendi ekseninde kayar, başka araca / duvara çarpınca durur, içinden geçemez.",
+      "Araç yeni bir hücreye oturunca 1 hamle sayılır (tutorial: 'Her yeni hücre 1 hamle'). Hamle sayımı sürüklemenin bırakıldığı hücreye göre: kayılan hücre sayısı kadar.",
+      "Kapılar tahta kenarında belirli satır/sütunda, renkli (kırmızı ★, mavi ●, sarı ▲, yeşil ■). Aynı renkteki araç kapının satırında/sütununda kapıya doğru kayarsa çıkar.",
+      "Yanlış renkteki kapıya giden araç geçmez: önceki hücreye geri döner, hamle düşmez, 'Yanlış kapı' bandı 2 sn (ya da dokunuş).",
+      "Kilitli kapı: koşul (ör. '2 kırmızı ★ araç çıkınca') sağlanana kadar geçirmez; araç geri döner, hamle düşmez; koşul sağlanınca 'Kapı açıldı' bandı + kapı açılma animasyonu; açık kalır, kayda girer.",
+      "Donmuş araç (img_car_frozen_2): hareket etmez, rengi gizli; buzKalan sayacı — her araç çıkışında 1 azalır, 0 olunca çözülür ve rengi görünür (varsayım: 'Önlerini aç, buz çözülünce rengi görünür').",
+      "Süre: bölüm başına süre sınırı (HUD 'Süre 01:24' geri sayım); intro kartı kapanıp ilk dokunuşta başlar; modal / duraklatma / arka planda durur. 0 → outOfTime aşaması.",
+      "Hamle sınırı opsiyonel (dev not 'varsa hamle sınırı'): varsa intro'da 'Hamle sınırı: M', kalan 3'te bir kez 'Son 3 hamle' bandı, 0'da araç kalırsa outOfTime kartının hamle varyantı (karar #2).",
+      "Süreyi Dondur: stoktan 1 düşer, süre 10 sn durur (saat ikonu mavi parlar). Sihirli Çubuk: stoktan 1, ardından dokunulan araç (donmuş dahil) tahtadan uçar ve çıkmış sayılır. Stok 0 → kart pasif (%50).",
+      "Renk Kutusu (150 coin): renk seçici açılır ('Bir renk seç: o renkteki tüm araçlar kutuya gider'); seçilen renkteki bütün (donmamış) araçlar kutuya uçar ve çıkmış sayılır. Coin yetersiz → hintNoCoin kartı (fiyat metni 150 ile).",
+      "İpucu (100 coin, B01–B03 ücretsiz): motorun çözücüsü (BFS, sınırlı derinlik) ilk hamleyi bulur → doğru araç ve hedef kapı vurgulanır + el işareti; vurgu bir sonraki hamleye kadar; hamle sayılmaz. Çözüm yok → hintNone (coin düşmez). Coin < fiyat → hintNoCoin (düşüm yok). Coin yalnızca ipucu gösterilirse düşer.",
+      "Sıfırla: bölüm baştan, süre ve hamle yenilenir, harcanan coin / güçlendirici iade edilmez. Varsayılan odak Vazgeç.",
+      "Yarım bölüm: Şehre dön, arka plana gitme ve uygulama kapanışında tahta (SavedGame.board) kaydedilir; açılışta resumeOffer. Devam et → kayıt yüklenir; Baştan başla → kayıt silinir, bölüm baştan (onaysız). Bölüm bitince / sıfırlanınca kayıt silinir.",
+      "Bölümler sırayla açılır; bitmiş bölümler yeniden oynanabilir (yıldız yalnızca ilk bitişte)."
+    ],
+    "scoring": "Bölüm başına ilk bitişte +1 yıldız ve her bitişte +50 coin (dev not); 20. bölümde dünya bonusu +500, 200. bölümde final +1000. Yıldızlar binaları yenilemek için eşik (harcanmaz). Bölüm sonucu: kullanılan hamle sayısı ('9 hamlede bitirdin').",
+    "difficulty": "Dünya 1 (B01–B20) 6×6, 2–7 araç, kilit / buz yok; B01–B03 öğretici kolaylıkta. Kilitli kapı dünya 1 sonundan (B09 örnek), donmuş araç B40+ (B50 örnek), 8×8 tahta B50+. Araç sayısı 18'e kadar artar, süre sınırı tahta karmaşıklığına göre (çözücünün en kısa hamle sayısı × sabit + taban). Bölümler tohumlu üretici + çözücüyle doğrulanmış (çözümsüz bölüm yok); Figma örnek bölümleri (B01, B07, B09, B12, B50) elle tanımlı.",
+    "economy": {
+      "currency": "coin",
+      "startBalance": 300,
+      "earn": [
+        "bölüm bitirme +50",
+        "dünya bitirme +500",
+        "final +1000",
+        "bina yenileme +200"
+      ],
+      "spend": [
+        "ipucu 100 (B01–B03 ücretsiz)",
+        "renk kutusu 150",
+        "+15 saniye 100"
+      ],
+      "inventory": [
+        "Süreyi Dondur başlangıç 2",
+        "Sihirli Çubuk başlangıç 1",
+        "dünya bitirince her birinden +1 (varsayım)"
+      ],
+      "stars": "1 yıldız = ilk kez bitirilen 1 bölüm; bina eşiği"
+    },
+    "progression": "10 dünya (kasaba) × 20 bölüm = 200 bölüm; sırayla açılır. Her kasabada 10 bina, toplam yıldızla eşiğe gelince yenilenir. 20. bölümde 'Dünya tamamlandı' (yeni kasaba adı), 200'de bir kez Final.",
+    "phases": [
+      {
+        "id": "loading",
+        "frames": [],
+        "note": "bölüm verisi yüklenirken (asset'ten, milisaniyeler)"
+      },
+      {
+        "id": "tutorial",
+        "frames": [
+          "tutorial"
+        ],
+        "note": "B01, 3 adım ('Adım 1/3'); el işaretçisi sürükleme animasyonu, yalnızca gösterilen araç sürüklenebilir; 'Öğreticiyi atla' (karar #5). Bitince markTutorialSeen + go(city)"
+      },
+      {
+        "id": "intro",
+        "frames": [
+          "level_intro"
+        ],
+        "note": "bilgi bandında 'Bölüm N başlıyor' + kural + hamle sınırı; tahta görünür ama etkileşimsiz değil: ilk dokunuş bandı kapatır, süre başlar (varsayım — Figma'da Başla butonu yok)"
+      },
+      {
+        "id": "playing",
+        "frames": [
+          "game_board",
+          "puzzle_alt",
+          "puzzle_50",
+          "frozen_blockers"
+        ],
+        "note": "bilgi bandı seviye ipucunu gösterir (Yeni düzen / 8×8 / donmuş); game_board karesi renk kutusu seçim alt durumunu (colorPicking: HintBubble, seçili renk ✓, kılavuz oklar) gösterir"
+      },
+      {
+        "id": "notice",
+        "frames": [
+          "wrong_color",
+          "door_locked",
+          "gate_opened",
+          "low_moves",
+          "hint_highlight"
+        ],
+        "note": "playing sırasında bilgi bandını değiştiren geçici uyarılar; tahta etkileşimli kalır (hint_highlight'ta üst barda coin pili görünür)"
+      },
+      {
+        "id": "paused",
+        "frames": [
+          "paused"
+        ],
+        "note": "'Bölüm N · K hamle kaldı' (hamle sınırı yoksa kullanılan hamle); Devam et / Ayarlar / Şehre dön / Bölümü sıfırla"
+      },
+      {
+        "id": "resetConfirm",
+        "frames": [
+          "reset_confirm"
+        ],
+        "note": "Sıfırla / Vazgeç (→ paused), varsayılan odak Vazgeç"
+      },
+      {
+        "id": "hintNoCoin",
+        "frames": [
+          "hint_no_coin"
+        ],
+        "note": "coin pili üst barda; Oynamaya devam et / X → playing"
+      },
+      {
+        "id": "hintNone",
+        "frames": [
+          "hint_none"
+        ],
+        "note": "Yeniden başlat → sıfırla; Oynamaya devam et / X → playing"
+      },
+      {
+        "id": "resumeOffer",
+        "frames": [
+          "resume_board"
+        ],
+        "note": "kayıtlı tahta arkada çizili; Devam et / Baştan başla / Şehre dön"
+      },
+      {
+        "id": "outOfTime",
+        "frames": [
+          "out_of_moves"
+        ],
+        "note": "tahta gizli, üst bar [Bölüm N | coin]; Tekrar dene (baştan) / '+15 saniye satın al 100' (aynı tahtada devam) / Şehre dön; coin yetersizse hintNoCoin benzeri kart (karar #4)"
+      }
+    ],
+    "sounds": [
+      "tap",
+      "carSlide",
+      "carExit",
+      "wrongGate",
+      "gateOpen",
+      "freeze",
+      "wand",
+      "colorBox",
+      "hint",
+      "coin",
+      "lowTime",
+      "levelComplete",
+      "fail",
+      "music"
+    ]
+  },
+  "ignoredFrames": [],
+  "assumptions": [
+    "Oyun türü sıra tabanlı (realtime=false, woodbloom kalıbı): her sürükleme bir BLoC olayı, motor oturumu BLoC'ta; yalnızca süre sayacı kontrolcüde (Ticker, ValueNotifier) — saniyede BLoC emit yok.",
+    "1 yıldız = ilk kez bitirilen bölüm; bu yüzden tasarımdaki 'Yenile · 10 bölüm', '3 bölüm eksik' metinleri dev nottaki yıldız eşiğiyle aynı sayıdır — IR'daki 'eşik birimi çelişkisi' bu varsayımla kapanır.",
+    "Bina görseli yalnızca Kütüphane için var (img_building_library / _renewed); diğer binalar katalogda aynı görselleri kullanır (asset eklenince değişir). Binalar city_home görselinde ayrı çizilmez.",
+    "Dünya adları: 1 Güneşli Kasaba, 2 Liman Kasabası (Figma); 3–10 katalogda üretilir (Bağ Kasabası, Değirmen Kasabası, Fener Köyü, Çarşı Kasabası, Zeytin Köyü, Kale Kasabası, Lavanta Köyü, Çiçek Kasabası).",
+    "level_intro'da Başla / Geri butonu yok: bilgi bandı ilk dokunuşta kapanır ve süre başlar; Android geri → Bölüm seç.",
+    "Duraklat düğmesi → paused aşaması (IR varsayımı onaylandı). Bölüm başlığı pili dokunulmaz (action:show_level_info / level_title_tap kaldırıldı — dev notta davranış yok).",
+    "Güçlendirici stoğu 0 olunca kart pasif; satın alma yok (mağaza yok, karar #4). Dünya bitirince her güçlendiriciden +1.",
+    "game_board karesindeki 4 renk noktası satırı her karede durağan gösterge; yalnızca Renk Kutusu seçim alt durumunda dokunulabilir (seçili ✓).",
+    "Hedef çipleri 'Kalan araçlar' = o renkte çıkan / toplam; Figma örnek sayıları tahtadaki araç sayısıyla tutarsız (game_board: 4 çip 0/1,0/1,1/1,1/1, tahtada 7 araç). Golden testler Figma değerlerini mock snapshot ile verir; motor gerçek sayıları üretir.",
+    "Tekrarlanan öğe sayıları (golden / mock için): game_board 6×6=36 hücre, 7 araç, 4 kapı, 4 hedef çipi; puzzle_50 8×8=64 hücre, 18 araç (5+4+4+5); puzzle_alt 6×6, 7 araç; tutorial 6×6, 3 araç (kırmızı, mavi, sarı otobüs) + 2 çip; section_select 20 karo (5×4); section_locked 20 karo (1–9 sayı, 10–20 kilit); alt araç çubuğu 4 kart.",
+    "'Bölümleri tekrar oyna' (final) → Bölüm seç, dünya 1. Final yalnızca bir kez (finaleShown).",
+    "Hamle sayısı tutarsızlığı: paused 'Bölüm 9 · 9 hamle kaldı', reset_confirm '9 hamlelik ilerlemen' — kalan hamle (sınır varsa) ve kullanılan hamle ayrı değerler, golden'da Figma metni.",
+    "Gizlilik ve destek: url_launcher ile gizlilik / destek sayfası (AppConfig'te URL).",
+    "Karanlık tema yok (profile.themes boş) → ThemeMode.light. Yalnızca dikey. Tablette içerik AppResponsiveBody ile ortalanır (430 genişlik).",
+    "Prototip geçişi yok → platform varsayılanı; sonuç / kutlama ekranlarına geçişte AppMotion fade önerilir.",
+    "Çevrimdışı karesi yok; uygulama tamamen yerel çalışır — AppOfflineView planlanmadı.",
+    "Ses / müzik: lisanssız sentez (scripts/generate_sounds.py), ayarlara uyar; titreşim varsayılan kapalı (Figma ayar karesinde kapalı)."
+  ],
+  "decisions": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-005",
+    "D-006"
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "source": "visual",
+    "items": [
+      "building_renewed: Figma benzerliği eşiğin altında",
+      "door_locked: Figma benzerliği eşiğin altında",
+      "frozen_blockers: Figma benzerliği eşiğin altında",
+      "game_board: Figma benzerliği eşiğin altında",
+      "gate_opened: Figma benzerliği eşiğin altında",
+      "hint_highlight: Figma benzerliği eşiğin altında",
+      "hint_no_coin: Figma benzerliği eşiğin altında",
+      "level_intro: Figma benzerliği eşiğin altında",
+      "low_moves: Figma benzerliği eşiğin altında",
+      "out_of_moves: Figma benzerliği eşiğin altında",
+      "paused: Figma benzerliği eşiğin altında",
+      "puzzle_50: Figma benzerliği eşiğin altında",
+      "puzzle_alt: Figma benzerliği eşiğin altında",
+      "reset_confirm: Figma benzerliği eşiğin altında",
+      "resume_board: Figma benzerliği eşiğin altında",
+      "section_locked: Figma benzerliği eşiğin altında",
+      "section_select: Figma benzerliği eşiğin altında",
+      "stars_missing: Figma benzerliği eşiğin altında",
+      "tutorial: Figma benzerliği eşiğin altında",
+      "wrong_color: Figma benzerliği eşiğin altında"
+    ]
+  }
+]

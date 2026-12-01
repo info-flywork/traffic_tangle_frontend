@@ -1,0 +1,56 @@
+{
+  "frames": 6,
+  "designs": 28,
+  "screens": 28,
+  "locales": 1,
+  "expectedUsd": 21.29,
+  "lowUsd": 15.97,
+  "highUsd": 29.81,
+  "breakdown": [
+    {
+      "item": "Ekran analizi",
+      "usd": 1.04
+    },
+    {
+      "item": "Plan + Karar Konseyi",
+      "usd": 2.9
+    },
+    {
+      "item": "Ortak bileşenler",
+      "usd": 1.26
+    },
+    {
+      "item": "Ekran kodu",
+      "usd": 8
+    },
+    {
+      "item": "Çeviri",
+      "usd": 0.05
+    },
+    {
+      "item": "Kontroller + düzeltme",
+      "usd": 2.48
+    },
+    {
+      "item": "Akış testleri",
+      "usd": 0.48
+    },
+    {
+      "item": "Figma benzerliği",
+      "usd": 2.92
+    },
+    {
+      "item": "Gerçek cihaz kontrolü",
+      "usd": 0.9
+    },
+    {
+      "item": "Kod incelemesi",
+      "usd": 1.16
+    },
+    {
+      "item": "Ders çıkarma",
+      "usd": 0.1
+    }
+  ],
+  "basis": "Kalibrasyon: Jawify + UNIO aşama dökümü, maliyet planı 2 ayarları (gerçek çalıştırmayla düzeltilecek)"
+}

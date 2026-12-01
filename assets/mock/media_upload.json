@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "message": "ok",
+  "data": {
+    "id": "8f0d2c1e-1b7a-4d55-9c3e-1a2b3c4d5e6f",
+    "url": "https://picsum.photos/id/64/1080/1080.webp",
+    "thumb_url": "https://picsum.photos/id/64/320/320.webp",
+    "width": 1080,
+    "height": 1080,
+    "blurhash": "LEHV6nWB2yk8pyo0adR*.7kCMdnj"
+  }
+}

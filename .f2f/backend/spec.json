@@ -1,0 +1,26 @@
+{
+  "apiUrl": "https://traffictangle.fly-work.com",
+  "port": 3101,
+  "authProviders": [
+    "device"
+  ],
+  "premium": true,
+  "entitlement": "premium",
+  "push": "local",
+  "publicKeys": {
+    "rcAppleKey": "appl_kklavELUkgpWvGZHdRgXlRzpFKr",
+    "rcGoogleKey": "goog_hQiUxjezrCTJGSlVxQqSmLVhXfQ"
+  },
+  "appId": "com.flywork.traffictangle",
+  "locales": [
+    "en"
+  ],
+  "extraEnv": [
+    "MEDIA_DRIVER",
+    "BUNNY_STORAGE_ZONE",
+    "BUNNY_STORAGE_HOST",
+    "BUNNY_STORAGE_PASSWORD",
+    "MEDIA_PUBLIC_URL",
+    "MEDIA_PREFIX"
+  ]
+}

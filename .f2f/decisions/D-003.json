@@ -1,0 +1,67 @@
+{
+  "phase": "plan",
+  "kind": "product",
+  "topic": "Şehir ana sayfasından Bölüm seç ve Sıradaki bina'ya nasıl gidilir? (dev notta var, tasarımda düğüm yok)",
+  "context": [
+    "city_home IR: yalnızca yıldız pili, coin pili, dişli ve OYNA/Bölüm 9",
+    "dev not city_home: 'Bölüm seç → Bölüm seç ekranı; Sıradaki bina → yıldız gereksinimi'",
+    "stars_missing dev not: 'Bölüm oyna → Bölüm seç'"
+  ],
+  "impact": "high",
+  "options": [
+    {
+      "id": "a",
+      "summary": "Yeni öğe eklemeden: yıldız pili → Sıradaki bina; Sıradaki bina 'Bölüm oyna' → Bölüm seç; OYNA → sıradaki bölüm"
+    },
+    {
+      "id": "b",
+      "summary": "city_home'a Figma dilinde iki küçük buton ekle (Bölüm seç, Sıradaki bina) OYNA'nın üstüne — tasarımda olmayan öğe"
+    },
+    {
+      "id": "c",
+      "summary": "OYNA → Bölüm seç (oradan bölüm), yıldız pili → Sıradaki bina"
+    }
+  ],
+  "proposal": {
+    "by": "f2f-planner",
+    "option": "a",
+    "confidence": 0.6,
+    "reversible": true,
+    "why": "Figma görünümü değişmez, bütün dev not hedeflerine ulaşılır; OYNA'nın 'Bölüm 9' alt yazısı doğrudan sıradaki bölümü başlatmayı ima ediyor"
+  },
+  "id": "D-003",
+  "opinions": [
+    {
+      "by": "f2f-product-critic",
+      "round": 1,
+      "stance": "support",
+      "option": "a",
+      "evidence": "ir/screens/city_home.json ve ref/city_home.png: ana sayfada yalnızca StarPill, CoinPill, SettingsButton ve PlayButton (OYNA / 'Bölüm 9') var; Figma'da Bölüm seç ya da Sıradaki bina düğümü yok. Bölüm seç'e stars_missing ve building_next akışlarından ulaşılabiliyor.",
+      "note": "Tasarım sadakati korunur; OYNA ana devam eylemi olarak tek adımda sıradaki bölüme gider. Bölüm seç ekranı kilitli bina akışıyla erişilebilir kalır.",
+      "risk": "Yıldız pilinin dokunma hedefi keşfedilemeyebilir ve ana sayfadan eski bölümlere doğrudan dönüş yolu olmaz."
+    },
+    {
+      "by": "f2f-design-critic",
+      "round": 1,
+      "stance": "support",
+      "option": "a",
+      "evidence": "ir/screens/city_home.json: tree'de yalnızca CityHomeImage (arka plan), TopBar (StarPill 60:1859, CoinPill 60:1864, SettingsButton 60:1867) ve OYNA/'Bölüm 9' düğmesi var. ref/city_home.png'de Bölüm seç ya da Sıradaki bina düğümü görünmüyor. B seçeneği bu ikisini ekleyerek tasarımda olmayan öğe koyar. building_next.png ve stars_missing.png ekranları zaten var; Bölüm seç ekranına (ref/section_select.png) onlardan geçilebilir.",
+      "note": "A, city_home'un Figma görünümünü piksel düzeyinde korur. Eksik gezinti yalnızca mevcut öğelere dokunma hedefi vererek çözülür. Seçenek c de görünümü korur. Ancak OYNA'nın 'Bölüm 9' alt yazısı doğrudan bir bölüm başlatmayı ima ettiği için a daha sadıktır.",
+      "risk": "Yıldız pili ve Sıradaki bina akışı görsel olarak dokunulabilir görünmüyor, bu yüzden kullanıcı bunları keşfedemeyebilir. Ana sayfadan Bölüm seç'e doğrudan yol da yok. Bunu gidermek için tasarıma öğe eklenirse sadakat bozulur, bu yüzden Figma'da onaylanmalı."
+    }
+  ],
+  "rounds": 1,
+  "costUsd": 0.2615,
+  "decision": {
+    "by": "f2f-arbiter",
+    "option": "a",
+    "rationale": "Figma city_home (ref/city_home.png, IR) yalnızca yıldız pili, coin pili, dişli ve 'OYNA / Bölüm 9' içeriyor; Bölüm seç/Sıradaki bina düğümü yok, bu yüzden b tasarımda olmayan öğe ekliyor. OYNA'nın 'Bölüm 9' alt yazısı doğrudan sıradaki bölümü başlatmayı gösteriyor (c bununla çelişiyor); a görünümü değiştirmeden dev notlarındaki tüm hedeflere (yıldız pili → Sıradaki bina → 'Bölüm oyna' → Bölüm seç) ulaşıyor. spec.json'da description alanı yok, bu yüzden karar Figma tasarımına dayanıyor.",
+    "rejected": {
+      "b": "Figma city_home'da olmayan iki buton ekliyor; tasarım sadakatini bozuyor",
+      "c": "OYNA'nın 'Bölüm 9' alt yazısı belirli bölümü başlatmayı ima ediyor; araya seçim ekranı koymak buna ve oyuncunun 'devam' beklentisine aykırı"
+    },
+    "howToChange": ".f2f/plan.json city_home navigasyonu (StarPill → building_next, PlayButton → level_intro) ve lib/presentation/city_home/view/mixin içindeki onStarPillTap / onPlayTap yönlendirmeleri"
+  },
+  "path": "council",
+  "decidedAt": "2026-11-24T07:39:25.777Z"
+}

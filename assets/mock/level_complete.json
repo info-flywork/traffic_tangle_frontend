@@ -1,0 +1,32 @@
+{
+  "status": "success",
+  "message": "ok",
+  "data": {
+    "result": {
+      "level_number": 1,
+      "moves_used": 6,
+      "coins_earned": 50,
+      "stars_earned": 1,
+      "world_bonus": 0,
+      "finale_bonus": 0,
+      "coin_balance": 350,
+      "kind": "level",
+      "next_world_name": null,
+      "building_ready": false
+    },
+    "progress": {
+      "coins": 350,
+      "stars": 1,
+      "completed_levels": [
+        1
+      ],
+      "highest_unlocked_level": 2,
+      "last_played_level": 2,
+      "freeze_time_count": 2,
+      "magic_wand_count": 1,
+      "tutorial_seen": false,
+      "finale_shown": false,
+      "renewed_building_ids": []
+    }
+  }
+}

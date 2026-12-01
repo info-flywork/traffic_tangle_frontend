@@ -1,0 +1,27 @@
+{
+  "build": {
+    "issues": 0,
+    "errors": 0,
+    "passed": true
+  },
+  "static": {
+    "issues": 0,
+    "errors": 0,
+    "passed": true
+  },
+  "arch": {
+    "issues": 0,
+    "errors": 0,
+    "passed": true
+  },
+  "l10n": {
+    "issues": 0,
+    "errors": 0,
+    "passed": true
+  },
+  "test": {
+    "issues": 0,
+    "errors": 0,
+    "passed": true
+  }
+}

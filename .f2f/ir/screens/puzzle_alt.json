@@ -1,0 +1,2888 @@
+{
+  "screenId": "puzzle_alt",
+  "figmaNodeId": "38:1831",
+  "generatedBy": "figma_to_ir",
+  "frame": {
+    "width": 430,
+    "height": 1044
+  },
+  "background": "color_blue_200",
+  "ignoredNodes": [],
+  "tree": {
+    "nodeId": "38:1831",
+    "kind": "column",
+    "name": "PuzzleAltView",
+    "layout": {
+      "padding": [
+        16,
+        54,
+        16,
+        34
+      ],
+      "gap": 16,
+      "mainAxis": "start",
+      "crossAxis": "center",
+      "width": "fill",
+      "height": "fill"
+    },
+    "style": {
+      "background": "color_blue_200"
+    },
+    "children": [
+      {
+        "nodeId": "38:1832",
+        "kind": "image",
+        "name": "GameBackground",
+        "ref": "img_bg_game",
+        "layout": {
+          "width": 430,
+          "height": 1044,
+          "position": {
+            "left": 0,
+            "top": 0
+          }
+        },
+        "props": {
+          "fit": "cover",
+          "absolute": true
+        }
+      },
+      {
+        "nodeId": "38:1833",
+        "kind": "row",
+        "name": "TopBar",
+        "layout": {
+          "mainAxis": "spaceBetween",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug"
+        },
+        "children": [
+          {
+            "nodeId": "38:1834",
+            "kind": "icon",
+            "name": "PauseButton",
+            "ref": "ic_duraklat_7",
+            "layout": {
+              "width": 48,
+              "height": 48
+            },
+            "props": {
+              "bleed": [
+                12,
+                8,
+                12,
+                16
+              ]
+            }
+          },
+          {
+            "nodeId": "38:1835",
+            "kind": "button",
+            "name": "LevelTitlePill",
+            "layout": {
+              "padding": [
+                26.0,
+                2.0,
+                26.0,
+                2.0
+              ],
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": 44,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 999,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 4,
+                  "blur": 12,
+                  "spread": 0,
+                  "color": "color_orange_800_a18"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I38:1835;9:26",
+                "kind": "text",
+                "name": "LevelTitlePillText",
+                "ref": "I38:1835;9:26",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I38:1835;9:26"
+            }
+          }
+        ]
+      },
+      {
+        "nodeId": "38:1837",
+        "kind": "row",
+        "name": "GoalPanel",
+        "layout": {
+          "padding": [
+            18.0,
+            14.0,
+            18.0,
+            14.0
+          ],
+          "gap": 16,
+          "mainAxis": "start",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug",
+          "strokeInset": 2.0
+        },
+        "style": {
+          "background": "color_yellow_100",
+          "radius": 24,
+          "border": {
+            "color": "color_border",
+            "width": 2,
+            "align": "inside"
+          },
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "color_orange_800_a18"
+            }
+          ]
+        },
+        "children": [
+          {
+            "nodeId": "38:1838",
+            "kind": "column",
+            "name": "TimerPanel",
+            "layout": {
+              "gap": 4,
+              "mainAxis": "start",
+              "crossAxis": "start",
+              "width": 110,
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "81:2269",
+                "kind": "row",
+                "name": "TimerLabelRow",
+                "layout": {
+                  "gap": 6,
+                  "mainAxis": "start",
+                  "crossAxis": "center",
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "children": [
+                  {
+                    "nodeId": "81:2270",
+                    "kind": "image",
+                    "name": "TimerIcon",
+                    "ref": "img_clock",
+                    "layout": {
+                      "width": 22,
+                      "height": 22
+                    },
+                    "props": {
+                      "fit": "contain"
+                    }
+                  },
+                  {
+                    "nodeId": "38:1839",
+                    "kind": "text",
+                    "name": "TimerLabel",
+                    "ref": "38:1839",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  }
+                ]
+              },
+              {
+                "nodeId": "38:1840",
+                "kind": "text",
+                "name": "TimerValue",
+                "ref": "38:1840",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              },
+              {
+                "nodeId": "76:2095",
+                "kind": "row",
+                "name": "TimerBar",
+                "layout": {
+                  "mainAxis": "start",
+                  "crossAxis": "start",
+                  "width": 110,
+                  "height": 8
+                },
+                "style": {
+                  "background": "color_orange_200",
+                  "radius": 4
+                },
+                "children": [
+                  {
+                    "nodeId": "76:2096",
+                    "kind": "card",
+                    "name": "TimerBarFill",
+                    "layout": {
+                      "width": 84,
+                      "height": 8
+                    },
+                    "style": {
+                      "gradient": {
+                        "type": "linear",
+                        "stops": [
+                          {
+                            "position": 0,
+                            "color": "color_green_500"
+                          },
+                          {
+                            "position": 1,
+                            "color": "color_yellow_400"
+                          }
+                        ],
+                        "angle": 0,
+                        "from": [
+                          0,
+                          0.5
+                        ],
+                        "to": [
+                          1,
+                          0.5
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeId": "38:1841",
+            "kind": "divider",
+            "name": "GoalDivider",
+            "layout": {
+              "width": 2,
+              "height": 56
+            },
+            "style": {
+              "background": "color_border"
+            },
+            "props": {
+              "thickness": 2
+            }
+          },
+          {
+            "nodeId": "38:1842",
+            "kind": "column",
+            "name": "GoalList",
+            "layout": {
+              "gap": 6,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "38:1843",
+                "kind": "text",
+                "name": "GoalTitle",
+                "ref": "38:1843",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              },
+              {
+                "nodeId": "38:1844",
+                "kind": "row",
+                "name": "GoalChipRow",
+                "layout": {
+                  "mainAxis": "spaceBetween",
+                  "crossAxis": "center",
+                  "width": "fill",
+                  "height": "hug"
+                },
+                "children": [
+                  {
+                    "nodeId": "38:1845",
+                    "kind": "row",
+                    "name": "GoalChip",
+                    "layout": {
+                      "gap": 4,
+                      "mainAxis": "start",
+                      "crossAxis": "center",
+                      "width": "hug",
+                      "height": "hug"
+                    },
+                    "children": [
+                      {
+                        "nodeId": "I38:1845;9:32",
+                        "kind": "icon",
+                        "name": "GoalChipIcon",
+                        "ref": "ic_badge",
+                        "layout": {
+                          "width": "hug",
+                          "height": 28
+                        }
+                      },
+                      {
+                        "nodeId": "I38:1845;9:35",
+                        "kind": "text",
+                        "name": "GoalChipValue",
+                        "ref": "I38:1845;9:35",
+                        "layout": {
+                          "width": "hug",
+                          "height": "hug"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "nodeId": "38:1846",
+                    "kind": "row",
+                    "name": "GoalChip",
+                    "layout": {
+                      "gap": 4,
+                      "mainAxis": "start",
+                      "crossAxis": "center",
+                      "width": "hug",
+                      "height": "hug"
+                    },
+                    "children": [
+                      {
+                        "nodeId": "I38:1846;9:50",
+                        "kind": "icon",
+                        "name": "GoalChipIcon",
+                        "ref": "ic_badge_13",
+                        "layout": {
+                          "width": "hug",
+                          "height": 28
+                        }
+                      },
+                      {
+                        "nodeId": "I38:1846;9:53",
+                        "kind": "text",
+                        "name": "GoalChipValue",
+                        "ref": "I38:1846;9:53",
+                        "layout": {
+                          "width": "hug",
+                          "height": "hug"
+                        }
+                      },
+                      {
+                        "nodeId": "I38:1846;9:54",
+                        "kind": "icon",
+                        "name": "GoalChipCheck",
+                        "ref": "ic_check_5",
+                        "layout": {
+                          "width": "hug",
+                          "height": 20
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "nodeId": "38:1847",
+                    "kind": "row",
+                    "name": "GoalChip",
+                    "layout": {
+                      "gap": 4,
+                      "mainAxis": "start",
+                      "crossAxis": "center",
+                      "width": "hug",
+                      "height": "hug"
+                    },
+                    "children": [
+                      {
+                        "nodeId": "I38:1847;9:63",
+                        "kind": "icon",
+                        "name": "GoalChipIcon",
+                        "ref": "ic_badge_7",
+                        "layout": {
+                          "width": "hug",
+                          "height": 28
+                        }
+                      },
+                      {
+                        "nodeId": "I38:1847;9:66",
+                        "kind": "text",
+                        "name": "GoalChipValue",
+                        "ref": "I38:1847;9:66",
+                        "layout": {
+                          "width": "hug",
+                          "height": "hug"
+                        }
+                      },
+                      {
+                        "nodeId": "I38:1847;9:67",
+                        "kind": "icon",
+                        "name": "GoalChipCheck",
+                        "ref": "ic_check_5",
+                        "layout": {
+                          "width": "hug",
+                          "height": 20
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "nodeId": "38:1848",
+                    "kind": "row",
+                    "name": "GoalChip",
+                    "layout": {
+                      "gap": 4,
+                      "mainAxis": "start",
+                      "crossAxis": "center",
+                      "width": "hug",
+                      "height": "hug"
+                    },
+                    "children": [
+                      {
+                        "nodeId": "I38:1848;9:76",
+                        "kind": "icon",
+                        "name": "GoalChipIcon",
+                        "ref": "ic_badge_14",
+                        "layout": {
+                          "width": "hug",
+                          "height": 28
+                        }
+                      },
+                      {
+                        "nodeId": "I38:1848;9:79",
+                        "kind": "text",
+                        "name": "GoalChipValue",
+                        "ref": "I38:1848;9:79",
+                        "layout": {
+                          "width": "hug",
+                          "height": "hug"
+                        }
+                      },
+                      {
+                        "nodeId": "I38:1848;9:80",
+                        "kind": "icon",
+                        "name": "GoalChipCheck",
+                        "ref": "ic_check_5",
+                        "layout": {
+                          "width": "hug",
+                          "height": 20
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "38:1849",
+        "kind": "row",
+        "name": "PuzzleAltCard",
+        "layout": {
+          "padding": [
+            18.0,
+            14.0,
+            18.0,
+            14.0
+          ],
+          "gap": 12,
+          "mainAxis": "start",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug",
+          "strokeInset": 2.0
+        },
+        "style": {
+          "background": "color_blue_400",
+          "radius": 18,
+          "border": {
+            "color": "color_text_primary",
+            "width": 2,
+            "align": "inside"
+          },
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "color_orange_800_a18"
+            }
+          ]
+        },
+        "children": [
+          {
+            "nodeId": "38:1850",
+            "kind": "column",
+            "name": "CardTextColumn",
+            "layout": {
+              "gap": 2,
+              "mainAxis": "start",
+              "crossAxis": "start",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "38:1851",
+                "kind": "text",
+                "name": "CardTitle",
+                "ref": "38:1851",
+                "layout": {
+                  "width": "fill",
+                  "height": "hug"
+                }
+              },
+              {
+                "nodeId": "38:1852",
+                "kind": "text",
+                "name": "CardBody",
+                "ref": "38:1852",
+                "layout": {
+                  "width": "fill",
+                  "height": "hug"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "76:2097",
+        "kind": "row",
+        "name": "ColorPicker",
+        "layout": {
+          "padding": [
+            16,
+            8,
+            16,
+            8
+          ],
+          "gap": 12,
+          "mainAxis": "start",
+          "crossAxis": "center",
+          "width": "hug",
+          "height": "hug"
+        },
+        "style": {
+          "background": "color_yellow_100_3",
+          "radius": 28
+        },
+        "children": [
+          {
+            "nodeId": "76:2098",
+            "kind": "card",
+            "name": "ColorOption",
+            "layout": {
+              "width": 40,
+              "height": 40
+            },
+            "style": {
+              "background": "color_red_500"
+            },
+            "props": {
+              "shape": "circle"
+            }
+          },
+          {
+            "nodeId": "76:2099",
+            "kind": "card",
+            "name": "ColorOption",
+            "layout": {
+              "width": 40,
+              "height": 40
+            },
+            "style": {
+              "background": "color_blue_400_2",
+              "border": {
+                "color": "color_blue_500",
+                "width": 4,
+                "align": "inside"
+              }
+            },
+            "props": {
+              "shape": "circle"
+            }
+          },
+          {
+            "nodeId": "76:2100",
+            "kind": "card",
+            "name": "ColorOption",
+            "layout": {
+              "width": 40,
+              "height": 40
+            },
+            "style": {
+              "background": "color_yellow_400_2"
+            },
+            "props": {
+              "shape": "circle"
+            }
+          },
+          {
+            "nodeId": "76:2101",
+            "kind": "card",
+            "name": "ColorOption",
+            "layout": {
+              "width": 40,
+              "height": 40
+            },
+            "style": {
+              "background": "color_green_500_2"
+            },
+            "props": {
+              "shape": "circle"
+            }
+          }
+        ]
+      },
+      {
+        "nodeId": "38:1856",
+        "kind": "stack",
+        "name": "BoardArea",
+        "layout": {
+          "width": 396,
+          "height": 396
+        },
+        "children": [
+          {
+            "nodeId": "38:1857",
+            "kind": "stack",
+            "name": "GameBoard",
+            "layout": {
+              "width": 356,
+              "height": 356,
+              "position": {
+                "left": 20,
+                "top": 20
+              }
+            },
+            "style": {
+              "background": "color_blue_200_2",
+              "radius": 24,
+              "border": {
+                "color": "color_text_primary",
+                "width": 4,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 8,
+                  "blur": 16,
+                  "spread": 0,
+                  "color": "color_orange_800_a25"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I38:1857;9:123",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 12,
+                    "top": 12
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:124",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 68,
+                    "top": 12
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:125",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 124,
+                    "top": 12
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:126",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 180,
+                    "top": 12
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:127",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 236,
+                    "top": 12
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:128",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 292,
+                    "top": 12
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:129",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 12,
+                    "top": 68
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:130",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 68,
+                    "top": 68
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:131",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 124,
+                    "top": 68
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:132",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 180,
+                    "top": 68
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:133",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 236,
+                    "top": 68
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:134",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 292,
+                    "top": 68
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:135",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 12,
+                    "top": 124
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:136",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 68,
+                    "top": 124
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:137",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 124,
+                    "top": 124
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:138",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 180,
+                    "top": 124
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:139",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 236,
+                    "top": 124
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:140",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 292,
+                    "top": 124
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:141",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 12,
+                    "top": 180
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:142",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 68,
+                    "top": 180
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:143",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 124,
+                    "top": 180
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:144",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 180,
+                    "top": 180
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:145",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 236,
+                    "top": 180
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:146",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 292,
+                    "top": 180
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:147",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 12,
+                    "top": 236
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:148",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 68,
+                    "top": 236
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:149",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 124,
+                    "top": 236
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:150",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 180,
+                    "top": 236
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:151",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 236,
+                    "top": 236
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:152",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 292,
+                    "top": 236
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:153",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 12,
+                    "top": 292
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:154",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 68,
+                    "top": 292
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:155",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 124,
+                    "top": 292
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:156",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 180,
+                    "top": 292
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:157",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 236,
+                    "top": 292
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              },
+              {
+                "nodeId": "I38:1857;9:158",
+                "kind": "card",
+                "name": "BoardCell",
+                "layout": {
+                  "width": 52,
+                  "height": 52,
+                  "position": {
+                    "left": 292,
+                    "top": 292
+                  }
+                },
+                "style": {
+                  "background": "color_blue_100",
+                  "radius": 8,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 2,
+                      "spread": 0,
+                      "color": "color_black_a8",
+                      "inset": true
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "38:1858",
+            "kind": "stack",
+            "name": "BoardCarRed",
+            "layout": {
+              "width": 108,
+              "height": 52,
+              "position": {
+                "left": 202,
+                "top": 202
+              }
+            },
+            "children": [
+              {
+                "nodeId": "I38:1858;8:50",
+                "kind": "image",
+                "name": "CarImage",
+                "ref": "img_car_red_2",
+                "layout": {
+                  "width": 104,
+                  "height": 48,
+                  "position": {
+                    "left": 2,
+                    "top": 2
+                  }
+                },
+                "props": {
+                  "fit": "contain"
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "38:1859",
+            "kind": "stack",
+            "name": "BoardCarBlue",
+            "layout": {
+              "width": 108,
+              "height": 52,
+              "position": {
+                "left": 118,
+                "top": 62
+              }
+            },
+            "children": [
+              {
+                "nodeId": "I38:1859;8:54",
+                "kind": "image",
+                "name": "CarImage",
+                "ref": "img_car_blue_2",
+                "layout": {
+                  "width": 48,
+                  "height": 104,
+                  "position": {
+                    "left": 30,
+                    "top": -26
+                  }
+                },
+                "props": {
+                  "fit": "contain"
+                }
+              }
+            ],
+            "props": {
+              "rotation": -90,
+              "clip": true
+            }
+          },
+          {
+            "nodeId": "38:1860",
+            "kind": "stack",
+            "name": "BoardCarRed",
+            "layout": {
+              "width": 108,
+              "height": 52,
+              "position": {
+                "left": 34,
+                "top": 90
+              }
+            },
+            "children": [
+              {
+                "nodeId": "I38:1860;8:50",
+                "kind": "image",
+                "name": "CarImage",
+                "ref": "img_car_red_2",
+                "layout": {
+                  "width": 104,
+                  "height": 48,
+                  "position": {
+                    "left": 2,
+                    "top": 2
+                  }
+                },
+                "props": {
+                  "fit": "contain"
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "38:1861",
+            "kind": "stack",
+            "name": "BoardCarBlue",
+            "layout": {
+              "width": 108,
+              "height": 52,
+              "position": {
+                "left": 286,
+                "top": 230
+              }
+            },
+            "children": [
+              {
+                "nodeId": "I38:1861;8:54",
+                "kind": "image",
+                "name": "CarImage",
+                "ref": "img_car_blue_2",
+                "layout": {
+                  "width": 48,
+                  "height": 104,
+                  "position": {
+                    "left": 30,
+                    "top": -26
+                  }
+                },
+                "props": {
+                  "fit": "contain"
+                }
+              }
+            ],
+            "props": {
+              "rotation": -90,
+              "clip": true
+            }
+          },
+          {
+            "nodeId": "38:1862",
+            "kind": "stack",
+            "name": "BoardCarGreen",
+            "layout": {
+              "width": 108,
+              "height": 52,
+              "position": {
+                "left": 6,
+                "top": 230
+              }
+            },
+            "children": [
+              {
+                "nodeId": "I38:1862;8:62",
+                "kind": "image",
+                "name": "CarImage",
+                "ref": "img_car_green_2",
+                "layout": {
+                  "width": 48,
+                  "height": 104,
+                  "position": {
+                    "left": 30,
+                    "top": -26
+                  }
+                },
+                "props": {
+                  "fit": "contain"
+                }
+              }
+            ],
+            "props": {
+              "rotation": -90,
+              "clip": true
+            }
+          },
+          {
+            "nodeId": "38:1863",
+            "kind": "stack",
+            "name": "BoardCarYellow",
+            "layout": {
+              "width": 164,
+              "height": 52,
+              "position": {
+                "left": 202,
+                "top": 314
+              }
+            },
+            "children": [
+              {
+                "nodeId": "I38:1863;8:60",
+                "kind": "image",
+                "name": "CarImage",
+                "ref": "img_car_yellow_3",
+                "layout": {
+                  "width": 160,
+                  "height": 48,
+                  "position": {
+                    "left": 2,
+                    "top": 2
+                  }
+                },
+                "props": {
+                  "fit": "contain"
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "38:1864",
+            "kind": "stack",
+            "name": "BoardCarGreen",
+            "layout": {
+              "width": 108,
+              "height": 52,
+              "position": {
+                "left": 90,
+                "top": 258
+              }
+            },
+            "children": [
+              {
+                "nodeId": "I38:1864;8:62",
+                "kind": "image",
+                "name": "CarImage",
+                "ref": "img_car_green_2",
+                "layout": {
+                  "width": 104,
+                  "height": 48,
+                  "position": {
+                    "left": 2,
+                    "top": 2
+                  }
+                },
+                "props": {
+                  "fit": "contain"
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "38:1865",
+            "kind": "icon",
+            "name": "GateBlueTop",
+            "ref": "ic_gate_blue_top_8",
+            "layout": {
+              "width": 52,
+              "height": 24,
+              "position": {
+                "left": 144,
+                "top": 8
+              }
+            }
+          },
+          {
+            "nodeId": "38:1866",
+            "kind": "icon",
+            "name": "GateRedLeft",
+            "ref": "ic_gate_red_left_8",
+            "layout": {
+              "width": 52,
+              "height": 24,
+              "position": {
+                "left": -6,
+                "top": 158
+              }
+            },
+            "props": {
+              "rotation": 90
+            }
+          },
+          {
+            "nodeId": "38:1867",
+            "kind": "icon",
+            "name": "GateYellowRight",
+            "ref": "ic_gate_yellow_right_8",
+            "layout": {
+              "width": 52,
+              "height": 24,
+              "position": {
+                "left": 350,
+                "top": 270
+              }
+            },
+            "props": {
+              "rotation": -90
+            }
+          },
+          {
+            "nodeId": "38:1868",
+            "kind": "icon",
+            "name": "GateGreenBottom",
+            "ref": "ic_gate_green_bottom_8",
+            "layout": {
+              "width": 52,
+              "height": 24,
+              "position": {
+                "left": 88,
+                "top": 364
+              }
+            },
+            "props": {
+              "rotation": 180
+            }
+          }
+        ]
+      },
+      {
+        "nodeId": "38:1869",
+        "kind": "spacer",
+        "name": "PuzzleAltSpacer",
+        "layout": {
+          "width": 10,
+          "height": 8
+        }
+      },
+      {
+        "nodeId": "81:2246",
+        "kind": "row",
+        "name": "ToolBar",
+        "layout": {
+          "gap": 8,
+          "mainAxis": "start",
+          "crossAxis": "start",
+          "width": "fill",
+          "height": "hug"
+        },
+        "children": [
+          {
+            "nodeId": "I81:2246;81:2024",
+            "kind": "column",
+            "name": "FreezeTimeTool",
+            "layout": {
+              "padding": [
+                6.0,
+                12.0,
+                6.0,
+                16.0
+              ],
+              "gap": 2,
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": 136,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 24,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 5,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_yellow_200"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I81:2246;81:2025",
+                "kind": "image",
+                "name": "FreezeTimeIcon",
+                "ref": "img_tool_watch",
+                "layout": {
+                  "width": 64,
+                  "height": 60
+                },
+                "props": {
+                  "fit": "contain"
+                }
+              },
+              {
+                "nodeId": "I81:2246;81:2026",
+                "kind": "text",
+                "name": "FreezeTimeLabel",
+                "ref": "I81:2246;81:2026",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              },
+              {
+                "nodeId": "I81:2246;81:2027",
+                "kind": "row",
+                "name": "FreezeTimeBadge",
+                "layout": {
+                  "mainAxis": "center",
+                  "crossAxis": "center",
+                  "width": 28,
+                  "height": 28,
+                  "position": {
+                    "right": 3.5,
+                    "top": 4
+                  }
+                },
+                "style": {
+                  "background": "color_yellow_100_2",
+                  "radius": 14,
+                  "border": {
+                    "color": "color_orange_300",
+                    "width": 1.5,
+                    "align": "inside"
+                  }
+                },
+                "children": [
+                  {
+                    "nodeId": "I81:2246;81:2028",
+                    "kind": "text",
+                    "name": "FreezeTimeBadgeText",
+                    "ref": "I81:2246;81:2028",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    },
+                    "props": {
+                      "textAlign": "center"
+                    }
+                  }
+                ],
+                "props": {
+                  "absolute": true
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "I81:2246;81:2029",
+            "kind": "column",
+            "name": "MagicWandTool",
+            "layout": {
+              "padding": [
+                6.0,
+                12.0,
+                6.0,
+                16.0
+              ],
+              "gap": 2,
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": 136,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 24,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 5,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_yellow_200"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I81:2246;81:2030",
+                "kind": "image",
+                "name": "MagicWandIcon",
+                "ref": "img_tool_wand",
+                "layout": {
+                  "width": 64,
+                  "height": 60
+                },
+                "props": {
+                  "fit": "contain"
+                }
+              },
+              {
+                "nodeId": "I81:2246;81:2031",
+                "kind": "text",
+                "name": "MagicWandLabel",
+                "ref": "I81:2246;81:2031",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              },
+              {
+                "nodeId": "I81:2246;81:2032",
+                "kind": "row",
+                "name": "MagicWandBadge",
+                "layout": {
+                  "mainAxis": "center",
+                  "crossAxis": "center",
+                  "width": 28,
+                  "height": 28,
+                  "position": {
+                    "right": 3.5,
+                    "top": 4
+                  }
+                },
+                "style": {
+                  "background": "color_yellow_100_2",
+                  "radius": 14,
+                  "border": {
+                    "color": "color_orange_300",
+                    "width": 1.5,
+                    "align": "inside"
+                  }
+                },
+                "children": [
+                  {
+                    "nodeId": "I81:2246;81:2033",
+                    "kind": "text",
+                    "name": "MagicWandBadgeText",
+                    "ref": "I81:2246;81:2033",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    },
+                    "props": {
+                      "textAlign": "center"
+                    }
+                  }
+                ],
+                "props": {
+                  "absolute": true
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "I81:2246;81:2034",
+            "kind": "column",
+            "name": "ColorBoxTool",
+            "layout": {
+              "padding": [
+                8.0,
+                14.0,
+                8.0,
+                14.0
+              ],
+              "mainAxis": "spaceBetween",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": 136,
+              "strokeInset": 4.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 24,
+              "border": {
+                "color": "color_yellow_400_3",
+                "width": 4,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 0,
+                  "blur": 10,
+                  "spread": 1,
+                  "color": "color_yellow_400_a70"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I81:2246;81:2035",
+                "kind": "image",
+                "name": "ColorBoxIcon",
+                "ref": "img_tool_box",
+                "layout": {
+                  "width": 58,
+                  "height": 50
+                },
+                "props": {
+                  "fit": "contain"
+                }
+              },
+              {
+                "nodeId": "I81:2246;81:2036",
+                "kind": "text",
+                "name": "ColorBoxLabel",
+                "ref": "I81:2246;81:2036",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              },
+              {
+                "nodeId": "I81:2246;81:2037",
+                "kind": "row",
+                "name": "ColorBoxPrice",
+                "layout": {
+                  "padding": [
+                    8,
+                    2,
+                    12,
+                    2
+                  ],
+                  "gap": 4,
+                  "mainAxis": "start",
+                  "crossAxis": "center",
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "style": {
+                  "background": "color_yellow_200_2",
+                  "radius": 999,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": -2,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_orange_400_a60",
+                      "inset": true
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "nodeId": "I81:2246;81:2038",
+                    "kind": "image",
+                    "name": "CoinIcon",
+                    "ref": "img_coin",
+                    "layout": {
+                      "width": 22,
+                      "height": 22
+                    },
+                    "props": {
+                      "fit": "contain"
+                    }
+                  },
+                  {
+                    "nodeId": "I81:2246;81:2039",
+                    "kind": "text",
+                    "name": "ColorBoxPriceValue",
+                    "ref": "I81:2246;81:2039",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    },
+                    "props": {
+                      "textAlign": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeId": "I81:2246;81:2040",
+            "kind": "column",
+            "name": "HintTool",
+            "layout": {
+              "padding": [
+                6.0,
+                12.0,
+                6.0,
+                12.0
+              ],
+              "mainAxis": "spaceBetween",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": 136,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 24,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 5,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_yellow_200"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I81:2246;81:2041",
+                "kind": "image",
+                "name": "HintIcon",
+                "ref": "img_tool_bulb",
+                "layout": {
+                  "width": 58,
+                  "height": 50
+                },
+                "props": {
+                  "fit": "contain"
+                }
+              },
+              {
+                "nodeId": "I81:2246;81:2042",
+                "kind": "text",
+                "name": "HintLabel",
+                "ref": "I81:2246;81:2042",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              },
+              {
+                "nodeId": "I81:2246;81:2043",
+                "kind": "row",
+                "name": "HintPrice",
+                "layout": {
+                  "padding": [
+                    8,
+                    2,
+                    12,
+                    2
+                  ],
+                  "gap": 4,
+                  "mainAxis": "start",
+                  "crossAxis": "center",
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "style": {
+                  "background": "color_yellow_200_2",
+                  "radius": 999,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": -2,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_orange_400_a60",
+                      "inset": true
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "nodeId": "I81:2246;81:2044",
+                    "kind": "image",
+                    "name": "HintCoinIcon",
+                    "ref": "img_coin",
+                    "layout": {
+                      "width": 22,
+                      "height": 22
+                    },
+                    "props": {
+                      "fit": "contain"
+                    }
+                  },
+                  {
+                    "nodeId": "I81:2246;81:2045",
+                    "kind": "text",
+                    "name": "HintPriceValue",
+                    "ref": "I81:2246;81:2045",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    },
+                    "props": {
+                      "textAlign": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "texts": [
+    {
+      "nodeId": "I38:1835;9:26",
+      "value": "Bölüm 12",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.level_title",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "38:1839",
+      "value": "Süre",
+      "style": "body15Bold",
+      "color": "color_orange_600",
+      "i18nKey": "puzzle_alt.timer_label",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "38:1840",
+      "value": "01:24",
+      "style": "display40ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.timer_value",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "38:1843",
+      "value": "Kalan araçlar",
+      "style": "body15Bold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.goals_title",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "I38:1845;9:35",
+      "value": "0/1",
+      "style": "body15Bold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.goal_progress_1",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I38:1846;9:53",
+      "value": "1/1",
+      "style": "body15Bold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.goal_progress_2",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I38:1847;9:66",
+      "value": "1/1",
+      "style": "body15Bold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.goal_progress_3",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I38:1848;9:79",
+      "value": "1/1",
+      "style": "body15Bold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.goal_progress_4",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "38:1851",
+      "value": "Yeni düzen",
+      "style": "title22ExtraBold",
+      "color": "color_text_primary",
+      "i18nKey": "puzzle_alt.card_title",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "38:1852",
+      "value": "Araçları kendi renkli kapılarına çıkar.",
+      "style": "body17SemiBold",
+      "color": "color_text_primary",
+      "i18nKey": "puzzle_alt.card_body",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "I81:2246;81:2026",
+      "value": "Süreyi\nDondur",
+      "style": "body16ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.freeze_time_label",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "I81:2246;81:2028",
+      "value": "2",
+      "style": "body16ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.freeze_time_count",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I81:2246;81:2031",
+      "value": "Sihirli\nÇubuk",
+      "style": "body16ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.magic_wand_label",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "I81:2246;81:2033",
+      "value": "1",
+      "style": "body16ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.magic_wand_count",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I81:2246;81:2036",
+      "value": "Renk\nKutusu",
+      "style": "body16ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.color_box_label",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "I81:2246;81:2039",
+      "value": "150",
+      "style": "body15ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.color_box_price",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I81:2246;81:2042",
+      "value": "İpucu",
+      "style": "body16ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.hint_label",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "I81:2246;81:2045",
+      "value": "100",
+      "style": "body15ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "puzzle_alt.hint_price",
+      "isDynamic": true
+    }
+  ],
+  "assets": [
+    {
+      "name": "img_bg_game",
+      "type": "png",
+      "file": "assets/images/img_bg_game.png",
+      "width": 860,
+      "height": 1860,
+      "usedBy": [
+        "38:1832"
+      ]
+    },
+    {
+      "name": "ic_duraklat_7",
+      "type": "svg",
+      "file": "assets/icons/ic_duraklat_7.svg",
+      "width": 48,
+      "height": 48,
+      "usedBy": [
+        "38:1834"
+      ]
+    },
+    {
+      "name": "img_clock",
+      "type": "png",
+      "file": "assets/images/img_clock.png",
+      "width": 43,
+      "height": 43,
+      "usedBy": [
+        "81:2270"
+      ]
+    },
+    {
+      "name": "ic_badge",
+      "type": "svg",
+      "file": "assets/icons/ic_badge.svg",
+      "width": 16,
+      "height": 28,
+      "usedBy": [
+        "I38:1845;9:32"
+      ]
+    },
+    {
+      "name": "ic_badge_13",
+      "type": "svg",
+      "file": "assets/icons/ic_badge_13.svg",
+      "width": 16,
+      "height": 28,
+      "usedBy": [
+        "I38:1846;9:50"
+      ]
+    },
+    {
+      "name": "ic_check_5",
+      "type": "svg",
+      "file": "assets/icons/ic_check_5.svg",
+      "width": 14,
+      "height": 20,
+      "usedBy": [
+        "I38:1846;9:54",
+        "I38:1847;9:67",
+        "I38:1848;9:80"
+      ]
+    },
+    {
+      "name": "ic_badge_7",
+      "type": "svg",
+      "file": "assets/icons/ic_badge_7.svg",
+      "width": 16,
+      "height": 28,
+      "usedBy": [
+        "I38:1847;9:63"
+      ]
+    },
+    {
+      "name": "ic_badge_14",
+      "type": "svg",
+      "file": "assets/icons/ic_badge_14.svg",
+      "width": 16,
+      "height": 28,
+      "usedBy": [
+        "I38:1848;9:76"
+      ]
+    },
+    {
+      "name": "img_car_red_2",
+      "type": "png",
+      "file": "assets/images/img_car_red_2.png",
+      "width": 1931,
+      "height": 886,
+      "usedBy": [
+        "I38:1858;8:50",
+        "I38:1860;8:50"
+      ]
+    },
+    {
+      "name": "img_car_blue_2",
+      "type": "png",
+      "file": "assets/images/img_car_blue_2.png",
+      "width": 1864,
+      "height": 880,
+      "usedBy": [
+        "I38:1859;8:54",
+        "I38:1861;8:54"
+      ]
+    },
+    {
+      "name": "img_car_green_2",
+      "type": "png",
+      "file": "assets/images/img_car_green_2.png",
+      "width": 1854,
+      "height": 808,
+      "usedBy": [
+        "I38:1862;8:62",
+        "I38:1864;8:62"
+      ]
+    },
+    {
+      "name": "img_car_yellow_3",
+      "type": "png",
+      "file": "assets/images/img_car_yellow_3.png",
+      "width": 2949,
+      "height": 658,
+      "usedBy": [
+        "I38:1863;8:60"
+      ]
+    },
+    {
+      "name": "ic_gate_blue_top_8",
+      "type": "svg",
+      "file": "assets/icons/ic_gate_blue_top_8.svg",
+      "width": 52,
+      "height": 24,
+      "usedBy": [
+        "38:1865"
+      ]
+    },
+    {
+      "name": "ic_gate_red_left_8",
+      "type": "svg",
+      "file": "assets/icons/ic_gate_red_left_8.svg",
+      "width": 52,
+      "height": 24,
+      "usedBy": [
+        "38:1866"
+      ]
+    },
+    {
+      "name": "ic_gate_yellow_right_8",
+      "type": "svg",
+      "file": "assets/icons/ic_gate_yellow_right_8.svg",
+      "width": 52,
+      "height": 24,
+      "usedBy": [
+        "38:1867"
+      ]
+    },
+    {
+      "name": "ic_gate_green_bottom_8",
+      "type": "svg",
+      "file": "assets/icons/ic_gate_green_bottom_8.svg",
+      "width": 52,
+      "height": 24,
+      "usedBy": [
+        "38:1868"
+      ]
+    },
+    {
+      "name": "img_tool_watch",
+      "type": "png",
+      "file": "assets/images/img_tool_watch.png",
+      "width": 122,
+      "height": 122,
+      "usedBy": [
+        "I81:2246;81:2025"
+      ]
+    },
+    {
+      "name": "img_tool_wand",
+      "type": "png",
+      "file": "assets/images/img_tool_wand.png",
+      "width": 117,
+      "height": 111,
+      "usedBy": [
+        "I81:2246;81:2030"
+      ]
+    },
+    {
+      "name": "img_tool_box",
+      "type": "png",
+      "file": "assets/images/img_tool_box.png",
+      "width": 152,
+      "height": 124,
+      "usedBy": [
+        "I81:2246;81:2035"
+      ]
+    },
+    {
+      "name": "img_coin",
+      "type": "png",
+      "file": "assets/images/img_coin.png",
+      "width": 44,
+      "height": 44,
+      "usedBy": [
+        "I81:2246;81:2038",
+        "I81:2246;81:2044"
+      ]
+    },
+    {
+      "name": "img_tool_bulb",
+      "type": "png",
+      "file": "assets/images/img_tool_bulb.png",
+      "width": 110,
+      "height": 122,
+      "usedBy": [
+        "I81:2246;81:2041"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "nodeId": "38:1834",
+      "trigger": "tap",
+      "intent": "navigate:paused",
+      "target": "paused"
+    },
+    {
+      "nodeId": "38:1835",
+      "trigger": "tap",
+      "intent": "action:show_level_info",
+      "target": null
+    },
+    {
+      "nodeId": "I81:2246;81:2024",
+      "trigger": "tap",
+      "intent": "action:use_freeze_time",
+      "target": null
+    },
+    {
+      "nodeId": "I81:2246;81:2029",
+      "trigger": "tap",
+      "intent": "action:use_magic_wand",
+      "target": null
+    },
+    {
+      "nodeId": "I81:2246;81:2034",
+      "trigger": "tap",
+      "intent": "action:use_color_box",
+      "target": null
+    },
+    {
+      "nodeId": "I81:2246;81:2040",
+      "trigger": "tap",
+      "intent": "action:use_hint",
+      "target": null
+    },
+    {
+      "nodeId": "38:1856",
+      "trigger": "swipe",
+      "intent": "action:move_car",
+      "target": null
+    }
+  ],
+  "notes": [
+    "Farklı puzzle alanı (dev note): alternatif tahta düzeni; kurallar game-board ile aynı. Tahta boyutu ve araç sayısı bölüm verisinden okunur, sabit kodlanmaz.",
+    "Karar (unsure): FreezeTimeBadge ve MagicWandBadge ikonun sağ üstünde sabit rozet (Stack ile üst üste). GameBackground tam ekran arka plan, en altta.",
+    "Liste mi: BoardCell (36) sabit grid çocukları, liste değil.",
+    "Varsayıldı: Duraklat (PauseButton) → navigate:paused; dev notta yok, ekran adı eşleşmesinden. Karar listesinde.",
+    "Karar bekliyor: bölüm başlığı pilli (LevelTitlePill) dokunuşunun hedefi yok; action:show_level_info olarak bırakıldı.",
+    "Varsayıldı: alt araç çubuğu (FreezeTimeTool, MagicWandTool, ColorBoxTool, HintTool) dokunmayla kullanılır; dev notta yok."
+  ],
+  "devNotes": [
+    "Farklı puzzle alanı",
+    "Alternatif tahta düzeni örneği; kurallar game-board ile aynıdır.",
+    "Tahta boyutu/araç sayısı bölüm verisinden okunur, ekran sabit kodlanmaz."
+  ]
+}

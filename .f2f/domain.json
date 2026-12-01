@@ -1,0 +1,116 @@
+{
+  "entities": [
+    {
+      "name": "PlayerProgress",
+      "dir": "progress",
+      "summary": "Oyuncunun kalıcı ilerlemesi (yerel kayıt, SharedPrefManager). Coin, yıldız, açılan / biten bölümler, güçlendirici stokları, tek seferlik bayraklar. Motor tahtası değil — tahta lib/domain/game'de.",
+      "fields": [
+        {"name": "coins", "type": "int", "default": 300, "note": "başlangıç bakiyesi 300 (varsayım); üst bar CoinPill"},
+        {"name": "stars", "type": "int", "default": 0, "note": "her bölüm İLK bitişte +1; bina eşiği bununla karşılaştırılır, harcanmaz"},
+        {"name": "completedLevels", "type": "List<int>", "default": [], "note": "bitmiş bölüm numaraları (1–200)"},
+        {"name": "highestUnlockedLevel", "type": "int", "default": 1, "note": "sıradaki açık bölüm; kilitli = bundan büyük"},
+        {"name": "lastPlayedLevel", "type": "int", "default": 1, "note": "city_home OYNA 'Bölüm N' ve section_select açılış dünyası"},
+        {"name": "freezeTimeCount", "type": "int", "default": 2, "note": "Süreyi Dondur stoğu (rozet)"},
+        {"name": "magicWandCount", "type": "int", "default": 1, "note": "Sihirli Çubuk stoğu (rozet)"},
+        {"name": "tutorialSeen", "type": "bool", "default": false},
+        {"name": "finaleShown", "type": "bool", "default": false, "note": "final_200 bir kez gösterilir"},
+        {"name": "renewedBuildingIds", "type": "List<String>", "default": []}
+      ],
+      "screens": ["screen_01_01_splash_typewriter", "city_home", "section_select", "building_next", "building_renewed", "game", "level_complete"],
+      "example": {
+        "coins": 350, "stars": 7, "completed_levels": [1, 2, 3, 4, 5, 6, 7, 8], "highest_unlocked_level": 9,
+        "last_played_level": 9, "freeze_time_count": 2, "magic_wand_count": 1, "tutorial_seen": true,
+        "finale_shown": false, "renewed_building_ids": ["town1_fountain", "town1_market"]
+      }
+    },
+    {
+      "name": "World",
+      "dir": "world",
+      "summary": "Dünya / kasaba (10 adet, her biri 20 bölüm). Katalog: assets/data/worlds.json.",
+      "fields": [
+        {"name": "number", "type": "int"},
+        {"name": "name", "type": "String", "note": "Güneşli Kasaba, Liman Kasabası …"},
+        {"name": "firstLevel", "type": "int"},
+        {"name": "levelCount", "type": "int", "default": 20}
+      ],
+      "screens": ["section_select", "level_complete", "building_renewed", "city_home"],
+      "example": {"number": 1, "name": "Güneşli Kasaba", "first_level": 1, "level_count": 20}
+    },
+    {
+      "name": "Building",
+      "dir": "building",
+      "summary": "Kasabadaki yenilenebilir bina (kasaba başına 10). Eşik = toplam yıldız (1 yıldız = 1 bitmiş bölüm, tasarımdaki '10 bölüm' metniyle aynı sayı). Katalog: assets/data/buildings.json.",
+      "fields": [
+        {"name": "id", "type": "String"},
+        {"name": "name", "type": "String", "note": "Kasaba Kütüphanesi"},
+        {"name": "shortName", "type": "String", "note": "Kütüphane — 'Kütüphane yenilendi!', 'Sıradaki bina: Fırın'"},
+        {"name": "worldNumber", "type": "int"},
+        {"name": "index", "type": "int", "note": "Bina 3/10"},
+        {"name": "totalInWorld", "type": "int", "default": 10},
+        {"name": "requiredStars", "type": "int"},
+        {"name": "image", "type": "String", "note": "asset adı; yalnızca kütüphane görseli var, diğerleri onu kullanır"},
+        {"name": "renewedImage", "type": "String"},
+        {"name": "renewReward", "type": "int", "default": 200},
+        {"name": "isRenewed", "type": "bool", "default": false}
+      ],
+      "screens": ["building_next", "building_renewed", "city_home"],
+      "example": {
+        "id": "town1_library", "name": "Kasaba Kütüphanesi", "short_name": "Kütüphane", "world_number": 1, "index": 3,
+        "total_in_world": 10, "required_stars": 10, "image": "img_building_library",
+        "renewed_image": "img_building_library_renewed", "renew_reward": 200, "is_renewed": false
+      }
+    },
+    {
+      "name": "LevelResult",
+      "dir": "progress",
+      "summary": "Bölüm bitince ProgressRepository.completeLevel'in döndürdüğü sonuç; level_complete ekranına extra ile taşınır (AR-31).",
+      "fields": [
+        {"name": "levelNumber", "type": "int"},
+        {"name": "movesUsed", "type": "int"},
+        {"name": "coinsEarned", "type": "int", "default": 50},
+        {"name": "starsEarned", "type": "int", "default": 0, "note": "ilk bitişte 1, tekrar oynamada 0"},
+        {"name": "worldBonus", "type": "int", "default": 0, "note": "20. bölümde +500"},
+        {"name": "finaleBonus", "type": "int", "default": 0, "note": "200. bölümde +1000"},
+        {"name": "coinBalance", "type": "int"},
+        {"name": "kind", "type": "ResultKind", "default": "level"},
+        {"name": "nextWorldName", "type": "String", "nullable": true, "note": "dünya bitince açılan dünyanın adı"},
+        {"name": "buildingReady", "type": "bool", "default": false, "note": "yıldız eşiği geçildi → şehirde Yenile vurgusu"}
+      ],
+      "screens": ["game", "level_complete"],
+      "example": {
+        "level_number": 9, "moves_used": 9, "coins_earned": 50, "stars_earned": 1, "world_bonus": 0, "finale_bonus": 0,
+        "coin_balance": 450, "kind": "level", "next_world_name": null, "building_ready": false
+      }
+    },
+    {
+      "name": "SavedGame",
+      "dir": "progress",
+      "summary": "Yarım kalan bölüm (resume_board). board = motorun kendi toJson'u (araç hücreleri, açık kapılar, çıkan araçlar, kalan süre); bu model onu yorumlamaz.",
+      "fields": [
+        {"name": "levelNumber", "type": "int"},
+        {"name": "movesUsed", "type": "int", "default": 0},
+        {"name": "carsExited", "type": "int", "default": 0},
+        {"name": "board", "type": "Map<String, dynamic>"},
+        {"name": "savedAt", "type": "DateTime"}
+      ],
+      "screens": ["screen_01_01_splash_typewriter", "game"],
+      "example": {"level_number": 9, "moves_used": 9, "cars_exited": 2, "board": {}, "saved_at": "2026-11-24T10:00:00Z"}
+    },
+    {
+      "name": "GameSettings",
+      "dir": "settings",
+      "summary": "Ses / müzik / titreşim anahtarları; SoundManager ve HapticManager uyar.",
+      "fields": [
+        {"name": "soundEffects", "type": "bool", "default": true},
+        {"name": "music", "type": "bool", "default": true},
+        {"name": "vibration", "type": "bool", "default": false}
+      ],
+      "screens": ["settings", "game"],
+      "example": {"sound_effects": true, "music": true, "vibration": false}
+    }
+  ],
+  "enums": [
+    {"name": "ResultKind", "dir": "progress", "values": ["level", "world", "finale"]},
+    {"name": "BoosterType", "dir": "progress", "values": ["freezeTime", "magicWand", "colorBox", "hint", "extraTime"]}
+  ]
+}

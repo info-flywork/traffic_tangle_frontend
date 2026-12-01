@@ -1,0 +1,28 @@
+{
+  "worlds": [
+    {
+      "number": 1,
+      "name": "Güneşli Kasaba",
+      "first_level": 1,
+      "level_count": 50
+    },
+    {
+      "number": 2,
+      "name": "Karlı Köy",
+      "first_level": 51,
+      "level_count": 50
+    },
+    {
+      "number": 3,
+      "name": "Hasat Vadisi",
+      "first_level": 101,
+      "level_count": 50
+    },
+    {
+      "number": 4,
+      "name": "Gece Şehri",
+      "first_level": 151,
+      "level_count": 50
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "appName": "Traffic Tangle",
+  "package": "traffic_tangle",
+  "org": "com.example",
+  "figma": {
+    "fileKey": "Q34mUGz95bmtk4plIw2h7C",
+    "url": "https://www.figma.com/design/Q34mUGz95bmtk4plIw2h7C/Traffic-Tangle",
+    "pages": [
+      "0:1"
+    ]
+  },
+  "screens": [
+    {
+      "id": "screen_01_01_splash_typewriter",
+      "nodeId": "129:2005",
+      "name": "01-01-splash (typewriter)",
+      "group": null
+    },
+    {
+      "id": "tutorial",
+      "nodeId": "11:8",
+      "name": "tutorial",
+      "group": null
+    },
+    {
+      "id": "resume_board",
+      "nodeId": "21:424",
+      "name": "resume-board",
+      "group": null
+    },
+    {
+      "id": "city_home",
+      "nodeId": "24:1250",
+      "name": "city-home",
+      "group": null
+    },
+    {
+      "id": "section_locked",
+      "nodeId": "24:1453",
+      "name": "section-locked",
+      "group": null
+    },
+    {
+      "id": "building_next",
+      "nodeId": "13:345",
+      "name": "building-next",
+      "group": null
+    },
+    {
+      "id": "building_renewed",
+      "nodeId": "24:1595",
+      "name": "building-renewed",
+      "group": null
+    },
+    {
+      "id": "stars_missing",
+      "nodeId": "24:1640",
+      "name": "stars-missing",
+      "group": null
+    },
+    {
+      "id": "settings",
+      "nodeId": "24:1707",
+      "name": "settings",
+      "group": null
+    },
+    {
+      "id": "section_select",
+      "nodeId": "94:2057",
+      "name": "section-select",
+      "group": null
+    },
+    {
+      "id": "game_board",
+      "nodeId": "21:595",
+      "name": "game-board",
+      "group": null
+    },
+    {
+      "id": "wrong_color",
+      "nodeId": "21:744",
+      "name": "wrong-color",
+      "group": null
+    },
+    {
+      "id": "door_locked",
+      "nodeId": "21:893",
+      "name": "door-locked",
+      "group": null
+    },
+    {
+      "id": "level_intro",
+      "nodeId": "34:1505",
+      "name": "level-intro",
+      "group": null
+    },
+    {
+      "id": "low_moves",
+      "nodeId": "34:1665",
+      "name": "low-moves",
+      "group": null
+    },
+    {
+      "id": "gate_opened",
+      "nodeId": "34:1829",
+      "name": "gate-opened",
+      "group": null
+    },
+    {
+      "id": "puzzle_alt",
+      "nodeId": "38:1831",
+      "name": "puzzle-alt",
+      "group": null
+    },
+    {
+      "id": "puzzle_50",
+      "nodeId": "40:2165",
+      "name": "puzzle-50",
+      "group": null
+    },
+    {
+      "id": "frozen_blockers",
+      "nodeId": "109:2181",
+      "name": "frozen-blockers",
+      "group": null
+    },
+    {
+      "id": "level_complete",
+      "nodeId": "13:391",
+      "name": "level-complete",
+      "group": null
+    },
+    {
+      "id": "out_of_moves",
+      "nodeId": "22:841",
+      "name": "out-of-moves",
+      "group": null
+    },
+    {
+      "id": "world_complete",
+      "nodeId": "22:888",
+      "name": "world-complete",
+      "group": null
+    },
+    {
+      "id": "final_200",
+      "nodeId": "22:932",
+      "name": "final-200",
+      "group": null
+    },
+    {
+      "id": "hint_highlight",
+      "nodeId": "22:982",
+      "name": "hint-highlight",
+      "group": null
+    },
+    {
+      "id": "hint_no_coin",
+      "nodeId": "22:1118",
+      "name": "hint-no-coin",
+      "group": null
+    },
+    {
+      "id": "hint_none",
+      "nodeId": "11:352",
+      "name": "hint-none",
+      "group": null
+    },
+    {
+      "id": "paused",
+      "nodeId": "11:155",
+      "name": "paused",
+      "group": null
+    },
+    {
+      "id": "reset_confirm",
+      "nodeId": "22:1288",
+      "name": "reset-confirm",
+      "group": null
+    }
+  ],
+  "locales": [
+    "en"
+  ],
+  "auth": false,
+  "type": "game"
+}

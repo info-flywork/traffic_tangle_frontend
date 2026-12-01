@@ -1,0 +1,61 @@
+{
+  "phase": "plan",
+  "kind": "other",
+  "topic": "section_locked karesinin arka planı section_select'ten farklı bir bölüm listesi yerleşimi",
+  "context": [
+    "section_select: 'Dünya 1 · 20 bölüm' kartı + alt 'Geri' butonu",
+    "section_locked arkası: 'Dünya 1 · Güneşli Kasaba' + 8/20 ilerleme + 'Sıradaki: Bölüm 9' + 'Bölüm 9'u oyna' + 'Şehre dön'"
+  ],
+  "impact": "low",
+  "options": [
+    {
+      "id": "a",
+      "summary": "Tek yerleşim section_select; kilitli uyarısı onun üstünde dialog — section_locked golden'ında arka plan farkı kabul"
+    },
+    {
+      "id": "b",
+      "summary": "section_select'e ilerleme çubuğu + 'Sıradaki' + 'Bölüm N'u oyna' bölümü eklenir (section_locked yerleşimi), section_select golden'ı sapar"
+    }
+  ],
+  "proposal": {
+    "by": "f2f-planner",
+    "option": "a",
+    "confidence": 0.75,
+    "reversible": true,
+    "why": "Bölüm seç ekranının kendi karesi var ve dev notu ona yazılmış; kilitli karede asıl içerik modal"
+  },
+  "id": "D-006",
+  "opinions": [
+    {
+      "by": "f2f-product-critic",
+      "round": 1,
+      "stance": "support",
+      "option": "a",
+      "evidence": ".f2f/ref/section_locked.png (kilit diyaloğunun içinde 'Bölüm 9'u oyna' ve 'Tamam'); .f2f/ref/section_select.png ve .f2f/ir/screens/section_select.json (bölüm ızgarası + alt 'Geri'); section_locked arka planı (8/20, 'Sıradaki', 'Şehre dön') diyaloğun altında kalan kopya",
+      "note": "Kilitli bilgi ve eylem zaten diyalogda; section_select'e ilerleme çubuğu eklemek ana bölüm ekranını gereksiz yere kalabalıklaştırır ve kullanılmayan bir bilgi taşır.",
+      "risk": "section_locked golden'ı Figma arka planından sapar ve 'Şehre dön' gibi alt öğeler kilitli durumda görünmez; tasarım sadakati ve oyuncunun ilerleme özeti için kabul edilen bir kayıp."
+    },
+    {
+      "by": "f2f-arch-critic",
+      "round": 1,
+      "stance": "support",
+      "option": "a",
+      "evidence": "rules/arch_rules.yaml:76-83 (AR-07: presentation altında showDialog yasak, AppDialogs.instance.showX kullanılır); docs/ARCHITECTURE_RULES.md §6 ve §4 (widget yalnızca data + callback alır); section_locked içeriği diyalogda olduğu için section_select BLoC'una ek state (ilerleme, sıradaki bölüm) gerekmez (AR-28 / §8 — aynı veri iki ekranda ayrı yüklenmez)",
+      "note": "Kilit uyarısı AppDialogs üzerinden diyalog olarak yazılır, section_select tek yerleşimde kalır; b seçeneği aynı veriyi iki ekranın state'ine taşır ve kapsamı büyütür.",
+      "risk": "section_locked golden'ı Figma arka planından sapar; G5 görsel eşiği kırılabilir. Kabul edilecekse visual_map.json'da bilinçli fark olarak işaretlenmeli (mimari ihlal değil, görsel kapı riski)."
+    }
+  ],
+  "rounds": 1,
+  "costUsd": 0.1905,
+  "decision": {
+    "by": "f2f-arbiter",
+    "option": "a",
+    "rationale": "spec.json'da description boş olduğu için Figma belirleyici: section_select'in kendi karesi var (94:2057, '20 bölüm' ızgarası + 'Geri'). section_locked karesinde asıl içerik dialog; 'Bölüm 9'u oyna' eylemi de dialogun içinde. Arka plandaki ilerleme kartı dialogun altında kalan eski bir yerleşim; ana ekrana taşınırsa section_select tasarımından sapılır.",
+    "rejected": {
+      "b": "section_select'in kendi Figma karesini bozar; dialogda zaten olan ilerleme ve 'Bölüm N'u oyna' bilgisini ana ekrana da kopyalar ve state kapsamını büyütür"
+    },
+    "howToChange": "lib/presentation/section_select/view (bölüm listesi yerleşimi) ve core/dialogs içindeki kilitli bölüm dialogu (AppDialogs); golden farkı .f2f/visual_map.json'daki section_locked kaydında"
+  },
+  "path": "council",
+  "decidedAt": "2026-11-24T07:42:03.634Z"
+}

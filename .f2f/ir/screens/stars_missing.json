@@ -1,0 +1,969 @@
+{
+  "screenId": "stars_missing",
+  "figmaNodeId": "24:1640",
+  "generatedBy": "figma_to_ir",
+  "frame": {
+    "width": 430,
+    "height": 930
+  },
+  "background": "color_blue_200",
+  "ignoredNodes": [],
+  "tree": {
+    "nodeId": "24:1640",
+    "kind": "column",
+    "name": "StarsMissingView",
+    "layout": {
+      "padding": [
+        16,
+        54,
+        16,
+        34
+      ],
+      "gap": 16,
+      "mainAxis": "start",
+      "crossAxis": "center",
+      "width": "fill",
+      "height": "fill"
+    },
+    "style": {
+      "background": "color_blue_200"
+    },
+    "children": [
+      {
+        "nodeId": "24:1641",
+        "kind": "image",
+        "name": "CityBackdrop",
+        "ref": "img_bg_city",
+        "layout": {
+          "width": 430,
+          "height": 930,
+          "position": {
+            "left": 0,
+            "top": 0
+          }
+        },
+        "props": {
+          "fit": "cover",
+          "absolute": true
+        }
+      },
+      {
+        "nodeId": "24:1642",
+        "kind": "row",
+        "name": "TopBar",
+        "layout": {
+          "mainAxis": "spaceBetween",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug"
+        },
+        "children": [
+          {
+            "nodeId": "24:1643",
+            "kind": "icon",
+            "name": "BackIconButton",
+            "ref": "ic_button_5",
+            "layout": {
+              "width": 48,
+              "height": 48
+            },
+            "props": {
+              "bleed": [
+                12,
+                8,
+                12,
+                16
+              ]
+            }
+          },
+          {
+            "nodeId": "24:1644",
+            "kind": "button",
+            "name": "NextBuildingPill",
+            "layout": {
+              "padding": [
+                26.0,
+                2.0,
+                26.0,
+                2.0
+              ],
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": 44,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 999,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 4,
+                  "blur": 12,
+                  "spread": 0,
+                  "color": "color_orange_800_a18"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I24:1644;9:26",
+                "kind": "text",
+                "name": "TitlePillTitle",
+                "ref": "I24:1644;9:26",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I24:1644;9:26"
+            }
+          }
+        ]
+      },
+      {
+        "nodeId": "24:1646",
+        "kind": "spacer",
+        "name": "TopSpacer",
+        "layout": {
+          "width": 10,
+          "height": "fill"
+        }
+      },
+      {
+        "nodeId": "24:1647",
+        "kind": "column",
+        "name": "BuildingCard",
+        "layout": {
+          "padding": [
+            18.0,
+            18.0,
+            18.0,
+            22.0
+          ],
+          "gap": 12,
+          "mainAxis": "start",
+          "crossAxis": "start",
+          "width": "fill",
+          "height": "hug",
+          "strokeInset": 2.0
+        },
+        "style": {
+          "background": "color_yellow_100",
+          "radius": 24,
+          "border": {
+            "color": "color_border",
+            "width": 2,
+            "align": "inside"
+          },
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "color_orange_800_a18"
+            }
+          ]
+        },
+        "children": [
+          {
+            "nodeId": "24:1648",
+            "kind": "image",
+            "name": "BuildingImage",
+            "ref": "img_building_library",
+            "layout": {
+              "width": "fill",
+              "height": 260
+            },
+            "style": {
+              "radius": 18
+            },
+            "props": {
+              "fit": "cover"
+            }
+          },
+          {
+            "nodeId": "24:1649",
+            "kind": "row",
+            "name": "BuildingNameRow",
+            "layout": {
+              "mainAxis": "spaceBetween",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "24:1650",
+                "kind": "text",
+                "name": "BuildingName",
+                "ref": "24:1650",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              },
+              {
+                "nodeId": "24:1651",
+                "kind": "row",
+                "name": "BuildingIndexBadge",
+                "layout": {
+                  "padding": [
+                    10,
+                    2,
+                    10,
+                    2
+                  ],
+                  "mainAxis": "start",
+                  "crossAxis": "start",
+                  "width": "hug",
+                  "height": "hug"
+                },
+                "style": {
+                  "background": "color_yellow_100_5",
+                  "radius": 999
+                },
+                "children": [
+                  {
+                    "nodeId": "24:1652",
+                    "kind": "text",
+                    "name": "BuildingIndexLabel",
+                    "ref": "24:1652",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeId": "24:1653",
+            "kind": "text",
+            "name": "RequirementText",
+            "ref": "24:1653",
+            "layout": {
+              "width": "fill",
+              "height": "hug"
+            }
+          },
+          {
+            "nodeId": "24:1654",
+            "kind": "row",
+            "name": "RequirementRow",
+            "layout": {
+              "gap": 10,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "24:1656",
+                "kind": "row",
+                "name": "StarProgressBar",
+                "layout": {
+                  "gap": 10,
+                  "mainAxis": "start",
+                  "crossAxis": "center",
+                  "width": "fill",
+                  "height": "hug"
+                },
+                "children": [
+                  {
+                    "nodeId": "I24:1656;9:28",
+                    "kind": "row",
+                    "name": "ProgressTrack",
+                    "layout": {
+                      "padding": [
+                        3,
+                        3,
+                        3,
+                        3
+                      ],
+                      "mainAxis": "start",
+                      "crossAxis": "start",
+                      "width": "fill",
+                      "height": 18
+                    },
+                    "style": {
+                      "background": "color_yellow_100_5",
+                      "radius": 999
+                    },
+                    "children": [
+                      {
+                        "nodeId": "I24:1656;9:29",
+                        "kind": "card",
+                        "name": "ProgressFill",
+                        "layout": {
+                          "width": 160,
+                          "height": "fill"
+                        },
+                        "style": {
+                          "background": "color_primary",
+                          "radius": 999
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "nodeId": "I24:1656;9:30",
+                    "kind": "text",
+                    "name": "StarProgressValue",
+                    "ref": "I24:1656;9:30",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeId": "24:1657",
+            "kind": "row",
+            "name": "MissingRow",
+            "layout": {
+              "gap": 6,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "24:1658",
+                "kind": "text",
+                "name": "MissingStarsText",
+                "ref": "24:1658",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "24:1659",
+        "kind": "spacer",
+        "name": "BottomSpacer",
+        "layout": {
+          "width": 10,
+          "height": "fill"
+        }
+      },
+      {
+        "nodeId": "24:1660",
+        "kind": "column",
+        "name": "BuildingActions",
+        "layout": {
+          "gap": 14,
+          "mainAxis": "start",
+          "crossAxis": "start",
+          "width": "fill",
+          "height": "hug"
+        },
+        "children": [
+          {
+            "nodeId": "24:1661",
+            "kind": "button",
+            "name": "RenewButton",
+            "layout": {
+              "padding": [
+                28,
+                0,
+                28,
+                0
+              ],
+              "gap": 10,
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": 68
+            },
+            "style": {
+              "background": "color_gray_200",
+              "radius": 18,
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 5,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_gray_300"
+                },
+                {
+                  "x": 0,
+                  "y": 2,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_white_a35",
+                  "inset": true
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I24:1661;8:35",
+                "kind": "icon",
+                "name": "RenewButtonIcon",
+                "ref": "ic_asset_4",
+                "layout": {
+                  "width": 28,
+                  "height": 28
+                }
+              },
+              {
+                "nodeId": "I24:1661;8:37",
+                "kind": "text",
+                "name": "RenewButtonLabel",
+                "ref": "I24:1661;8:37",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I24:1661;8:37"
+            }
+          },
+          {
+            "nodeId": "24:1662",
+            "kind": "button",
+            "name": "PlaySectionButton",
+            "layout": {
+              "padding": [
+                28,
+                0,
+                28,
+                0
+              ],
+              "gap": 10,
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": 68
+            },
+            "style": {
+              "background": "color_primary",
+              "radius": 18,
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 5,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_green_700"
+                },
+                {
+                  "x": 0,
+                  "y": 2,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_white_a35",
+                  "inset": true
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I24:1662;8:3",
+                "kind": "icon",
+                "name": "PlaySectionIcon",
+                "ref": "ic_play",
+                "layout": {
+                  "width": 28,
+                  "height": 28
+                }
+              },
+              {
+                "nodeId": "I24:1662;8:5",
+                "kind": "text",
+                "name": "PlaySectionLabel",
+                "ref": "I24:1662;8:5",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I24:1662;8:5"
+            }
+          }
+        ]
+      },
+      {
+        "nodeId": "24:1663",
+        "kind": "card",
+        "name": "Scrim",
+        "layout": {
+          "width": 430,
+          "height": 930,
+          "position": {
+            "left": 0,
+            "top": 0
+          }
+        },
+        "style": {
+          "background": "color_orange_900_a75"
+        },
+        "props": {
+          "absolute": true
+        }
+      },
+      {
+        "nodeId": "24:1664",
+        "kind": "column",
+        "name": "StarsMissingModal",
+        "layout": {
+          "padding": [
+            26.0,
+            26.0,
+            26.0,
+            26.0
+          ],
+          "gap": 16,
+          "mainAxis": "start",
+          "crossAxis": "center",
+          "width": 350,
+          "height": "hug",
+          "position": {
+            "left": 40,
+            "top": 252
+          },
+          "strokeInset": 2.0
+        },
+        "style": {
+          "background": "color_yellow_100",
+          "radius": 24,
+          "border": {
+            "color": "color_border",
+            "width": 2,
+            "align": "inside"
+          },
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "color_orange_800_a18"
+            }
+          ]
+        },
+        "children": [
+          {
+            "nodeId": "24:1667",
+            "kind": "column",
+            "name": "ModalHeader",
+            "layout": {
+              "padding": [
+                40,
+                0,
+                40,
+                0
+              ],
+              "gap": 8,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "I24:1667;9:160",
+                "kind": "text",
+                "name": "ModalHeaderTitle",
+                "ref": "I24:1667;9:160",
+                "layout": {
+                  "width": "fill",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              },
+              {
+                "nodeId": "I24:1667;9:161",
+                "kind": "text",
+                "name": "ModalHeaderBody",
+                "ref": "I24:1667;9:161",
+                "layout": {
+                  "width": "fill",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              },
+              {
+                "nodeId": "I24:1667;9:162",
+                "kind": "icon",
+                "name": "ModalCloseButton",
+                "ref": "ic_close_2",
+                "layout": {
+                  "width": 48,
+                  "height": 48,
+                  "position": {
+                    "right": -8,
+                    "top": -12
+                  }
+                },
+                "props": {
+                  "bleed": [
+                    12,
+                    8,
+                    12,
+                    16
+                  ],
+                  "absolute": true
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "24:1668",
+            "kind": "button",
+            "name": "ModalPlayButton",
+            "layout": {
+              "padding": [
+                28,
+                0,
+                28,
+                0
+              ],
+              "gap": 10,
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": 68
+            },
+            "style": {
+              "background": "color_primary",
+              "radius": 18,
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 5,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_green_700"
+                },
+                {
+                  "x": 0,
+                  "y": 2,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_white_a35",
+                  "inset": true
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I24:1668;8:3",
+                "kind": "icon",
+                "name": "ModalPlayIcon",
+                "ref": "ic_play",
+                "layout": {
+                  "width": 28,
+                  "height": 28
+                }
+              },
+              {
+                "nodeId": "I24:1668;8:5",
+                "kind": "text",
+                "name": "ModalPlayLabel",
+                "ref": "I24:1668;8:5",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I24:1668;8:5"
+            }
+          },
+          {
+            "nodeId": "24:1669",
+            "kind": "button",
+            "name": "ModalCancelButton",
+            "layout": {
+              "padding": [
+                22.0,
+                2.0,
+                22.0,
+                2.0
+              ],
+              "gap": 10,
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": 56,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 18,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 5,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_border"
+                },
+                {
+                  "x": 0,
+                  "y": 2,
+                  "blur": 0,
+                  "spread": 0,
+                  "color": "color_white_a35",
+                  "inset": true
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I24:1669;8:33",
+                "kind": "text",
+                "name": "ModalCancelLabel",
+                "ref": "I24:1669;8:33",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I24:1669;8:33"
+            }
+          }
+        ],
+        "props": {
+          "absolute": true
+        }
+      }
+    ]
+  },
+  "texts": [
+    {
+      "nodeId": "I24:1644;9:26",
+      "value": "Sıradaki bina",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "stars_missing.next_building_label"
+    },
+    {
+      "nodeId": "24:1650",
+      "value": "Kasaba Kütüphanesi",
+      "style": "display28ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "stars_missing.building_name",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "24:1652",
+      "value": "Bina 3/10",
+      "style": "caption13SemiBold",
+      "color": "color_orange_600",
+      "i18nKey": "stars_missing.building_index",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "24:1653",
+      "value": "Kütüphaneyi yenilemek için 10 bölüm gerekiyor. Bölüm bitirdikçe ilerlersin.",
+      "style": "body17SemiBold",
+      "color": "color_orange_600",
+      "i18nKey": "stars_missing.requirement_text",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I24:1656;9:30",
+      "value": "7/10",
+      "style": "body15Bold",
+      "color": "color_orange_800",
+      "i18nKey": "stars_missing.star_progress",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "24:1658",
+      "value": "3 bölüm eksik — önce bölüm oyna",
+      "style": "body15Bold",
+      "color": "color_red_600",
+      "i18nKey": "stars_missing.missing_text",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I24:1661;8:37",
+      "value": "Yenile · 10 bölüm",
+      "style": "title24ExtraBold",
+      "color": "color_orange_600",
+      "i18nKey": "stars_missing.renew_label",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I24:1662;8:5",
+      "value": "Bölüm oyna",
+      "style": "title24ExtraBold",
+      "color": "color_text_primary",
+      "i18nKey": "stars_missing.play_section_label"
+    },
+    {
+      "nodeId": "I24:1667;9:160",
+      "value": "3 bölüm eksik",
+      "style": "display28ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "stars_missing.modal_title",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I24:1667;9:161",
+      "value": "Kütüphane için 10 bölüm gerekiyor, sende 7 var. Bölüm oynayarak ilerle.",
+      "style": "body17SemiBold",
+      "color": "color_orange_600",
+      "i18nKey": "stars_missing.modal_body",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I24:1668;8:5",
+      "value": "Bölüm oyna",
+      "style": "title24ExtraBold",
+      "color": "color_text_primary",
+      "i18nKey": "stars_missing.modal_play_label"
+    },
+    {
+      "nodeId": "I24:1669;8:33",
+      "value": "Vazgeç",
+      "style": "title18ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "stars_missing.modal_cancel_label"
+    }
+  ],
+  "assets": [
+    {
+      "name": "img_bg_city",
+      "type": "png",
+      "file": "assets/images/img_bg_city.png",
+      "width": 860,
+      "height": 1860,
+      "usedBy": [
+        "24:1641"
+      ]
+    },
+    {
+      "name": "ic_button_5",
+      "type": "svg",
+      "file": "assets/icons/ic_button_5.svg",
+      "width": 48,
+      "height": 48,
+      "usedBy": [
+        "24:1643"
+      ]
+    },
+    {
+      "name": "img_building_library",
+      "type": "png",
+      "file": "assets/images/img_building_library.png",
+      "width": 724,
+      "height": 520,
+      "usedBy": [
+        "24:1648"
+      ]
+    },
+    {
+      "name": "ic_asset_4",
+      "type": "svg",
+      "file": "assets/icons/ic_asset_4.svg",
+      "width": 28,
+      "height": 28,
+      "usedBy": [
+        "I24:1661;8:35"
+      ]
+    },
+    {
+      "name": "ic_play",
+      "type": "svg",
+      "file": "assets/icons/ic_play.svg",
+      "width": 28,
+      "height": 28,
+      "usedBy": [
+        "I24:1662;8:3",
+        "I24:1668;8:3"
+      ]
+    },
+    {
+      "name": "ic_close_2",
+      "type": "svg",
+      "file": "assets/icons/ic_close_2.svg",
+      "width": 48,
+      "height": 48,
+      "usedBy": [
+        "I24:1667;9:162"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "nodeId": "I24:1667;9:162",
+      "trigger": "tap",
+      "intent": "navigate:building_next",
+      "target": null
+    },
+    {
+      "nodeId": "24:1668",
+      "trigger": "tap",
+      "intent": "navigate:section_select",
+      "target": null
+    },
+    {
+      "nodeId": "24:1669",
+      "trigger": "tap",
+      "intent": "navigate:building_next",
+      "target": null
+    }
+  ],
+  "notes": [
+    "Yıldız eksik = gereken − mevcut (10 − 7 = 3). building_name, building_index, requirement_text, star_progress, missing_text, renew_label, modal_title ve modal_body veriden yazılır.",
+    "Scrim (24:1663) üst bar, bina kartı ve alt eylemleri kaplar: bu öğelerin etkileşimleri kaldırıldı (dokunulamaz). Arka plandaki Yenile / Bölüm oyna yalnızca görsel.",
+    "ModalCloseButton (başlığın sağ üstü, −8/−12 kaydırılmış, Stack ile modalın üstünde) → navigate:building_next: kapatınca Sıradaki bina'ya döner.",
+    "ModalPlayButton (Bölüm oyna) → navigate:section_select: yıldız kazanılabilecek bölümler orada öne çıkar.",
+    "ModalCancelButton (Vazgeç) → navigate:building_next.",
+    "Serbest konumlu katmanlar: img_bg_city en altta, Scrim ortada, StarsMissingModal (40,252) en üstte. Stack sırası bu.",
+    "BuildingImage Figma'da tek kütüphane görseli; diğer binalar için görsel verisi gerekir (issues).",
+    "[varsayıldı] Scrim dokunuşu modalı kapatmaz: dev notta yok, etkileşim eklenmedi.",
+    "NextBuildingPill (Sıradaki bina başlığı) scrim altında: etkileşim kaldırıldı."
+  ],
+  "devNotes": [
+    "Yıldız eksik",
+    "Eksik yıldız = gereken − mevcut, dinamik yazılır. 'Bölüm oyna' → Bölüm seç (yıldız kazanılabilecek bölümler öne çıkar).",
+    "Kapatınca Sıradaki bina'ya geri döner."
+  ]
+}

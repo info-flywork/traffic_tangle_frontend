@@ -1,0 +1,65 @@
+{
+  "screenId": "screen_01_01_splash_typewriter",
+  "figmaNodeId": "129:2005",
+  "generatedBy": "figma_to_ir",
+  "frame": {
+    "width": 430,
+    "height": 930
+  },
+  "background": "color_bg_screen",
+  "ignoredNodes": [],
+  "tree": {
+    "nodeId": "129:2005",
+    "kind": "column",
+    "name": "Screen0101SplashTypewriterView",
+    "layout": {
+      "padding": [
+        16,
+        56,
+        16,
+        34
+      ],
+      "gap": 16,
+      "mainAxis": "center",
+      "crossAxis": "center",
+      "width": "fill",
+      "height": "fill"
+    },
+    "style": {
+      "background": "color_bg_screen"
+    },
+    "children": [
+      {
+        "nodeId": "129:2006",
+        "kind": "text",
+        "name": "Flywork",
+        "ref": "129:2006",
+        "layout": {
+          "width": "hug",
+          "height": "hug"
+        }
+      }
+    ]
+  },
+  "texts": [
+    {
+      "nodeId": "129:2006",
+      "value": "flywork",
+      "style": "display64Regular",
+      "color": "color_text_primary",
+      "i18nKey": "screen_01_01_splash_typewriter.brand_name"
+    }
+  ],
+  "assets": [],
+  "interactions": [],
+  "notes": [
+    "Ekranda etkileşim yok: daktilo animasyonu ~2 sn, dokunarak geçilmez (dev notu).",
+    "Yükleme sonrası yönlendirme (ilk kullanıcı → öğretici, yarım bölüm → kayıtlı tahta, diğer → şehir) route kararıdır; IR'a tap etkileşimi eklenmedi.",
+    "Marka metni 'flywork' sabit, dinamik değil."
+  ],
+  "devNotes": [
+    "Açılış (splash)",
+    "Daktilo animasyonu ~2 sn; bu sürede kayıt ve ayarlar yüklenir. Dokunarak geçilemez.",
+    "Yükleme bitince: ilk kullanıcı → Öğretici, yarım bölüm → Kayıtlı tahtaya dön, diğer → Şehir."
+  ]
+}

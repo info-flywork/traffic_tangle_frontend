@@ -1,0 +1,48 @@
+{
+  "screen": "building_next",
+  "dir": "building_next",
+  "view": "BuildingNextView",
+  "bloc": "BuildingNextBloc",
+  "startEvent": "BuildingNextStarted",
+  "route": {
+    "name": "buildingNext",
+    "path": "/building-next"
+  },
+  "di": [
+    {
+      "type": "lazySingleton",
+      "class": "CityRepository",
+      "import": "lib/data/repository/city_repository.dart",
+      "deps": 1
+    },
+    {
+      "type": "factory",
+      "class": "BuildingNextBloc",
+      "import": "lib/presentation/building_next/bloc/building_next_bloc.dart",
+      "deps": 2
+    }
+  ],
+  "strings": {
+    "en": {
+      "building_next": {
+        "screen_title": "Sıradaki bina",
+        "building_name": "Kasaba Kütüphanesi",
+        "building_progress": "Bina {index}/{total}",
+        "requirement_text": "{building} yenilemek için {required} bölüm gerekiyor. Bölüm bitirdikçe ilerlersin.",
+        "progress_value": "{stars}/{required}",
+        "missing_warning": "{missing} bölüm eksik — önce bölüm oyna",
+        "renew_button": "Yenile · {required} bölüm",
+        "play_button": "Bölüm oyna",
+        "all_renewed_title": "Bütün binalar yenilendi",
+        "all_renewed_body": "Sıradaki dünyayı açmak için bölüm oynamaya devam et."
+      }
+    }
+  },
+  "assumptions": [
+    "CityRepository katalogu assets/data/buildings.json (100 bina; kasaba 1 eşikleri 2,4,10,12,14,15,16,17,18,20, sonraki kasabalar +20/kasaba); yalnızca kütüphane görseli var, bütün binalar onu kullanır",
+    "1 yıldız = ilk kez bitirilen 1 bölüm; metinlerdeki 'bölüm' sayısı yıldız eşiğiyle aynı",
+    "Yetersiz yıldızda Yenile gri kilitli ama dokunulabilir → AppDialogs.showStarsMissing; 'Bölüm oyna' → push(sectionSelect)",
+    "Tüm binalar yenilenince BuildingNextAllRenewed: bilgi kartı + Bölüm oyna",
+    "'Kütüphaneyi' için view'da Türkçe belirtme eki yardımcısı (Figma metni korunur)"
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "screenId": "building_renewed",
+  "figmaNodeId": "24:1595",
+  "generatedBy": "figma_to_ir",
+  "frame": {
+    "width": 430,
+    "height": 930
+  },
+  "background": "color_blue_200",
+  "ignoredNodes": [],
+  "tree": {
+    "nodeId": "24:1595",
+    "kind": "column",
+    "name": "BuildingRenewedView",
+    "layout": {
+      "padding": [
+        16,
+        54,
+        16,
+        34
+      ],
+      "gap": 16,
+      "mainAxis": "start",
+      "crossAxis": "center",
+      "width": "fill",
+      "height": "fill"
+    },
+    "style": {
+      "background": "color_blue_200"
+    },
+    "children": [
+      {
+        "nodeId": "24:1596",
+        "kind": "image",
+        "name": "CelebrationBackdrop",
+        "ref": "img_bg_celebrate",
+        "layout": {
+          "width": 430,
+          "height": 930,
+          "position": {
+            "left": 0,
+            "top": 0
+          }
+        },
+        "props": {
+          "fit": "cover",
+          "absolute": true
+        }
+      },
+      {
+        "nodeId": "24:1597",
+        "kind": "row",
+        "name": "TopBar",
+        "layout": {
+          "mainAxis": "spaceBetween",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug"
+        },
+        "children": [
+          {
+            "nodeId": "24:1599",
+            "kind": "button",
+            "name": "TownNamePill",
+            "layout": {
+              "padding": [
+                26.0,
+                2.0,
+                26.0,
+                2.0
+              ],
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": 44,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 999,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 4,
+                  "blur": 12,
+                  "spread": 0,
+                  "color": "color_orange_800_a18"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I24:1599;9:26",
+                "kind": "text",
+                "name": "TownNameLabel",
+                "ref": "I24:1599;9:26",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I24:1599;9:26"
+            }
+          },
+          {
+            "nodeId": "24:1600",
+            "kind": "button",
+            "name": "CoinCounterPill",
+            "layout": {
+              "padding": [
+                8.0,
+                2.0,
+                16.0,
+                2.0
+              ],
+              "gap": 6,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": 44,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 999,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 4,
+                  "blur": 12,
+                  "spread": 0,
+                  "color": "color_orange_800_a18"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I24:1600;9:21",
+                "kind": "stack",
+                "name": "CoinIcon",
+                "layout": {
+                  "width": 32,
+                  "height": 32
+                },
+                "children": [
+                  {
+                    "nodeId": "I24:1600;9:21;8:46",
+                    "kind": "image",
+                    "name": "CoinImage",
+                    "ref": "img_coin_2",
+                    "layout": {
+                      "width": 32,
+                      "height": 32,
+                      "position": {
+                        "left": 0,
+                        "top": 0
+                      }
+                    },
+                    "props": {
+                      "fit": "contain"
+                    }
+                  }
+                ]
+              },
+              {
+                "nodeId": "I24:1600;9:23",
+                "kind": "text",
+                "name": "CoinCounterValue",
+                "ref": "I24:1600;9:23",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I24:1600;9:23"
+            }
+          }
+        ]
+      },
+      {
+        "nodeId": "24:1601",
+        "kind": "spacer",
+        "name": "TopSpacer",
+        "layout": {
+          "width": 10,
+          "height": "fill"
+        }
+      },
+      {
+        "nodeId": "24:1602",
+        "kind": "column",
+        "name": "ResultCard",
+        "layout": {
+          "padding": [
+            26.0,
+            26.0,
+            26.0,
+            26.0
+          ],
+          "gap": 16,
+          "mainAxis": "start",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug",
+          "strokeInset": 2.0
+        },
+        "style": {
+          "background": "color_yellow_100",
+          "radius": 24,
+          "border": {
+            "color": "color_border",
+            "width": 2,
+            "align": "inside"
+          },
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "color_orange_800_a18"
+            }
+          ]
+        },
+        "children": [
+          {
+            "nodeId": "24:1620",
+            "kind": "image",
+            "name": "LibraryImage",
+            "ref": "img_building_library_renewed",
+            "layout": {
+              "width": "fill",
+              "height": 220
+            },
+            "style": {
+              "radius": 18
+            },
+            "props": {
+              "fit": "cover"
+            }
+          },
+          {
+            "nodeId": "24:1604",
+            "kind": "column",
+            "name": "ResultHeader",
+            "layout": {
+              "padding": [
+                40,
+                0,
+                40,
+                0
+              ],
+              "gap": 8,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "I24:1604;9:160",
+                "kind": "text",
+                "name": "ResultTitle",
+                "ref": "I24:1604;9:160",
+                "layout": {
+                  "width": "fill",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              },
+              {
+                "nodeId": "I24:1604;9:161",
+                "kind": "text",
+                "name": "ResultBody",
+                "ref": "I24:1604;9:161",
+                "layout": {
+                  "width": "fill",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "24:1605",
+            "kind": "row",
+            "name": "RewardRow",
+            "layout": {
+              "gap": 16,
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "24:1607",
+                "kind": "button",
+                "name": "RewardCoinPill",
+                "layout": {
+                  "padding": [
+                    8.0,
+                    2.0,
+                    16.0,
+                    2.0
+                  ],
+                  "gap": 6,
+                  "mainAxis": "start",
+                  "crossAxis": "center",
+                  "width": "hug",
+                  "height": 44,
+                  "strokeInset": 2.0
+                },
+                "style": {
+                  "background": "color_yellow_100",
+                  "radius": 999,
+                  "border": {
+                    "color": "color_border",
+                    "width": 2,
+                    "align": "inside"
+                  },
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 4,
+                      "blur": 12,
+                      "spread": 0,
+                      "color": "color_orange_800_a18"
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "nodeId": "I24:1607;9:21",
+                    "kind": "stack",
+                    "name": "RewardCoinIcon",
+                    "layout": {
+                      "width": 32,
+                      "height": 32
+                    },
+                    "children": [
+                      {
+                        "nodeId": "I24:1607;9:21;8:46",
+                        "kind": "image",
+                        "name": "RewardCoinImage",
+                        "ref": "img_coin_2",
+                        "layout": {
+                          "width": 32,
+                          "height": 32,
+                          "position": {
+                            "left": 0,
+                            "top": 0
+                          }
+                        },
+                        "props": {
+                          "fit": "contain"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "nodeId": "I24:1607;9:23",
+                    "kind": "text",
+                    "name": "RewardCoinValue",
+                    "ref": "I24:1607;9:23",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  }
+                ],
+                "props": {
+                  "axis": "row",
+                  "labelRef": "I24:1607;9:23"
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "24:1608",
+            "kind": "column",
+            "name": "ResultActions",
+            "layout": {
+              "gap": 14,
+              "mainAxis": "start",
+              "crossAxis": "start",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "24:1609",
+                "kind": "button",
+                "name": "ContinueButton",
+                "layout": {
+                  "padding": [
+                    28,
+                    0,
+                    28,
+                    0
+                  ],
+                  "gap": 10,
+                  "mainAxis": "center",
+                  "crossAxis": "center",
+                  "width": "fill",
+                  "height": 68
+                },
+                "style": {
+                  "background": "color_primary",
+                  "radius": 18,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 5,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_green_700"
+                    },
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_white_a35",
+                      "inset": true
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "nodeId": "I24:1609;8:3",
+                    "kind": "icon",
+                    "name": "ContinueButtonIcon",
+                    "ref": "ic_asset_5",
+                    "layout": {
+                      "width": 28,
+                      "height": 28
+                    }
+                  },
+                  {
+                    "nodeId": "I24:1609;8:5",
+                    "kind": "text",
+                    "name": "ContinueButtonLabel",
+                    "ref": "I24:1609;8:5",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  }
+                ],
+                "props": {
+                  "axis": "row",
+                  "labelRef": "I24:1609;8:5"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "24:1611",
+        "kind": "spacer",
+        "name": "BottomSpacer",
+        "layout": {
+          "width": 10,
+          "height": "fill"
+        }
+      }
+    ]
+  },
+  "texts": [
+    {
+      "nodeId": "I24:1599;9:26",
+      "value": "Güneşli Kasaba",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "building_renewed.town_name"
+    },
+    {
+      "nodeId": "I24:1600;9:23",
+      "value": "400",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "building_renewed.coin_balance",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I24:1604;9:160",
+      "value": "Kütüphane yenilendi!",
+      "style": "display28ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "building_renewed.title"
+    },
+    {
+      "nodeId": "I24:1604;9:161",
+      "value": "Kasabana yeni bir bina kazandırdın. Sıradaki bina: Fırın.",
+      "style": "body17SemiBold",
+      "color": "color_orange_600",
+      "i18nKey": "building_renewed.subtitle",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I24:1607;9:23",
+      "value": "+200",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "building_renewed.reward_amount",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I24:1609;8:5",
+      "value": "Devam et",
+      "style": "title24ExtraBold",
+      "color": "color_text_primary",
+      "i18nKey": "building_renewed.cta_continue"
+    }
+  ],
+  "assets": [
+    {
+      "name": "img_bg_celebrate",
+      "type": "png",
+      "file": "assets/images/img_bg_celebrate.png",
+      "width": 860,
+      "height": 1860,
+      "usedBy": [
+        "24:1596"
+      ]
+    },
+    {
+      "name": "img_coin_2",
+      "type": "png",
+      "file": "assets/images/img_coin_2.png",
+      "width": 760,
+      "height": 768,
+      "usedBy": [
+        "I24:1600;9:21;8:46",
+        "I24:1607;9:21;8:46"
+      ]
+    },
+    {
+      "name": "img_building_library_renewed",
+      "type": "png",
+      "file": "assets/images/img_building_library_renewed.png",
+      "width": 692,
+      "height": 440,
+      "usedBy": [
+        "24:1620"
+      ]
+    },
+    {
+      "name": "ic_asset_5",
+      "type": "svg",
+      "file": "assets/icons/ic_asset_5.svg",
+      "width": 28,
+      "height": 28,
+      "usedBy": [
+        "I24:1609;8:3"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "nodeId": "24:1600",
+      "trigger": "tap",
+      "intent": "action:open_store",
+      "target": null
+    },
+    {
+      "nodeId": "24:1609",
+      "trigger": "tap",
+      "intent": "navigate:city_home",
+      "target": null
+    }
+  ],
+  "notes": [
+    "Bina yenilendi: Devam et, bina yenileme animasyonu bitince aktif olur (dev not). Figma'da pasif hali yok; animasyon bitene kadar pasif tutma kodda.",
+    "Devam et → navigate:city_home: şehir ana sayfaya döner, sıradaki bina açılır.",
+    "Yenilenen bina durumu kalıcı kaydedilir (yerel kayıt); bu ekranın görünümünü değiştirmez.",
+    "subtitle dinamik (\"Sıradaki bina: …\" adı oyun sırasına göre değişir). coin_balance ve reward_amount veriden gelir.",
+    "Serbest konumlu img_bg_celebrate (24:1596) tam ekran arka plan: Stack ile en altta, diğer öğeler üstte. Layout değiştirilmedi.",
+    "ic_asset_5 (Devam et ikonu): Figma adı jenerik, asset adı değiştirilmedi.",
+    "[varsayıldı] CoinCounterPill dokunuşu → action:open_store (dev notta Mağaza yönlendirmesi var, bu pill için tanımlı değil).",
+    "[varsayıldı] TownNamePill (şehir adı) ve RewardCoinPill (+200 ödül) dokunulamaz: dev notta etkileşim yok, etkileşim kaldırıldı."
+  ],
+  "devNotes": [
+    "Bina yenilendi",
+    "Bina yenileme animasyonu bittikten sonra Devam et aktif olur; şehir ana sayfaya döner ve sıradaki bina açılır.",
+    "Yenilenen bina durumu kalıcı kaydedilir."
+  ]
+}

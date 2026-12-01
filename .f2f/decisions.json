@@ -1,0 +1,377 @@
+[
+  {
+    "phase": "plan",
+    "kind": "naming",
+    "topic": "Uygulama metinlerinin dili: Figma metinleri Türkçe, spec yalnızca 'en' diyor",
+    "context": [
+      "spec.locales: ['en']; design_locale.json dili 'en' sanmış ama skor 0.0 (algılama başarısız)",
+      "Bütün Figma metinleri Türkçe ('Bölüm seç', 'Duraklatıldı', 'Şehre dön'); ayarlar ekranında 'Dil: Türkçe'",
+      "flutter-game skill: 'Oyunda çeviri yok: diller = tasarımın dili + en; metinler Figma'dan birebir'"
+    ],
+    "impact": "high",
+    "options": [
+      {
+        "id": "a",
+        "summary": "Tek dosya en.json ama değerler Figma'daki Türkçe metinler birebir (görsel kapı birebir eşleşir; dosya adı yanıltıcı, ayarlar 'Türkçe' gösterir)"
+      },
+      {
+        "id": "b",
+        "summary": "tr (varsayılan, Figma birebir — golden tr ile) + en (çeviri); cihaz dili İngilizce ise en. Ayarlar 'Dil' satırı iki dil arasında seçici açar"
+      },
+      {
+        "id": "c",
+        "summary": "Yalnızca en: bütün metinler İngilizceye çevrilir (golden'lar Figma metniyle eşleşmez, görsel kapıda metin farkı kabul edilir)"
+      }
+    ],
+    "proposal": {
+      "by": "f2f-planner",
+      "option": "b",
+      "confidence": 0.55,
+      "reversible": true,
+      "why": "Oyun skill kuralı tasarım dili + en diyor; ayarlardaki Dil satırı ancak iki dille anlamlı ve çalışır (AR-26); golden'lar Figma metniyle tr'de birebir kalır"
+    },
+    "id": "D-001",
+    "opinions": [
+      {
+        "by": "f2f-product-critic",
+        "round": 1,
+        "stance": "support",
+        "option": "b",
+        "evidence": "Figma metinleri Türkçe ('Bölüm seç', 'Duraklatıldı', 'Şehre dön'); ayarlar ekranında 'Dil: Türkçe' satırı var (D-001 bağlamı). spec.json locales yalnızca 'en' diyor ve design_locale skoru 0.0. flutter-game skill kuralı 'diller = tasarımın dili + en' diyor.",
+        "note": "Oyuncu tasarımda gördüğü Türkçe arayüzü alır ve 'Dil' satırı iki dille anlamlı çalışır. Varsayılan dil cihaz diline göre seçilmeli; Türkçe cihazda tr, diğerlerinde en olmalı.",
+        "risk": "spec.json'daki locales ['en'] ile çelişir, bu yüzden spec güncellenmeden kabul edilirse sözleşme tutarsız kalır. Ayrıca her metin için iki çeviri ve bakım maliyeti doğar; en tarafında çeviri kalitesi kontrol edilmezse İngilizce ekranlar eksik ya da yanlış kalabilir."
+      }
+    ],
+    "rounds": 1,
+    "costUsd": 0.2794,
+    "decision": {
+      "by": "f2f-arbiter",
+      "option": "b",
+      "rationale": "Bütün Figma ekranlarındaki metinler Türkçe ve ayarlar ekranında 'Dil: Türkçe' seçicisi var. spec.locales=['en'] değeri kullanıcı prompt'undan değil, başarısız dil algılamasından (skor 0.0) geliyor. flutter-game kuralı da 'tasarım dili + en' diyor. tr varsayılan dil olarak Figma'yla birebir eşleşiyor, en ikinci dil oluyor, ayarlardaki Dil satırı da çalışıyor (AR-26).",
+      "rejected": {
+        "a": "en.json içine Türkçe metin koymak yanıltıcı; ayarlardaki Dil satırı da işe yaramaz kalır (AR-26 ihlali).",
+        "c": "Figma'daki görünen metinlerden sapıyor, golden'lar eşleşmiyor ve tasarımdaki 'Türkçe' dil seçeneği kayboluyor; spec'teki 'en' de kullanıcı tercihi değil, algılama hatası."
+      },
+      "howToChange": ".f2f/spec.json locales (['tr','en'] olarak güncellenmeli); lib/l10n (veya assets/translations) tr/en dosyaları; varsayılan dil ve cihaz diline göre seçim app init / localization ayarında; ayarlar ekranındaki Dil seçicisi lib/presentation/settings."
+    },
+    "path": "council",
+    "decidedAt": "2026-11-24T07:37:42.923Z"
+  },
+  {
+    "phase": "plan",
+    "kind": "product",
+    "topic": "Başarısızlık ölçütü: süre mi hamle mi? (HUD süre gösteriyor, dev notlar hamle diyor)",
+    "context": [
+      "HUD: 'Süre 01:24' + çubuk; out_of_moves karesi 'Süren bitti' + '+15 saniye satın al 100'",
+      "dev not game_board: 'Hamle sayacı 0 olur ve araç kalırsa Hamle bitti. Kalan 3 hamlede uyarı'; low_moves 'Son 3 hamle'; level_intro 'Hamle sınırı: 12'; level_intro dev not 'varsa hamle sınırı'",
+      "paused: 'Bölüm 9 · 9 hamle kaldı'"
+    ],
+    "impact": "high",
+    "options": [
+      {
+        "id": "a",
+        "summary": "Yalnızca süre sınırı; hamle sayılır ama sınır yok (Son 3 hamle bandı → kullanılmaz, Hamle sınırı metni kalkar)"
+      },
+      {
+        "id": "b",
+        "summary": "Yalnızca hamle sınırı; HUD süresi geçen süreyi gösterir, out_of_moves metni 'Hamlen bitti' + '+5 hamle' olur (Figma metinleri değişir)"
+      },
+      {
+        "id": "c",
+        "summary": "İkisi birden: her bölümde süre sınırı (HUD, Süren bitti, +15 sn); bazı bölümlerde ek hamle sınırı (intro'da gösterilir, kalan 3'te uyarı, 0'da aynı kartın hamle metni + '+5 hamle 100')"
+      }
+    ],
+    "proposal": {
+      "by": "f2f-planner",
+      "option": "c",
+      "confidence": 0.55,
+      "reversible": true,
+      "why": "Bütün Figma kareleri ve bütün dev notları korunur; dev not hamle sınırını zaten 'varsa' diye opsiyonel tanımlıyor"
+    },
+    "id": "D-002",
+    "opinions": [
+      {
+        "by": "f2f-product-critic",
+        "round": 1,
+        "stance": "support",
+        "option": "c",
+        "evidence": "Figma metinleri iki sınırı da içeriyor: paused.json'da 'Bölüm 9 · 9 hamle kaldı' (hamle sayacı) ve out_of_moves.json'da 'Süren bitti' + '+15 saniye satın al 100' (süre sınırı). game_board.json ve low_moves.json'daki 'Son 3 hamle' ve level_intro.json'daki 'Hamle sınırı: 12' ise dev notlarından geliyor. Seçenek a 'Bölüm 9 · 9 hamle kaldı' metnini, seçenek b ise 'Süren bitti' metnini ve HUD süresini bozar. Yalnız c, Figma'daki bütün kopyayı korur.",
+        "note": "Hamle sınırını yalnızca bazı bölümlere koymak ('varsa' notuyla uyumlu) iki baskıyı karıştırmadan tutar. Intro'da hedef ve hamle sınırının birlikte gösterilmesi, oyuncunun hangi sınırla karşılaşacağını önceden bilmesini sağlar.",
+        "risk": "Oyuncu iki farklı nedenle kaybedebilir. Süre bitti kartı ile hamle bitti kartının metinleri ayrışmazsa 'neden kaybettim' belirsizleşir. Ayrıca her iki kartta da ücretli devam (100 coin) olduğu için, hamle sınırlı bölümde 'süre satın al' işe yaramaz ve ödeme duvarı hissi doğabilir."
+      },
+      {
+        "by": "f2f-design-critic",
+        "round": 1,
+        "stance": "support",
+        "option": "c",
+        "evidence": "ref/out_of_moves.png: başlık 'Süren bitti', gövde 'Bölüm 9'da süren bitti, 2 araç kaldı', buton '+15 saniye satın al 100'. ir/screens/out_of_moves.json'da ayrıca 'Hamle bitti' metni ve 'altın harcayarak ek süre/hamle satın alınır' notu var. paused.json: 'Bölüm 9 · 9 hamle kaldı'. low_moves.json: 'Son 3 hamle'. level_intro.json: 'Hamle sınırı: 12' ve 'varsa hamle sınırı'. game_board.json: 'Figma'da hamle sayacı yok, Süre paneli (01:24) var'.",
+        "note": "Tasarım iki sınırı da gösteriyor. Süre HUD'da ve out_of_moves görselinde, hamle ise paused, level_intro, low_moves ve level_complete metinlerinde geçiyor. Yalnız c bunların hiçbirini silmiyor ya da yeniden yazmıyor. Hamle metinleri bu görselde değil, IR'daki ikinci metin olarak duruyor. Bu yüzden 'Hamle bitti' varyantı kartı yeni bir tasarım öğesi gibi eklenmemeli, aynı kartın metin varyantı olarak yapılmalı.",
+        "risk": "Figma'da hamle sayacı HUD'da görünmüyor (game_board.png'de yalnız Süre 01:24). Hamle sınırlı bölümde sayaç için yeni bir öğe uydurulması gerekir. Tasarımda olmayan bu öğe sadakati bozar. '+5 hamle 100' butonu da Figma'da yok. Bu yüzden ya HUD'a küçük bir hamle göstergesi eklenmeli ya da hamle yalnız paused ve intro'da gösterilmeli."
+      }
+    ],
+    "rounds": 1,
+    "costUsd": 0.3469,
+    "decision": {
+      "by": "f2f-arbiter",
+      "option": "c",
+      "rationale": "Figma'da süre sınırı her karede görünüyor (HUD 'Süre', 'Süreyi Dondur', out_of_moves'ta 'Süren bitti' ve '+15 saniye satın al'). Hamle de görünen metinlerde var ('Bölüm 9 · 9 hamle kaldı', 'Son 3 hamle', 'Hamle sınırı: 12', '9 hamlede bitirdin'). level_intro dev notu hamle sınırını 'varsa' diyerek isteğe bağlı tanımlıyor. İkisini birden koruyan tek seçenek c; prompt (description) boş olduğu için Figma belirleyici. HUD'a hamle sayacı eklenmez (Figma'da yok): hamle intro, paused ve low_moves'ta gösterilir. Hamle bittiğinde aynı out_of_moves kartının metin varyantı ('Hamle bitti') kullanılır.",
+      "rejected": {
+        "a": "Figma'daki low_moves karesini, 'Hamle sınırı: 12' ve 'X hamle kaldı' metinlerini işlevsiz bırakır",
+        "b": "Görünen 'Süren bitti' ve '+15 saniye satın al' metinlerini değiştirir, HUD'daki süreyi ve 'Süreyi Dondur' güçlendiricisini anlamsızlaştırır"
+      },
+      "howToChange": ".f2f/plan.json game bölümündeki bölüm verisi (timeLimit / moveLimit), lib/domain/game oyun motorundaki kaybetme koşulu ve out_of_moves kartının süre/hamle metin varyantı"
+    },
+    "path": "council",
+    "decidedAt": "2026-11-24T07:38:35.208Z"
+  },
+  {
+    "phase": "plan",
+    "kind": "product",
+    "topic": "Şehir ana sayfasından Bölüm seç ve Sıradaki bina'ya nasıl gidilir? (dev notta var, tasarımda düğüm yok)",
+    "context": [
+      "city_home IR: yalnızca yıldız pili, coin pili, dişli ve OYNA/Bölüm 9",
+      "dev not city_home: 'Bölüm seç → Bölüm seç ekranı; Sıradaki bina → yıldız gereksinimi'",
+      "stars_missing dev not: 'Bölüm oyna → Bölüm seç'"
+    ],
+    "impact": "high",
+    "options": [
+      {
+        "id": "a",
+        "summary": "Yeni öğe eklemeden: yıldız pili → Sıradaki bina; Sıradaki bina 'Bölüm oyna' → Bölüm seç; OYNA → sıradaki bölüm"
+      },
+      {
+        "id": "b",
+        "summary": "city_home'a Figma dilinde iki küçük buton ekle (Bölüm seç, Sıradaki bina) OYNA'nın üstüne — tasarımda olmayan öğe"
+      },
+      {
+        "id": "c",
+        "summary": "OYNA → Bölüm seç (oradan bölüm), yıldız pili → Sıradaki bina"
+      }
+    ],
+    "proposal": {
+      "by": "f2f-planner",
+      "option": "a",
+      "confidence": 0.6,
+      "reversible": true,
+      "why": "Figma görünümü değişmez, bütün dev not hedeflerine ulaşılır; OYNA'nın 'Bölüm 9' alt yazısı doğrudan sıradaki bölümü başlatmayı ima ediyor"
+    },
+    "id": "D-003",
+    "opinions": [
+      {
+        "by": "f2f-product-critic",
+        "round": 1,
+        "stance": "support",
+        "option": "a",
+        "evidence": "ir/screens/city_home.json ve ref/city_home.png: ana sayfada yalnızca StarPill, CoinPill, SettingsButton ve PlayButton (OYNA / 'Bölüm 9') var; Figma'da Bölüm seç ya da Sıradaki bina düğümü yok. Bölüm seç'e stars_missing ve building_next akışlarından ulaşılabiliyor.",
+        "note": "Tasarım sadakati korunur; OYNA ana devam eylemi olarak tek adımda sıradaki bölüme gider. Bölüm seç ekranı kilitli bina akışıyla erişilebilir kalır.",
+        "risk": "Yıldız pilinin dokunma hedefi keşfedilemeyebilir ve ana sayfadan eski bölümlere doğrudan dönüş yolu olmaz."
+      },
+      {
+        "by": "f2f-design-critic",
+        "round": 1,
+        "stance": "support",
+        "option": "a",
+        "evidence": "ir/screens/city_home.json: tree'de yalnızca CityHomeImage (arka plan), TopBar (StarPill 60:1859, CoinPill 60:1864, SettingsButton 60:1867) ve OYNA/'Bölüm 9' düğmesi var. ref/city_home.png'de Bölüm seç ya da Sıradaki bina düğümü görünmüyor. B seçeneği bu ikisini ekleyerek tasarımda olmayan öğe koyar. building_next.png ve stars_missing.png ekranları zaten var; Bölüm seç ekranına (ref/section_select.png) onlardan geçilebilir.",
+        "note": "A, city_home'un Figma görünümünü piksel düzeyinde korur. Eksik gezinti yalnızca mevcut öğelere dokunma hedefi vererek çözülür. Seçenek c de görünümü korur. Ancak OYNA'nın 'Bölüm 9' alt yazısı doğrudan bir bölüm başlatmayı ima ettiği için a daha sadıktır.",
+        "risk": "Yıldız pili ve Sıradaki bina akışı görsel olarak dokunulabilir görünmüyor, bu yüzden kullanıcı bunları keşfedemeyebilir. Ana sayfadan Bölüm seç'e doğrudan yol da yok. Bunu gidermek için tasarıma öğe eklenirse sadakat bozulur, bu yüzden Figma'da onaylanmalı."
+      }
+    ],
+    "rounds": 1,
+    "costUsd": 0.2615,
+    "decision": {
+      "by": "f2f-arbiter",
+      "option": "a",
+      "rationale": "Figma city_home (ref/city_home.png, IR) yalnızca yıldız pili, coin pili, dişli ve 'OYNA / Bölüm 9' içeriyor; Bölüm seç/Sıradaki bina düğümü yok, bu yüzden b tasarımda olmayan öğe ekliyor. OYNA'nın 'Bölüm 9' alt yazısı doğrudan sıradaki bölümü başlatmayı gösteriyor (c bununla çelişiyor); a görünümü değiştirmeden dev notlarındaki tüm hedeflere (yıldız pili → Sıradaki bina → 'Bölüm oyna' → Bölüm seç) ulaşıyor. spec.json'da description alanı yok, bu yüzden karar Figma tasarımına dayanıyor.",
+      "rejected": {
+        "b": "Figma city_home'da olmayan iki buton ekliyor; tasarım sadakatini bozuyor",
+        "c": "OYNA'nın 'Bölüm 9' alt yazısı belirli bölümü başlatmayı ima ediyor; araya seçim ekranı koymak buna ve oyuncunun 'devam' beklentisine aykırı"
+      },
+      "howToChange": ".f2f/plan.json city_home navigasyonu (StarPill → building_next, PlayButton → level_intro) ve lib/presentation/city_home/view/mixin içindeki onStarPillTap / onPlayTap yönlendirmeleri"
+    },
+    "path": "council",
+    "decidedAt": "2026-11-24T07:39:25.777Z"
+  },
+  {
+    "phase": "plan",
+    "kind": "out-of-scope",
+    "topic": "Mağaza yok: coin yetersizken (ek süre, renk kutusu) ne olacak?",
+    "context": [
+      "dev not out_of_moves: 'yetersiz altında Mağaza'ya yönlendir'; hint_no_coin: 'Mağaza'ya gitme seçeneği eklenebilir'",
+      "Figma'da mağaza karesi yok; building_renewed coin pili IR'da action:open_store varsayımı"
+    ],
+    "impact": "high",
+    "options": [
+      {
+        "id": "a",
+        "summary": "Mağaza yok: yetersiz coin'de 'Yetersiz coin' kartı (hint_no_coin düzeni, fiyat metni değişken: 100 / 150); coin pilleri dokunulmaz"
+      },
+      {
+        "id": "b",
+        "summary": "Basit mağaza ekranı (coin paketleri, mock satın alma) — Figma'da yok, uygulama dilinden türetilir"
+      }
+    ],
+    "proposal": {
+      "by": "f2f-planner",
+      "option": "a",
+      "confidence": 0.75,
+      "reversible": true,
+      "why": "Skill: Figma'da olmayan ekran / mağaza öğesi uydurma; coin bölüm bitirerek kazanılıyor (kart metni bunu söylüyor)"
+    },
+    "id": "D-004",
+    "opinions": [
+      {
+        "by": "f2f-product-critic",
+        "round": 1,
+        "stance": "support",
+        "option": "a",
+        "evidence": "Figma'da mağaza karesi yok (spec.json ekran listesinde store/shop ekranı yok); hint_no_coin (.f2f/ir/screens/hint_no_coin.json, ref/hint_no_coin.png) ve out_of_moves (.f2f/ir/screens/out_of_moves.json) düzeni mevcut ve ek ekran gerektirmiyor; D-004 bağlamındaki 'Figma'da mağaza karesi yok' notu b seçeneğini tasarım sadakatiyle çelişir hale getiriyor.",
+        "note": "Mağaza uydurmak (b) Figma'da olmayan ekran eklemek demek; yetersiz coin için mevcut 'Yetersiz coin' kartını ve tekrar deneme / bölüm yolunu kullanmak (a) daha az ürün riski taşıyor. building_renewed'daki coin pili için ya dokunma davranışını kaldırın ya da devre dışı gösterin; 'open_store' hedefi olmayan bir buton kullanıcıda çıkmaz yaratır.",
+        "risk": "Oyuncu coin bitince ilerleyemeyip oyunu bırakabilir; yalnızca bölüm tamamlayarak coin kazanma yolu ve kartın açık metni bu boşluğu kapatmalı. Coin pilinin dokunma davranışı netleşmezse 'Yakında' tarzı ölü eylem oluşur."
+      },
+      {
+        "by": "f2f-arch-critic",
+        "round": 1,
+        "stance": "support",
+        "option": "a",
+        "evidence": "rules/arch_rules.yaml AR-07 (satır 77-82: showDialog/SnackBar yasak) ve AR-25 (satır 226-230: sheet useRootNavigator=true); .f2f/ir/screens/building_renewed.json:585 (intent action:open_store, target null) ve :602 (not: bu pill için hedef tanımlı değil)",
+        "note": "Mağaza ekranı Figma'da yok ve yeni route, durum ve sahte satın alma akışı gerektirir; mevcut hint_no_coin / out_of_moves düzenleri yeterli ve BLoC/golden testi kapsamı küçük kalır. building_renewed'daki open_store etkileşimi kaldırılmalı ya da pill devre dışı gösterilmeli.",
+        "risk": "Coin bittiğinde oyuncu ilerleyemez; yalnızca bölüm tamamlayarak coin kazanma yolu ve kartın açık metni bu boşluğu kapatmalı. open_store etkileşimi temizlenmezse hedefsiz (ölü) bir dokunma kalır."
+      }
+    ],
+    "rounds": 1,
+    "costUsd": 0.1903,
+    "decision": {
+      "by": "f2f-arbiter",
+      "option": "a",
+      "rationale": "Figma'da mağaza ekranı yok; hint_no_coin karesi yetersiz coin durumunu 'Yetersiz coin' kartı, 'Bölüm bitirerek coin kazanırsın' metni ve tek 'Oynamaya devam et' düğmesiyle zaten tanımlıyor. Fiyatlar (İpucu 100, Renk Kutusu 150) aynı görselde görünüyor. spec.json'da description olmadığından prompt bir mağaza da istemiyor.",
+      "rejected": {
+        "b": "Figma'da mağaza ya da coin paketi karesi yok; tasarımda olmayan bir ekran, route ve sahte satın alma akışı eklemek hem tasarım sadakatine hem de kapsama aykırı."
+      },
+      "howToChange": "Yetersiz coin kartı: plan.json'daki hint_no_coin dialog'u (core/dialogs, AppDialogs). Fiyat metni ek süre / renk kutusu / ipucu için değişken. Coin pili: building_renewed (ve oyun HUD'u) coin pill widget'ında open_store dokunma davranışı kaldırıldı. İleride mağaza istenirse yeni route + pill onTap buraya bağlanır."
+    },
+    "path": "council",
+    "decidedAt": "2026-11-24T07:40:24.130Z"
+  },
+  {
+    "phase": "plan",
+    "kind": "product",
+    "topic": "Öğreticide 'Öğreticiyi atla' butonu var, dev not 'Atla yok' diyor",
+    "context": [
+      "tutorial IR: 'Öğreticiyi atla' (11:150)",
+      "dev not tutorial: 'Atla yok; yarım kalırsa sonraki açılışta baştan başlar'"
+    ],
+    "impact": "low",
+    "options": [
+      {
+        "id": "a",
+        "summary": "Buton gösterilir ve çalışır: tutorialSeen=true, şehre git"
+      },
+      {
+        "id": "b",
+        "summary": "Buton gizlenir (dev not); öğretici tamamlanmadan geçilmez"
+      }
+    ],
+    "proposal": {
+      "by": "f2f-planner",
+      "option": "a",
+      "confidence": 0.6,
+      "reversible": true,
+      "why": "Görünüm tasarımdan; görünen buton çalışmak zorunda (AR-26); B01–B03 ipucu ücretsiz olduğu için atlayan oyuncu takılmaz"
+    },
+    "id": "D-005",
+    "opinions": [
+      {
+        "by": "f2f-product-critic",
+        "round": 1,
+        "stance": "support",
+        "option": "a",
+        "evidence": "tutorial.json: 11:150 kind=button, SkipRowButtonLabel 'Öğreticiyi atla' (i18nKey tutorial.skip_button), intent action:ogreticiyi_atla; dev notu 'Atla yok' (çelişki açık, ir notes satır 2703 ve 2711); AR-26 gereği görünen eylem çalışmalı; mobil puzzle oyunlarında atlama alışılmış kalıp",
+        "note": "Tasarımda görünen butonun işlevsiz kalması kabul edilemez; a seçeneğinde atlayınca tutorialSeen=true yazılması öğreticinin bir daha gösterilmemesi anlamına gelir, bu beklenen davranış. Dev notunun 'Atla yok' tercihi tasarım kanıtıyla çeliştiği için kararın tasarımcıyla netleştirilmesi iyi olur.",
+        "risk": "Atlayan oyuncu el işaretçisinin sürükleme mekaniğini öğrenmeden B01'e geçebilir; B01–B03 ipuçlarının bunu karşıladığı varsayımı repoda doğrulanmadı."
+      },
+      {
+        "by": "f2f-design-critic",
+        "round": 1,
+        "stance": "support",
+        "option": "a",
+        "evidence": "ref/tutorial.png: tahta ile alt güçlendirici çubuğu arasında ortalanmış belirgin krem pill buton 'Öğreticiyi atla'; ir/screens/tutorial.json satır 2445 (value 'Öğreticiyi atla'), 2694 (intent action:ogreticiyi_atla), 2703 (çelişki notu)",
+        "note": "Figma'da buton açıkça çizilmiş ve intent'i tanımlı; tasarıma sadakat için gösterilip çalışmalı. Dev notu ('Atla yok') tek satırlık bir metin, görsel kanıt ise baskın. b seçeneğinde tahta ile alt çubuk arasında boş bir alan kalıp yerleşim tasarımdan sapar.",
+        "risk": "Karar a ise 'Atla yok; yarım kalırsa baştan başlar' davranışı sessizce düşer. Tasarımda 'Adım 1/3' görünüyor; atlama sonrası adım göstergesi ve ipucu çerçevesi kalmayacağından, atlanan öğretici ekranının normal oyun görünümüne (hint_none.png / game_board.png) geçişi doğrulanmadı."
+      }
+    ],
+    "rounds": 1,
+    "costUsd": 0.2449,
+    "decision": {
+      "by": "f2f-arbiter",
+      "option": "a",
+      "rationale": "Figma tutorial frame'inde 'Öğreticiyi atla' butonu çizili ve intent'i tanımlı (IR 11:150, satır 2445/2694); prompt bu konuda bir şey söylemediği için tasarım tek satırlık 'Atla yok' dev notundan önce gelir ve AR-26 görünen eylemin çalışmasını şart koşar. Notun 'yarım kalırsa baştan başlar' kısmı atlanmayan durumda korunur.",
+      "rejected": {
+        "b": "Figma'da açıkça görünen buton ve intent kaldırılır, yerleşim tasarımdan sapar; dev notu görsel kanıttan zayıftır"
+      },
+      "howToChange": "lib/presentation/tutorial/view/mixin/tutorial_view_mixin.dart: Öğreticiyi atla handler'ı (tutorialSeen=true + şehir route'u) ve tutorial view'daki skip butonu (i18n tutorial.skip_button)"
+    },
+    "path": "council",
+    "decidedAt": "2026-11-24T07:41:09.192Z"
+  },
+  {
+    "phase": "plan",
+    "kind": "other",
+    "topic": "section_locked karesinin arka planı section_select'ten farklı bir bölüm listesi yerleşimi",
+    "context": [
+      "section_select: 'Dünya 1 · 20 bölüm' kartı + alt 'Geri' butonu",
+      "section_locked arkası: 'Dünya 1 · Güneşli Kasaba' + 8/20 ilerleme + 'Sıradaki: Bölüm 9' + 'Bölüm 9'u oyna' + 'Şehre dön'"
+    ],
+    "impact": "low",
+    "options": [
+      {
+        "id": "a",
+        "summary": "Tek yerleşim section_select; kilitli uyarısı onun üstünde dialog — section_locked golden'ında arka plan farkı kabul"
+      },
+      {
+        "id": "b",
+        "summary": "section_select'e ilerleme çubuğu + 'Sıradaki' + 'Bölüm N'u oyna' bölümü eklenir (section_locked yerleşimi), section_select golden'ı sapar"
+      }
+    ],
+    "proposal": {
+      "by": "f2f-planner",
+      "option": "a",
+      "confidence": 0.75,
+      "reversible": true,
+      "why": "Bölüm seç ekranının kendi karesi var ve dev notu ona yazılmış; kilitli karede asıl içerik modal"
+    },
+    "id": "D-006",
+    "opinions": [
+      {
+        "by": "f2f-product-critic",
+        "round": 1,
+        "stance": "support",
+        "option": "a",
+        "evidence": ".f2f/ref/section_locked.png (kilit diyaloğunun içinde 'Bölüm 9'u oyna' ve 'Tamam'); .f2f/ref/section_select.png ve .f2f/ir/screens/section_select.json (bölüm ızgarası + alt 'Geri'); section_locked arka planı (8/20, 'Sıradaki', 'Şehre dön') diyaloğun altında kalan kopya",
+        "note": "Kilitli bilgi ve eylem zaten diyalogda; section_select'e ilerleme çubuğu eklemek ana bölüm ekranını gereksiz yere kalabalıklaştırır ve kullanılmayan bir bilgi taşır.",
+        "risk": "section_locked golden'ı Figma arka planından sapar ve 'Şehre dön' gibi alt öğeler kilitli durumda görünmez; tasarım sadakati ve oyuncunun ilerleme özeti için kabul edilen bir kayıp."
+      },
+      {
+        "by": "f2f-arch-critic",
+        "round": 1,
+        "stance": "support",
+        "option": "a",
+        "evidence": "rules/arch_rules.yaml:76-83 (AR-07: presentation altında showDialog yasak, AppDialogs.instance.showX kullanılır); docs/ARCHITECTURE_RULES.md §6 ve §4 (widget yalnızca data + callback alır); section_locked içeriği diyalogda olduğu için section_select BLoC'una ek state (ilerleme, sıradaki bölüm) gerekmez (AR-28 / §8 — aynı veri iki ekranda ayrı yüklenmez)",
+        "note": "Kilit uyarısı AppDialogs üzerinden diyalog olarak yazılır, section_select tek yerleşimde kalır; b seçeneği aynı veriyi iki ekranın state'ine taşır ve kapsamı büyütür.",
+        "risk": "section_locked golden'ı Figma arka planından sapar; G5 görsel eşiği kırılabilir. Kabul edilecekse visual_map.json'da bilinçli fark olarak işaretlenmeli (mimari ihlal değil, görsel kapı riski)."
+      }
+    ],
+    "rounds": 1,
+    "costUsd": 0.1905,
+    "decision": {
+      "by": "f2f-arbiter",
+      "option": "a",
+      "rationale": "spec.json'da description boş olduğu için Figma belirleyici: section_select'in kendi karesi var (94:2057, '20 bölüm' ızgarası + 'Geri'). section_locked karesinde asıl içerik dialog; 'Bölüm 9'u oyna' eylemi de dialogun içinde. Arka plandaki ilerleme kartı dialogun altında kalan eski bir yerleşim; ana ekrana taşınırsa section_select tasarımından sapılır.",
+      "rejected": {
+        "b": "section_select'in kendi Figma karesini bozar; dialogda zaten olan ilerleme ve 'Bölüm N'u oyna' bilgisini ana ekrana da kopyalar ve state kapsamını büyütür"
+      },
+      "howToChange": "lib/presentation/section_select/view (bölüm listesi yerleşimi) ve core/dialogs içindeki kilitli bölüm dialogu (AppDialogs); golden farkı .f2f/visual_map.json'daki section_locked kaydında"
+    },
+    "path": "council",
+    "decidedAt": "2026-11-24T07:42:03.634Z"
+  }
+]

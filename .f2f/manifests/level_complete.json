@@ -1,0 +1,56 @@
+{
+  "screen": "level_complete",
+  "dir": "level_complete",
+  "view": "LevelCompleteView",
+  "bloc": "LevelCompleteBloc",
+  "route": {
+    "name": "levelComplete",
+    "path": "/level-complete"
+  },
+  "di": [
+    {
+      "type": "factory",
+      "class": "LevelCompleteBloc",
+      "import": "lib/presentation/level_complete/bloc/level_complete_bloc.dart",
+      "deps": 1
+    }
+  ],
+  "strings": {
+    "en": {
+      "level_complete": {
+        "level_pill_title": "Bölüm {}",
+        "coin_balance": "450",
+        "title": "Bölüm tamamlandı!",
+        "body": "{} hamlede bitirdin. Şehrin seni bekliyor.",
+        "reward_coins": "+50",
+        "next_level_cta": "Sonraki bölüm",
+        "back_to_city_cta": "Şehre dön"
+      },
+      "world_complete": {
+        "world_pill_title": "Dünya {}",
+        "coin_balance": "900",
+        "title": "Dünya {} tamamlandı!",
+        "body": "{} bölümün hepsini bitirdin. Yeni dünya açıldı: {}.",
+        "reward_coins": "+500",
+        "next_world_cta": "Sonraki dünya",
+        "back_to_city_cta": "Şehre dön"
+      },
+      "final_200": {
+        "pill_title": "Final",
+        "coin_balance": "400",
+        "title": "200 bölümün hepsi bitti!",
+        "body": "Tüm kasabaları yeniledin. Artık gerçek bir trafik ustasısın!",
+        "reward_coins": "+1000",
+        "back_to_city_cta": "Şehre dön",
+        "replay_levels_cta": "Bölümleri tekrar oyna"
+      }
+    }
+  },
+  "assumptions": [
+    "Rota extra'sı (LevelResult) view'da GoRouterState'ten okunur; başlangıç olayı manifestte yok, extra yoksa şehre yönlenir",
+    "Üç IR (bölüm / dünya / final) tek ekran; ortak AppRewardLayout, içerik result.kind'a göre",
+    "Butonlar ödül animasyonu (kart girişi + coin sayacı) bitince aktif; zamanlayıcı view mixin'inde",
+    "'Bölümleri tekrar oyna' → sectionSelect (go)",
+    "buildingReady vurgusu: completeLevel şu an hep false döndürüyor; şehir tarafı progress'ten okuyorsa extra gerekmiyor"
+  ]
+}

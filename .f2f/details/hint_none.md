@@ -1,0 +1,19 @@
+# Figma ince ayrıntıları — hint_none
+- 'img/bg-game' 430×930: görsel FILL → BoxFit.cover
+- 'img/clock' 22×22: görsel FIT → BoxFit.contain
+- 'img/car-red-2' 104×48: görsel FIT → BoxFit.contain
+- 'img/car-blue-2' 48×104: görsel FIT → BoxFit.contain
+- 'img/car-green-2' 48×104: görsel FIT → BoxFit.contain
+- 'img/car-yellow-3' 160×48: görsel FIT → BoxFit.contain
+- 'img/car-green-2' 104×48: görsel FIT → BoxFit.contain
+- 'img/tool-watch' 64×60: görsel FIT → BoxFit.contain
+- 'Car Blue 2 V': +90.0° döndürülmüş — gerçek boyut 108×52 (dış kutu 52×108 değil), üst öğede (196.0, 88.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Car Blue 2 V': +90.0° döndürülmüş — gerçek boyut 108×52 (dış kutu 52×108 değil), üst öğede (308.0, 144.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Car Green 2 V': +90.0° döndürülmüş — gerçek boyut 108×52 (dış kutu 52×108 değil), üst öğede (140.0, 200.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Gate Red left': -90.0° döndürülmüş — gerçek boyut 52×24 (dış kutu 24×52 değil), üst öğede (8.0, 196.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Gate Yellow right': +90.0° döndürülmüş — gerçek boyut 52×24 (dış kutu 24×52 değil), üst öğede (388.0, 256.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Gate Green bottom': -180.0° döndürülmüş — gerçek boyut 52×24, üst öğede (140.0, 388.0) noktasında, sol üst köşe etrafında (Transform.rotate alignment: topLeft; açı işareti Figma'yla aynı)
+- 'Scrim' (rectangle): katman opaklığı 0.75 — renge alfa olarak uygula
+- 'Fill': linear gradyan soldan sağa, duraklar: 0.00 #4DBF4D, 1.00 #FACC33
+- 'ColorPicker': 4 öğe sabit 40 px genişlikte (içeriğe göre daralmaz)
+- 'ToolBar': 4 öğe alanı eşit paylaşır (her biri Expanded, ~92 px) — içeriğe göre daralmaz / genişlemez

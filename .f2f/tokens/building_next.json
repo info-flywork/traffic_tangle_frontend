@@ -1,0 +1,73 @@
+{
+  "colors": {
+    "color_blue_200": "#9FD3F2",
+    "color_border": "#E6CFA0",
+    "color_gray_200": "#D3D3D3",
+    "color_gray_300": "#A9A9A9",
+    "color_green_700": "#22901F",
+    "color_orange_600": "#7A5A3F",
+    "color_orange_800": "#4A2C17",
+    "color_orange_800_a18": "#2E4A2C17",
+    "color_primary": "#3CC23A",
+    "color_red_600": "#B02A20",
+    "color_text_primary": "#FFFFFF",
+    "color_white_a35": "#59FFFFFF",
+    "color_yellow_100": "#FFF6E3",
+    "color_yellow_100_5": "#F3E4C4"
+  },
+  "textStyles": {
+    "body15Bold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 15,
+      "fontWeight": 700,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "body17SemiBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 17,
+      "fontWeight": 600,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "caption13SemiBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 13,
+      "fontWeight": 600,
+      "lineHeight": 18,
+      "letterSpacing": 0
+    },
+    "display28ExtraBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 28,
+      "fontWeight": 800,
+      "lineHeight": 34,
+      "letterSpacing": 0
+    },
+    "title22ExtraBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 22,
+      "fontWeight": 800,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "title24ExtraBold": {
+      "fontFamily": "Baloo 2",
+      "fontSize": 24,
+      "fontWeight": 800,
+      "lineHeight": 30,
+      "letterSpacing": 0
+    }
+  },
+  "fonts": [
+    {
+      "family": "Baloo 2",
+      "weights": [
+        600,
+        700,
+        800
+      ]
+    }
+  ],
+  "defaultFontFamily": "Baloo 2"
+}

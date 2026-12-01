@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "message": "ok",
+  "data": {
+    "coins": 300,
+    "stars": 0,
+    "completed_levels": [],
+    "highest_unlocked_level": 1,
+    "last_played_level": 1,
+    "freeze_time_count": 2,
+    "magic_wand_count": 1,
+    "tutorial_seen": false,
+    "finale_shown": false,
+    "renewed_building_ids": []
+  }
+}

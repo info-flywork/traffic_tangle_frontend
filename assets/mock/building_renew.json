@@ -1,0 +1,34 @@
+{
+  "status": "success",
+  "message": "ok",
+  "data": {
+    "building": {
+      "id": "town1_fountain",
+      "name": "Kasaba Çeşmesi",
+      "short_name": "Çeşme",
+      "world_number": 1,
+      "index": 1,
+      "total_in_world": 10,
+      "required_stars": 30,
+      "image": "img_building_library",
+      "renewed_image": "img_building_library_renewed",
+      "renew_reward": 200,
+      "is_renewed": true
+    },
+    "reward": 200,
+    "progress": {
+      "coins": 300,
+      "stars": 0,
+      "completed_levels": [],
+      "highest_unlocked_level": 1,
+      "last_played_level": 1,
+      "freeze_time_count": 2,
+      "magic_wand_count": 1,
+      "tutorial_seen": false,
+      "finale_shown": false,
+      "renewed_building_ids": [
+        "town1_fountain"
+      ]
+    }
+  }
+}

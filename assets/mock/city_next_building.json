@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "message": "ok",
+  "data": {
+    "building": {
+      "id": "town1_fountain",
+      "name": "Kasaba Çeşmesi",
+      "short_name": "Çeşme",
+      "world_number": 1,
+      "index": 1,
+      "total_in_world": 10,
+      "required_stars": 30,
+      "image": "img_building_library",
+      "renewed_image": "img_building_library_renewed",
+      "renew_reward": 200,
+      "is_renewed": false
+    }
+  }
+}

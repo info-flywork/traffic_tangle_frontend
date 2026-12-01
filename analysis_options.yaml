@@ -1,0 +1,25 @@
+analyzer:
+  exclude:
+    - lib/generated/**
+    - "**/*.g.dart"
+    - build/**
+    - android/**
+    - ios/**
+  errors:
+    public_member_api_docs: ignore
+    matching_super_parameters: ignore
+    use_setters_to_change_properties: ignore
+    prefer_int_literals: ignore
+    comment_references: ignore
+    document_ignores: ignore
+    sort_pub_dependencies: false
+    avoid_positional_boolean_parameters: ignore
+    always_use_package_imports: ignore
+    flutter_style_todos: ignore
+
+include: package:very_good_analysis/analysis_options.yaml
+
+linter:
+  rules:
+    # 80 karakterden uzun satırları HATA (error) veya UYARI (warning) olarak işaretler.
+    lines_longer_than_80_chars: true

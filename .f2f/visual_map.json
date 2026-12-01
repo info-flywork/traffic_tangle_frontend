@@ -1,0 +1,767 @@
+[
+  {
+    "name": "building_next",
+    "screen": "building_next",
+    "figmaNodeId": "13:345",
+    "golden": "test/golden/goldens/building_next.png",
+    "ref": ".f2f/ref/building_next.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "building_renewed",
+    "screen": "building_renewed",
+    "figmaNodeId": "24:1595",
+    "golden": "test/golden/goldens/building_renewed.png",
+    "ref": ".f2f/ref/building_renewed.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "city_home",
+    "screen": "city_home",
+    "figmaNodeId": "24:1250",
+    "golden": "test/golden/goldens/city_home.png",
+    "ref": ".f2f/ref/city_home.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "door_locked",
+    "screen": "game",
+    "figmaNodeId": "21:893",
+    "golden": "test/golden/goldens/door_locked.png",
+    "ref": ".f2f/ref/door_locked.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          1010,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "final_200",
+    "screen": "level_complete",
+    "figmaNodeId": "22:932",
+    "golden": "test/golden/goldens/final_200.png",
+    "ref": ".f2f/ref/final_200.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "frozen_blockers",
+    "screen": "game",
+    "figmaNodeId": "109:2181",
+    "golden": "test/golden/goldens/frozen_blockers.png",
+    "ref": ".f2f/ref/frozen_blockers.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          1010,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "game_board",
+    "screen": "game",
+    "figmaNodeId": "21:595",
+    "golden": "test/golden/goldens/game_board.png",
+    "ref": ".f2f/ref/game_board.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          1010,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "gate_opened",
+    "screen": "game",
+    "figmaNodeId": "34:1829",
+    "golden": "test/golden/goldens/gate_opened.png",
+    "ref": ".f2f/ref/gate_opened.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          1010,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "hint_highlight",
+    "screen": "game",
+    "figmaNodeId": "22:982",
+    "golden": "test/golden/goldens/hint_highlight.png",
+    "ref": ".f2f/ref/hint_highlight.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          1010,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "hint_no_coin",
+    "screen": "game",
+    "figmaNodeId": "22:1118",
+    "golden": "test/golden/goldens/hint_no_coin.png",
+    "ref": ".f2f/ref/hint_no_coin.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "hint_none",
+    "screen": "game",
+    "figmaNodeId": "11:352",
+    "golden": "test/golden/goldens/hint_none.png",
+    "ref": ".f2f/ref/hint_none.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "level_complete",
+    "screen": "level_complete",
+    "figmaNodeId": "13:391",
+    "golden": "test/golden/goldens/level_complete.png",
+    "ref": ".f2f/ref/level_complete.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "level_intro",
+    "screen": "game",
+    "figmaNodeId": "34:1505",
+    "golden": "test/golden/goldens/level_intro.png",
+    "ref": ".f2f/ref/level_intro.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          1010,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "low_moves",
+    "screen": "game",
+    "figmaNodeId": "34:1665",
+    "golden": "test/golden/goldens/low_moves.png",
+    "ref": ".f2f/ref/low_moves.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          1010,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "out_of_moves",
+    "screen": "game",
+    "figmaNodeId": "22:841",
+    "golden": "test/golden/goldens/out_of_moves.png",
+    "ref": ".f2f/ref/out_of_moves.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "paused",
+    "screen": "game",
+    "figmaNodeId": "11:155",
+    "golden": "test/golden/goldens/paused.png",
+    "ref": ".f2f/ref/paused.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "puzzle_50",
+    "screen": "game",
+    "figmaNodeId": "40:2165",
+    "golden": "test/golden/goldens/puzzle_50.png",
+    "ref": ".f2f/ref/puzzle_50.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          1010,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "puzzle_alt",
+    "screen": "game",
+    "figmaNodeId": "38:1831",
+    "golden": "test/golden/goldens/puzzle_alt.png",
+    "ref": ".f2f/ref/puzzle_alt.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          1010,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "reset_confirm",
+    "screen": "game",
+    "figmaNodeId": "22:1288",
+    "golden": "test/golden/goldens/reset_confirm.png",
+    "ref": ".f2f/ref/reset_confirm.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "resume_board",
+    "screen": "game",
+    "figmaNodeId": "21:424",
+    "golden": "test/golden/goldens/resume_board.png",
+    "ref": ".f2f/ref/resume_board.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "screen_01_01_splash_typewriter",
+    "screen": "splash",
+    "figmaNodeId": "129:2005",
+    "golden": "test/golden/goldens/screen_01_01_splash_typewriter.png",
+    "ref": ".f2f/ref/screen_01_01_splash_typewriter.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "section_locked",
+    "screen": "section_select",
+    "figmaNodeId": "24:1453",
+    "golden": "test/golden/goldens/section_locked.png",
+    "ref": ".f2f/ref/section_locked.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "section_select",
+    "screen": "section_select",
+    "figmaNodeId": "94:2057",
+    "golden": "test/golden/goldens/section_select.png",
+    "ref": ".f2f/ref/section_select.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "settings",
+    "screen": "settings",
+    "figmaNodeId": "24:1708",
+    "golden": "test/golden/goldens/settings.png",
+    "ref": ".f2f/ref/settings.png",
+    "threshold": 0.95,
+    "masks": []
+  },
+  {
+    "name": "stars_missing",
+    "screen": "building_next",
+    "figmaNodeId": "24:1640",
+    "golden": "test/golden/goldens/stars_missing.png",
+    "ref": ".f2f/ref/stars_missing.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "tutorial",
+    "screen": "game",
+    "figmaNodeId": "11:8",
+    "golden": "test/golden/goldens/tutorial.png",
+    "ref": ".f2f/ref/tutorial.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          1058,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "world_complete",
+    "screen": "level_complete",
+    "figmaNodeId": "22:888",
+    "golden": "test/golden/goldens/world_complete.png",
+    "ref": ".f2f/ref/world_complete.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          896,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  },
+  {
+    "name": "wrong_color",
+    "screen": "game",
+    "figmaNodeId": "21:744",
+    "golden": "test/golden/goldens/wrong_color.png",
+    "ref": ".f2f/ref/wrong_color.png",
+    "threshold": 0.95,
+    "masks": [
+      {
+        "rect": [
+          0,
+          0,
+          430,
+          56
+        ],
+        "reason": "Figma sahte status bar"
+      },
+      {
+        "rect": [
+          0,
+          1010,
+          430,
+          34
+        ],
+        "reason": "home indicator"
+      }
+    ]
+  }
+]

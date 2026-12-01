@@ -1,0 +1,13 @@
+[
+  {
+    "id": "review-5",
+    "gate": "review",
+    "rule": "AR-32",
+    "severity": "info",
+    "file": "lib/presentation/game/view/game_view.dart",
+    "line": 87,
+    "message": "Tüm GameReadyBody BlocConsumer ile her state'te (coin/stok güncellemesi dahil) yeniden kuruluyor; _BoardFrame her build'de çok sayıda Positioned+DecoratedBox üretiyor.",
+    "expected": "buildWhen / BlocSelector ve geo değişmedikçe _BoardFrame'i önbellekle.",
+    "screen": "game"
+  }
+]

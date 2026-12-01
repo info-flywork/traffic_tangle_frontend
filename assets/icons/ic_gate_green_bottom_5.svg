@@ -1,0 +1,21 @@
+<svg width="54" height="32" viewBox="0 0 54 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_i_34_1542)">
+<path d="M54 14C54 19.5228 49.5228 24 44 24L12 24C6.47715 24 2 19.5228 2 14V4C2 1.79086 3.79086 0 6 0L50 0C52.2091 0 54 1.79086 54 4V14Z" fill="#3CC23A"/>
+<path d="M32.6666 16.6667H23.3333V7.33342L32.6666 7.33342V16.6667Z" fill="white"/>
+<rect x="17" y="31" width="16" height="20" rx="8" transform="rotate(-180 17 31)" fill="#FFC531"/>
+<rect x="17" y="31" width="16" height="20" rx="8" transform="rotate(-180 17 31)" stroke="white" stroke-width="2"/>
+<path d="M13.0834 20.9999C13.0834 21.1546 13.0219 21.303 12.9125 21.4124C12.8031 21.5218 12.6548 21.5833 12.5 21.5833H5.50004C5.34533 21.5833 5.19696 21.5218 5.08756 21.4124C4.97816 21.303 4.91671 21.1546 4.91671 20.9999V16.3333C4.91671 16.1785 4.97816 16.0302 5.08756 15.9208C5.19696 15.8114 5.34533 15.7499 5.50004 15.7499H12.5C12.6548 15.7499 12.8031 15.8114 12.9125 15.9208C13.0219 16.0302 13.0834 16.1785 13.0834 16.3333V20.9999Z" fill="#4A2C17" stroke-width="1.5" stroke-linejoin="round" stroke="#4A2C17"/>
+<path d="M11.3334 21.5833V23.9167C11.3334 24.5355 11.0875 25.129 10.65 25.5666C10.2124 26.0042 9.61888 26.25 9.00004 26.25C8.3812 26.25 7.78771 26.0042 7.35012 25.5666C6.91254 25.129 6.66671 24.5355 6.66671 23.9167L6.66671 21.5833" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#4A2C17"/>
+</g>
+<defs>
+<filter id="filter0_i_34_1542" x="0" y="0" width="54" height="32" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-3"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_34_1542"/>
+</filter>
+</defs>
+</svg>

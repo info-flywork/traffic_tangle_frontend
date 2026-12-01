@@ -1,0 +1,668 @@
+{
+  "screenId": "level_complete",
+  "figmaNodeId": "13:391",
+  "generatedBy": "figma_to_ir",
+  "frame": {
+    "width": 430,
+    "height": 930
+  },
+  "background": "color_blue_200",
+  "ignoredNodes": [],
+  "tree": {
+    "nodeId": "13:391",
+    "kind": "column",
+    "name": "LevelCompleteView",
+    "layout": {
+      "padding": [
+        16,
+        54,
+        16,
+        34
+      ],
+      "gap": 16,
+      "mainAxis": "start",
+      "crossAxis": "center",
+      "width": "fill",
+      "height": "fill"
+    },
+    "style": {
+      "background": "color_blue_200"
+    },
+    "children": [
+      {
+        "nodeId": "13:392",
+        "kind": "image",
+        "name": "CelebrationBackground",
+        "ref": "img_bg_celebrate",
+        "layout": {
+          "width": 430,
+          "height": 930,
+          "position": {
+            "left": 0,
+            "top": 0
+          }
+        },
+        "props": {
+          "fit": "cover",
+          "absolute": true
+        }
+      },
+      {
+        "nodeId": "13:393",
+        "kind": "row",
+        "name": "TopBar",
+        "layout": {
+          "mainAxis": "spaceBetween",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug"
+        },
+        "children": [
+          {
+            "nodeId": "13:398",
+            "kind": "button",
+            "name": "LevelPill",
+            "layout": {
+              "padding": [
+                26.0,
+                2.0,
+                26.0,
+                2.0
+              ],
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": 44,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 999,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 4,
+                  "blur": 12,
+                  "spread": 0,
+                  "color": "color_orange_800_a18"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I13:398;9:26",
+                "kind": "text",
+                "name": "LevelPillTitle",
+                "ref": "I13:398;9:26",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I13:398;9:26"
+            }
+          },
+          {
+            "nodeId": "13:400",
+            "kind": "button",
+            "name": "CoinPill",
+            "layout": {
+              "padding": [
+                8.0,
+                2.0,
+                16.0,
+                2.0
+              ],
+              "gap": 6,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "hug",
+              "height": 44,
+              "strokeInset": 2.0
+            },
+            "style": {
+              "background": "color_yellow_100",
+              "radius": 999,
+              "border": {
+                "color": "color_border",
+                "width": 2,
+                "align": "inside"
+              },
+              "shadows": [
+                {
+                  "x": 0,
+                  "y": 4,
+                  "blur": 12,
+                  "spread": 0,
+                  "color": "color_orange_800_a18"
+                }
+              ]
+            },
+            "children": [
+              {
+                "nodeId": "I13:400;9:21",
+                "kind": "stack",
+                "name": "CoinPillIcon",
+                "layout": {
+                  "width": 32,
+                  "height": 32
+                },
+                "children": [
+                  {
+                    "nodeId": "I13:400;9:21;8:46",
+                    "kind": "image",
+                    "name": "ImgCoin",
+                    "ref": "img_coin_2",
+                    "layout": {
+                      "width": 32,
+                      "height": 32,
+                      "position": {
+                        "left": 0,
+                        "top": 0
+                      }
+                    },
+                    "props": {
+                      "fit": "contain"
+                    }
+                  }
+                ]
+              },
+              {
+                "nodeId": "I13:400;9:23",
+                "kind": "text",
+                "name": "CoinPillValue",
+                "ref": "I13:400;9:23",
+                "layout": {
+                  "width": "hug",
+                  "height": "hug"
+                }
+              }
+            ],
+            "props": {
+              "axis": "row",
+              "labelRef": "I13:400;9:23"
+            }
+          }
+        ]
+      },
+      {
+        "nodeId": "13:405",
+        "kind": "spacer",
+        "name": "LevelCompleteSpacer",
+        "layout": {
+          "width": 10,
+          "height": "fill"
+        }
+      },
+      {
+        "nodeId": "13:406",
+        "kind": "column",
+        "name": "ResultCard",
+        "layout": {
+          "padding": [
+            26.0,
+            26.0,
+            26.0,
+            26.0
+          ],
+          "gap": 16,
+          "mainAxis": "start",
+          "crossAxis": "center",
+          "width": "fill",
+          "height": "hug",
+          "strokeInset": 2.0
+        },
+        "style": {
+          "background": "color_yellow_100",
+          "radius": 24,
+          "border": {
+            "color": "color_border",
+            "width": 2,
+            "align": "inside"
+          },
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "color_orange_800_a18"
+            }
+          ]
+        },
+        "children": [
+          {
+            "nodeId": "13:409",
+            "kind": "column",
+            "name": "ModalHeader",
+            "layout": {
+              "padding": [
+                40,
+                0,
+                40,
+                0
+              ],
+              "gap": 8,
+              "mainAxis": "start",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "I13:409;9:160",
+                "kind": "text",
+                "name": "ModalHeaderTitle",
+                "ref": "I13:409;9:160",
+                "layout": {
+                  "width": "fill",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              },
+              {
+                "nodeId": "I13:409;9:161",
+                "kind": "text",
+                "name": "ModalHeaderBody",
+                "ref": "I13:409;9:161",
+                "layout": {
+                  "width": "fill",
+                  "height": "hug"
+                },
+                "props": {
+                  "textAlign": "center"
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "13:416",
+            "kind": "row",
+            "name": "RewardRow",
+            "layout": {
+              "gap": 16,
+              "mainAxis": "center",
+              "crossAxis": "center",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "13:421",
+                "kind": "button",
+                "name": "RewardCoinPill",
+                "layout": {
+                  "padding": [
+                    8.0,
+                    2.0,
+                    16.0,
+                    2.0
+                  ],
+                  "gap": 6,
+                  "mainAxis": "start",
+                  "crossAxis": "center",
+                  "width": "hug",
+                  "height": 44,
+                  "strokeInset": 2.0
+                },
+                "style": {
+                  "background": "color_yellow_100",
+                  "radius": 999,
+                  "border": {
+                    "color": "color_border",
+                    "width": 2,
+                    "align": "inside"
+                  },
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 4,
+                      "blur": 12,
+                      "spread": 0,
+                      "color": "color_orange_800_a18"
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "nodeId": "I13:421;9:21",
+                    "kind": "stack",
+                    "name": "RewardCoinPillIcon",
+                    "layout": {
+                      "width": 32,
+                      "height": 32
+                    },
+                    "children": [
+                      {
+                        "nodeId": "I13:421;9:21;8:46",
+                        "kind": "image",
+                        "name": "RewardsCounterPillCoinImgCoin",
+                        "ref": "img_coin_2",
+                        "layout": {
+                          "width": 32,
+                          "height": 32,
+                          "position": {
+                            "left": 0,
+                            "top": 0
+                          }
+                        },
+                        "props": {
+                          "fit": "contain"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "nodeId": "I13:421;9:23",
+                    "kind": "text",
+                    "name": "RewardCoinPillValue",
+                    "ref": "I13:421;9:23",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  }
+                ],
+                "props": {
+                  "axis": "row",
+                  "labelRef": "I13:421;9:23"
+                }
+              }
+            ]
+          },
+          {
+            "nodeId": "13:425",
+            "kind": "column",
+            "name": "ResultCardActions",
+            "layout": {
+              "gap": 14,
+              "mainAxis": "start",
+              "crossAxis": "start",
+              "width": "fill",
+              "height": "hug"
+            },
+            "children": [
+              {
+                "nodeId": "13:426",
+                "kind": "button",
+                "name": "NextLevelButton",
+                "layout": {
+                  "padding": [
+                    28,
+                    0,
+                    28,
+                    0
+                  ],
+                  "gap": 10,
+                  "mainAxis": "center",
+                  "crossAxis": "center",
+                  "width": "fill",
+                  "height": 68
+                },
+                "style": {
+                  "background": "color_primary",
+                  "radius": 18,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 5,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_green_700"
+                    },
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_white_a35",
+                      "inset": true
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "nodeId": "I13:426;8:3",
+                    "kind": "icon",
+                    "name": "NextLevelButtonIcon",
+                    "ref": "ic_asset_7",
+                    "layout": {
+                      "width": 28,
+                      "height": 28
+                    }
+                  },
+                  {
+                    "nodeId": "I13:426;8:5",
+                    "kind": "text",
+                    "name": "NextLevelButtonLabel",
+                    "ref": "I13:426;8:5",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  }
+                ],
+                "props": {
+                  "axis": "row",
+                  "labelRef": "I13:426;8:5"
+                }
+              },
+              {
+                "nodeId": "13:432",
+                "kind": "button",
+                "name": "BackToCityButton",
+                "layout": {
+                  "padding": [
+                    20,
+                    0,
+                    20,
+                    0
+                  ],
+                  "gap": 10,
+                  "mainAxis": "center",
+                  "crossAxis": "center",
+                  "width": "fill",
+                  "height": 56
+                },
+                "style": {
+                  "background": "color_blue_400",
+                  "radius": 18,
+                  "shadows": [
+                    {
+                      "x": 0,
+                      "y": 5,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_blue_600"
+                    },
+                    {
+                      "x": 0,
+                      "y": 2,
+                      "blur": 0,
+                      "spread": 0,
+                      "color": "color_white_a35",
+                      "inset": true
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "nodeId": "I13:432;8:15",
+                    "kind": "icon",
+                    "name": "BackToCityButtonIcon",
+                    "ref": "ic_asset_2",
+                    "layout": {
+                      "width": 22,
+                      "height": 22
+                    }
+                  },
+                  {
+                    "nodeId": "I13:432;8:17",
+                    "kind": "text",
+                    "name": "BackToCityButtonLabel",
+                    "ref": "I13:432;8:17",
+                    "layout": {
+                      "width": "hug",
+                      "height": "hug"
+                    }
+                  }
+                ],
+                "props": {
+                  "axis": "row",
+                  "labelRef": "I13:432;8:17"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nodeId": "13:437",
+        "kind": "spacer",
+        "name": "LevelCompleteSpacer2",
+        "layout": {
+          "width": 10,
+          "height": "fill"
+        }
+      }
+    ]
+  },
+  "texts": [
+    {
+      "nodeId": "I13:398;9:26",
+      "value": "Bölüm 9",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "level_complete.level_pill_title",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I13:400;9:23",
+      "value": "450",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "level_complete.coin_balance",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I13:409;9:160",
+      "value": "Bölüm tamamlandı!",
+      "style": "display28ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "level_complete.title",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "I13:409;9:161",
+      "value": "9 hamlede bitirdin. Şehrin seni bekliyor.",
+      "style": "body17SemiBold",
+      "color": "color_orange_600",
+      "i18nKey": "level_complete.body",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I13:421;9:23",
+      "value": "+50",
+      "style": "title22ExtraBold",
+      "color": "color_orange_800",
+      "i18nKey": "level_complete.reward_coins",
+      "isDynamic": true
+    },
+    {
+      "nodeId": "I13:426;8:5",
+      "value": "Sonraki bölüm",
+      "style": "title24ExtraBold",
+      "color": "color_text_primary",
+      "i18nKey": "level_complete.next_level_cta",
+      "isDynamic": false
+    },
+    {
+      "nodeId": "I13:432;8:17",
+      "value": "Şehre dön",
+      "style": "title18ExtraBold",
+      "color": "color_text_primary",
+      "i18nKey": "level_complete.back_to_city_cta",
+      "isDynamic": false
+    }
+  ],
+  "assets": [
+    {
+      "name": "img_bg_celebrate",
+      "type": "png",
+      "file": "assets/images/img_bg_celebrate.png",
+      "width": 860,
+      "height": 1860,
+      "usedBy": [
+        "13:392"
+      ]
+    },
+    {
+      "name": "img_coin_2",
+      "type": "png",
+      "file": "assets/images/img_coin_2.png",
+      "width": 760,
+      "height": 768,
+      "usedBy": [
+        "I13:400;9:21;8:46",
+        "I13:421;9:21;8:46"
+      ]
+    },
+    {
+      "name": "ic_asset_7",
+      "type": "svg",
+      "file": "assets/icons/ic_asset_7.svg",
+      "width": 28,
+      "height": 28,
+      "usedBy": [
+        "I13:426;8:3"
+      ]
+    },
+    {
+      "name": "ic_asset_2",
+      "type": "svg",
+      "file": "assets/icons/ic_asset_2.svg",
+      "width": 22,
+      "height": 22,
+      "usedBy": [
+        "I13:432;8:15"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "nodeId": "13:426",
+      "trigger": "tap",
+      "intent": "navigate:level_intro",
+      "target": "level_intro"
+    },
+    {
+      "nodeId": "13:432",
+      "trigger": "tap",
+      "intent": "navigate:city_home",
+      "target": "city_home"
+    }
+  ],
+  "notes": [
+    "Cilalama: etkileşimler dev notlarına göre; bölüm, coin ve ödül pilleri yalnızca gösterge.",
+    "Ödül (+1 yıldız, +50 coin) otomatik kaydedilir; ödül animasyonu bitene kadar iki buton pasif (dev not).",
+    "Sonraki bölüm → level_intro. Bölüm 20'de world_complete, 200'de final_200 gösterilir: koşul kodda, dev not.",
+    "Kutlama arka planı (img_bg_celebrate) tam ekran; kodda en altta Stack katmanı.",
+    "Yıldız eşiği geçildiyse şehirde bina yenileme önerilir (city_home tarafında)."
+  ],
+  "devNotes": [
+    "Bölüm tamamlandı",
+    "+1 yıldız ve +50 coin otomatik eklenir ve kaydedilir; ödül animasyonu sonrası butonlar aktif olur.",
+    "Sonraki bölüm → Bölüm başlıyor. Şehre dön → Şehir. 20. bölümde Dünya tamamlandı, 200'de Final.",
+    "Yıldız eşiği geçildiyse şehirde bina yenileme önerilir."
+  ]
+}

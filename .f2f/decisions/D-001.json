@@ -1,0 +1,58 @@
+{
+  "phase": "plan",
+  "kind": "naming",
+  "topic": "Uygulama metinlerinin dili: Figma metinleri Türkçe, spec yalnızca 'en' diyor",
+  "context": [
+    "spec.locales: ['en']; design_locale.json dili 'en' sanmış ama skor 0.0 (algılama başarısız)",
+    "Bütün Figma metinleri Türkçe ('Bölüm seç', 'Duraklatıldı', 'Şehre dön'); ayarlar ekranında 'Dil: Türkçe'",
+    "flutter-game skill: 'Oyunda çeviri yok: diller = tasarımın dili + en; metinler Figma'dan birebir'"
+  ],
+  "impact": "high",
+  "options": [
+    {
+      "id": "a",
+      "summary": "Tek dosya en.json ama değerler Figma'daki Türkçe metinler birebir (görsel kapı birebir eşleşir; dosya adı yanıltıcı, ayarlar 'Türkçe' gösterir)"
+    },
+    {
+      "id": "b",
+      "summary": "tr (varsayılan, Figma birebir — golden tr ile) + en (çeviri); cihaz dili İngilizce ise en. Ayarlar 'Dil' satırı iki dil arasında seçici açar"
+    },
+    {
+      "id": "c",
+      "summary": "Yalnızca en: bütün metinler İngilizceye çevrilir (golden'lar Figma metniyle eşleşmez, görsel kapıda metin farkı kabul edilir)"
+    }
+  ],
+  "proposal": {
+    "by": "f2f-planner",
+    "option": "b",
+    "confidence": 0.55,
+    "reversible": true,
+    "why": "Oyun skill kuralı tasarım dili + en diyor; ayarlardaki Dil satırı ancak iki dille anlamlı ve çalışır (AR-26); golden'lar Figma metniyle tr'de birebir kalır"
+  },
+  "id": "D-001",
+  "opinions": [
+    {
+      "by": "f2f-product-critic",
+      "round": 1,
+      "stance": "support",
+      "option": "b",
+      "evidence": "Figma metinleri Türkçe ('Bölüm seç', 'Duraklatıldı', 'Şehre dön'); ayarlar ekranında 'Dil: Türkçe' satırı var (D-001 bağlamı). spec.json locales yalnızca 'en' diyor ve design_locale skoru 0.0. flutter-game skill kuralı 'diller = tasarımın dili + en' diyor.",
+      "note": "Oyuncu tasarımda gördüğü Türkçe arayüzü alır ve 'Dil' satırı iki dille anlamlı çalışır. Varsayılan dil cihaz diline göre seçilmeli; Türkçe cihazda tr, diğerlerinde en olmalı.",
+      "risk": "spec.json'daki locales ['en'] ile çelişir, bu yüzden spec güncellenmeden kabul edilirse sözleşme tutarsız kalır. Ayrıca her metin için iki çeviri ve bakım maliyeti doğar; en tarafında çeviri kalitesi kontrol edilmezse İngilizce ekranlar eksik ya da yanlış kalabilir."
+    }
+  ],
+  "rounds": 1,
+  "costUsd": 0.2794,
+  "decision": {
+    "by": "f2f-arbiter",
+    "option": "b",
+    "rationale": "Bütün Figma ekranlarındaki metinler Türkçe ve ayarlar ekranında 'Dil: Türkçe' seçicisi var. spec.locales=['en'] değeri kullanıcı prompt'undan değil, başarısız dil algılamasından (skor 0.0) geliyor. flutter-game kuralı da 'tasarım dili + en' diyor. tr varsayılan dil olarak Figma'yla birebir eşleşiyor, en ikinci dil oluyor, ayarlardaki Dil satırı da çalışıyor (AR-26).",
+    "rejected": {
+      "a": "en.json içine Türkçe metin koymak yanıltıcı; ayarlardaki Dil satırı da işe yaramaz kalır (AR-26 ihlali).",
+      "c": "Figma'daki görünen metinlerden sapıyor, golden'lar eşleşmiyor ve tasarımdaki 'Türkçe' dil seçeneği kayboluyor; spec'teki 'en' de kullanıcı tercihi değil, algılama hatası."
+    },
+    "howToChange": ".f2f/spec.json locales (['tr','en'] olarak güncellenmeli); lib/l10n (veya assets/translations) tr/en dosyaları; varsayılan dil ve cihaz diline göre seçim app init / localization ayarında; ayarlar ekranındaki Dil seçicisi lib/presentation/settings."
+  },
+  "path": "council",
+  "decidedAt": "2026-11-24T07:37:42.923Z"
+}

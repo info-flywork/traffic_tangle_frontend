@@ -1,0 +1,42 @@
+{
+  "screen": "_game",
+  "dir": "_game",
+  "view": "-",
+  "bloc": "-",
+  "route": {"name": "-", "path": "-"},
+  "di": [
+    {"type": "lazySingleton", "class": "SoundManager", "import": "lib/core/sound/sound_manager.dart", "deps": 0},
+    {"type": "lazySingleton", "class": "HapticManager", "import": "lib/core/haptics/haptic_manager.dart", "deps": 0},
+    {"type": "lazySingleton", "class": "GameFeedback", "import": "lib/core/game/game_feedback.dart", "deps": 2},
+    {"type": "lazySingleton", "class": "LevelRepository", "import": "lib/data/repository/level_repository.dart", "deps": 0},
+    {"type": "lazySingleton", "class": "ProgressRepository", "import": "lib/data/repository/progress_repository.dart", "deps": 3}
+  ],
+  "strings": {
+    "en": {
+      "game_engine": {
+        "color_red": "red ★",
+        "color_blue": "blue ●",
+        "color_yellow": "yellow ▲",
+        "color_green": "green ■",
+        "dir_left": "left",
+        "dir_right": "right",
+        "dir_up": "up",
+        "dir_down": "down",
+        "new_record": "New record!"
+      }
+    },
+    "tr": {
+      "game_engine": {
+        "color_red": "kırmızı ★",
+        "color_blue": "mavi ●",
+        "color_yellow": "sarı ▲",
+        "color_green": "yeşil ■",
+        "dir_left": "sola",
+        "dir_right": "sağa",
+        "dir_up": "yukarı",
+        "dir_down": "aşağı",
+        "new_record": "Yeni rekor!"
+      }
+    }
+  }
+}
