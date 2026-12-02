@@ -301,6 +301,16 @@ class GameSession {
     final only = _onlyCar;
     final step = solver.firstStep(_board);
     if (only == null || step == null || step.car == only) return step;
+    // Öğretici yılanı: kapıya giden yol varsa onu göster.
+    final snake = _board.snakeRoute(only);
+    if (snake != null) {
+      return ExitStep(
+        only,
+        snake.gate.side.direction,
+        snake.path.length,
+        snake.gate,
+      );
+    }
     final route = _board.exitRoute(only);
     if (route != null) {
       final (direction, distance, gate) = route;

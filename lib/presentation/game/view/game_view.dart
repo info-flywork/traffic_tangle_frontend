@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart' show listEquals;
@@ -9,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:traffic_tangle/core/di/injection.dart';
 import 'package:traffic_tangle/core/game/board_geometry.dart';
+import 'package:traffic_tangle/core/game/bus_sprites.dart';
 import 'package:traffic_tangle/core/game/level_clock_controller.dart';
 import 'package:traffic_tangle/core/router/route_paths.dart';
 import 'package:traffic_tangle/core/snackbar/app_snackbar.dart';

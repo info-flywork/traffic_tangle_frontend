@@ -80,7 +80,7 @@
     "goal_1_progress": "0/1",
     "goal_2_progress": "0/1",
     "tip_title": "Aracı kendi kapısına sürükle",
-    "tip_body": "Kırmızı ★ aracı sağdaki kırmızı kapıya kaydır. Her yeni hücre 1 hamle.",
+    "tip_body": "Gösterilen otobüsü kendi renginde kapıya sürükle.",
     "step_label": "Adım",
     "step_progress": "1/3",
     "skip_button": "Öğreticiyi atla",
@@ -154,7 +154,14 @@
     "retry": "Tekrar Dene",
     "add_time": "+30 sn",
     "add_moves": "+5 hamle",
-    "booster_locked": "Bu güçlendirici {}. bölümde açılır."
+    "booster_locked": "Bu güçlendirici {}. bölümde açılır.",
+    "tutorial_1_title": "Önce yolu aç",
+    "tutorial_1_body": "Mavi solucan kırmızının yolunu kapatıyor. Önce maviyi sağdaki mavi kapıya gönder.",
+    "tutorial_2_title": "Solucanı kapısına sürükle",
+    "tutorial_2_body": "Kırmızı solucanı başından tut ve yukarıdaki kırmızı kapıya kaydır.",
+    "tutorial_3_title": "Dönemeçlerde kıvrılır",
+    "tutorial_3_body": "Gövde başı takip eder. Sarı solucanı aşağıdaki sarı kapıya indir.",
+    "tutorial_play": "Hadi oynayalım!"
   },
   "section_select": {
     "title": "Bölüm seç",

@@ -556,25 +556,24 @@ abstract final class HandmadeLevels {
   /// açılan yerden yukarı, en son sarı mavinin boşalttığı yoldan sağa.
   static final LevelDefinition b01 = LevelDefinition.parse(
     number: 1,
-    // 6×6, 6 yılan: diğer bölümlerle aynı hücre boyu; sıra bağımlılığı
-    // kırmızı → mavi → yeşil, sarı → ikinci kırmızı.
+    // Figma 11 Öğretici (yeni yılan): 7×7, üç yılan; öğretici sırası
+    // listedeki sırayla (en küçük kimlik önce): mavi yolu açar, kırmızı
+    // yukarı çıkar, sarı dönemeçlerde kıvrılıp aşağı iner.
     board: const [
-      '......',
-      '......',
-      '......',
-      '......',
-      '......',
-      '......',
+      '.......',
+      '.......',
+      '.......',
+      '.......',
+      '.......',
+      '.......',
+      '.......',
     ],
-    gates: const ['R@right:1', 'B@top:2', 'Y@bottom:3', 'G@left:3'],
+    gates: const ['B@right:2', 'R@top:1', 'Y@bottom:3'],
     features: const {LevelFeature.tutorial},
     snakes: const [
-      (CarColor.red, [(1, 5), (1, 4), (0, 4), (0, 3), (0, 2)]),
-      (CarColor.blue, [(1, 2), (1, 1), (1, 0), (2, 0), (3, 0)]),
-      (CarColor.yellow, [(4, 3), (3, 3), (3, 4), (3, 5), (2, 5)]),
-      (CarColor.green, [(3, 1), (3, 2), (2, 2), (2, 3), (2, 4)]),
-      (CarColor.red, [(4, 4), (4, 5), (5, 5), (5, 4)]),
-      (CarColor.green, [(4, 1), (4, 0), (5, 0), (5, 1), (5, 2)]),
+      (CarColor.blue, [(2, 3), (2, 2), (2, 1)]),
+      (CarColor.red, [(3, 1), (4, 1), (5, 1)]),
+      (CarColor.yellow, [(4, 3), (3, 3), (3, 4), (3, 5), (4, 5)]),
     ],
   );
 

@@ -553,8 +553,10 @@ class _TutorialArrow extends StatelessWidget {
   Widget build(BuildContext context) {
     for (final car in cars) {
       if (car.id != hint.car) continue;
-      final r = geo.carRect(car).shift(origin);
+      final r = _hintRect(geo, car).shift(origin);
       final length = hint.cells * geo.pitch - 18;
+      // Tek hücrelik kısa yolda ok sıkışıp çarpı gibi görünür; el yeter.
+      if (length < 3 * _head) return const SizedBox.shrink();
       final (Rect box, bool vertical) = switch (hint.direction) {
         HintDirection.right => (
           Rect.fromLTWH(r.right + 4, r.center.dy - _head, length, 2 * _head),

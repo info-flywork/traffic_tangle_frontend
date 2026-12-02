@@ -45,6 +45,18 @@ class _SnakeTile extends StatefulWidget {
 }
 
 class _SnakeTileState extends State<_SnakeTile> with TickerProviderStateMixin {
+  @override
+  void initState() {
+    super.initState();
+    if (!BusSprites.ready) {
+      unawaited(
+        BusSprites.load().then((_) {
+          if (mounted) setState(() {});
+        }),
+      );
+    }
+  }
+
   late final AnimationController _bump = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 520),
@@ -269,6 +281,9 @@ class _SnakePainter extends CustomPainter {
 
   final List<Offset> points;
   final List<Offset> joints;
+
+  /// Otobüs görselleri yüklenince bir kez yeniden çizilir.
+  final bool spritesReady = BusSprites.ready;
   final double cell;
   final CarColor color;
 
@@ -303,24 +318,24 @@ class _SnakePainter extends CustomPainter {
     }
     return switch (color) {
       CarColor.red => (
-        const Color(0xFFB8261C),
-        const Color(0xFFE84639),
+        const Color(0xFFD42A19),
+        const Color(0xFFF94639),
         const Color(0xFFFF9A8C),
       ),
       CarColor.blue => (
-        const Color(0xFF1C55C2),
-        const Color(0xFF2F7BEA),
-        const Color(0xFF8CC0FF),
+        const Color(0xFF1B95DA),
+        const Color(0xFF2EC2FD),
+        const Color(0xFFA5E6FF),
       ),
       CarColor.yellow => (
-        const Color(0xFFC98A0E),
-        const Color(0xFFFFC531),
-        const Color(0xFFFFE79A),
+        const Color(0xFFDDA200),
+        const Color(0xFFFEC607),
+        const Color(0xFFFFE58A),
       ),
       CarColor.green => (
-        const Color(0xFF25922A),
-        const Color(0xFF3CC23A),
-        const Color(0xFF9BEA8F),
+        const Color(0xFF2A8F24),
+        const Color(0xFF4DBF40),
+        const Color(0xFFA2EA95),
       ),
     };
   }
@@ -360,7 +375,8 @@ class _SnakePainter extends CustomPainter {
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, 3 * k),
       )
       ..save();
-    if (points.length >= 2) _drawWheels(canvas, hw, k);
+    final sprites = !frozen && BusSprites.ready;
+    if (points.length >= 2 && !sprites) _drawWheels(canvas, hw, k);
     canvas.saveLayer(null, Paint());
     final outer = shell;
     final bodyW = outer != null ? 25 * k : 42 * k;
@@ -394,14 +410,67 @@ class _SnakePainter extends CustomPainter {
       ..restore();
 
     if (points.length < 2) return;
-    _drawHead(canvas, points.first, _unit(points[0] - points[1]), dark, k);
-    _drawTail(
-      canvas,
-      points.last,
-      _unit(points.last - points[points.length - 2]),
-      dark,
-      k,
-    );
+    final headDir = _unit(points[0] - points[1]);
+    final tailDir = _unit(points.last - points[points.length - 2]);
+    if (sprites) {
+      _drawSprite(
+        canvas,
+        BusSprites.of(color, head: false)!,
+        points.last,
+        tailDir,
+        hw,
+      );
+      _drawSprite(
+        canvas,
+        BusSprites.of(color, head: true)!,
+        points.first,
+        headDir,
+        hw,
+      );
+      return;
+    }
+    _drawHead(canvas, points.first, headDir, dark, k);
+    _drawTail(canvas, points.last, tailDir, dark, k);
+  }
+
+  /// Figma otobüs ucu: görselin üst kenarı (burun / arka) uçta, alt kenarı
+  /// gövdeye doğru; gövde genişliği görseldeki 200 px'e oturur.
+  void _drawSprite(Canvas canvas, ui.Image img, Offset p, Offset d, double hw) {
+    final s = 2 * hw / BusSprites.bodyPx;
+    final w = img.width * s;
+    // Yalnız uç hücresi: burundan hücre ortasının biraz gerisine kadar;
+    // alt kenar gövdeye yumuşakça karışır (dönüşlere taşmaz).
+    final visible = math.min(img.height * s, hw + cell * 0.42);
+    final srcH = visible / s;
+    final dst = Rect.fromLTWH(-w / 2, -hw, w, visible);
+    canvas
+      ..save()
+      ..translate(p.dx, p.dy)
+      ..rotate(math.atan2(d.dy, d.dx) + math.pi / 2)
+      ..saveLayer(dst.inflate(2), Paint())
+      ..drawImageRect(
+        img,
+        Rect.fromLTWH(0, 0, img.width.toDouble(), srcH),
+        dst,
+        Paint()..filterQuality = FilterQuality.medium,
+      )
+      ..drawRect(
+        dst,
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: const [0, 0.72, 1],
+            colors: [
+              Colors.white,
+              Colors.white,
+              Colors.white.withValues(alpha: 0),
+            ],
+          ).createShader(dst),
+      )
+      ..restore()
+      ..restore();
   }
 
   /// Uçları yarı genişlik kadar uzatılmış omurga (düz kesik uçlar için).
@@ -641,7 +710,8 @@ class _SnakePainter extends CustomPainter {
       old.shell != shell ||
       old.frozen != frozen ||
       old.glow != glow ||
-      old.cell != cell;
+      old.cell != cell ||
+      old.spritesReady != spritesReady;
 }
 
 /// Çıkan yılan: gövde yolu izleyerek kapıya kıvrılır ve tünele girer

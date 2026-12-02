@@ -20,7 +20,7 @@ class _BoardHand extends StatelessWidget {
       if (car.id == hint.car) {
         return _HandPointer(
           key: ValueKey('hand-${car.id}-${hint.cells}'),
-          rect: geo.carRect(car).shift(origin),
+          rect: _hintRect(geo, car).shift(origin),
           hint: hint,
           pitch: geo.pitch,
         );
@@ -28,4 +28,13 @@ class _BoardHand extends StatelessWidget {
     }
     return const SizedBox.shrink();
   }
+}
+
+/// İpucu / öğretici işaretinin dayandığı kutu: yılanda baş hücresi (el ve ok
+/// başın gideceği yönü gösterir), düz araçta aracın tamamı.
+Rect _hintRect(BoardGeometry geo, CarView car) {
+  final body = car.body;
+  if (body == null) return geo.carRect(car);
+  final (r, c) = body.first;
+  return geo.cellOrigin(r, c) & Size.square(geo.cellSize);
 }
