@@ -14,7 +14,7 @@ class LevelResult extends Equatable implements BaseModel<LevelResult> {
     required this.levelNumber,
     required this.movesUsed,
     required this.coinBalance,
-    this.coinsEarned = 50,
+    this.coinsEarned = 5,
     this.starsEarned = 0,
     this.worldBonus = 0,
     this.finaleBonus = 0,

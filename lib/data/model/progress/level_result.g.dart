@@ -10,7 +10,7 @@ LevelResult _$LevelResultFromJson(Map<String, dynamic> json) => LevelResult(
   levelNumber: (json['level_number'] as num).toInt(),
   movesUsed: (json['moves_used'] as num).toInt(),
   coinBalance: (json['coin_balance'] as num).toInt(),
-  coinsEarned: (json['coins_earned'] as num?)?.toInt() ?? 50,
+  coinsEarned: (json['coins_earned'] as num?)?.toInt() ?? 5,
   starsEarned: (json['stars_earned'] as num?)?.toInt() ?? 0,
   worldBonus: (json['world_bonus'] as num?)?.toInt() ?? 0,
   finaleBonus: (json['finale_bonus'] as num?)?.toInt() ?? 0,

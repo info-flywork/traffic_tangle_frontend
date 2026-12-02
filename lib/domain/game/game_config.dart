@@ -19,7 +19,7 @@ abstract final class GameConfig {
   static const int startCoins = 300;
 
   /// Her bölüm bitişinde (tekrar oynamada da) kazanılan coin.
-  static const int levelReward = 50;
+  static const int levelReward = 5;
 
   /// Dünyanın son bölümü (20, 40 …) ilk kez bitince ek coin.
   static const int worldReward = 500;

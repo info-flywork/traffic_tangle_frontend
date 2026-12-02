@@ -36,17 +36,17 @@ void main() {
   });
 
   test(
-    'bölüm bitişi: ilk kez +1 yıldız +50 coin, tekrar oynamada yalnız coin',
+    'bölüm bitişi: ilk kez +1 yıldız +5 coin, tekrar oynamada yalnız coin',
     () async {
       final first = await repo.completeLevel(9, movesUsed: 9);
       expect(first.starsEarned, 1);
-      expect(first.coinBalance, 350);
+      expect(first.coinBalance, 305);
       expect(first.kind, ResultKind.level);
       expect(repo.current.highestUnlockedLevel, 10);
       expect(repo.current.lastPlayedLevel, 10);
       final again = await repo.completeLevel(9, movesUsed: 12);
       expect(again.starsEarned, 0);
-      expect(again.coinBalance, 400);
+      expect(again.coinBalance, 310);
       expect(repo.current.stars, 1);
     },
   );
@@ -56,7 +56,7 @@ void main() {
     expect(r.kind, ResultKind.world);
     expect(r.worldBonus, GameConfig.worldReward);
     expect(r.nextWorldName, 'Karlı Köy');
-    expect(r.coinBalance, 300 + 50 + 500);
+    expect(r.coinBalance, 300 + 5 + 500);
     expect(repo.current.freezeTimeCount, GameConfig.startFreezeTime + 1);
   });
 
@@ -133,14 +133,14 @@ void main() {
       final before = r.current;
       // Sunucu alımı bilmez: kendi bakiyesi (alımsız) + bölüm ödülü, stok 0.
       final server = before.copyWith(
-        coins: GameConfig.startCoins + 50,
+        coins: GameConfig.startCoins + 5,
         magicWandCount: 0,
         freezeTimeCount: 0,
       );
       await remote.onServerProgress!(server);
       expect(r.current.magicWandCount, before.magicWandCount);
       expect(r.current.freezeTimeCount, before.freezeTimeCount);
-      expect(r.current.coins, GameConfig.startCoins + 50 - 250);
+      expect(r.current.coins, GameConfig.startCoins + 5 - 250);
     },
   );
 }

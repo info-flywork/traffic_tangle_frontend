@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 abstract final class StringConstants {
   /// Gizlilik ve destek sayfası (mağaza gereği).
   static const String privacyUrl = String.fromEnvironment(
@@ -7,24 +5,16 @@ abstract final class StringConstants {
     defaultValue: 'https://example.com/privacy',
   );
 
-  /// API adresi. `--dart-define=BASE_URL=…` verilirse o; verilmezse debug
-  /// (simülatör / emülatör) bu bilgisayardaki backend'e, release (mağaza)
-  /// canlı adrese gider — canlıya geçerken değiştirmek gerekmez.
-  /// Gerçek cihazda debug: `--dart-define=BASE_URL=http://<ip>:3101`.
+  /// API adresi. Varsayılan canlı URL; yerelde denemek için
+  /// `--dart-define=BASE_URL=…` verilebilir.
   static String get baseUrl {
     const override = String.fromEnvironment('BASE_URL');
     if (override.isNotEmpty) return override;
-    if (kReleaseMode) return liveBaseUrl;
-    // Android emülatöründe bilgisayar 10.0.2.2'dir
-    final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
-    return android ? 'http://10.0.2.2:$devPort' : 'http://localhost:$devPort';
+    return liveBaseUrl;
   }
 
-  /// Canlı API adresi (release derlemeler)
+  /// Canlı API adresi
   static const String liveBaseUrl = 'https://traffictangle.fly-work.com';
-
-  /// Yerel backend portu (debug derlemeler)
-  static const int devPort = 3101;
 
   /// Front-end modu: true iken tüm istekler `MockInterceptor` tarafından
   /// `assets/mock/` altındaki JSON dosyalarından cevaplanır.

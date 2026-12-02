@@ -63,7 +63,7 @@ class ProgressRepository {
     yield* _changes.stream;
   }
 
-  /// Bölüm bitti: +50 coin; ilk bitişte +1 yıldız, dünya sonunda +500 ve
+  /// Bölüm bitti: +5 coin; ilk bitişte +1 yıldız, dünya sonunda +500 ve
   /// güçlendiricilerden +1, 200. bölümde +1000. Sıradaki bölüm açılır, yarım
   /// kayıt silinir.
   Future<LevelResult> completeLevel(

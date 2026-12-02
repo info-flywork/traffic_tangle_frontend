@@ -103,6 +103,23 @@ def write(name: str, sig: np.ndarray, peak: float = 0.85) -> None:
         w.writeframes(data.tobytes())
 
 
+def car_exit() -> None:
+    """Çıkış: korna yerine yumuşak marimba "plop" + hafif rüzgâr; üst üste
+    hızlı çalınınca da yormaz."""
+    write(
+        "car_exit.wav",
+        mix(
+            [
+                (0, 0.35 * whoosh(0.28, 0.03, 0.18)),
+                (0.02, marimba(note(76), 0.45, 9)),
+                (0.09, 0.6 * marimba(note(83), 0.5, 9)),
+            ],
+            0.55,
+        ),
+        peak=0.5,
+    )
+
+
 def effects() -> None:
     write("tap.wav", knock(880, 0.06), peak=0.45)
     ticktock()
@@ -112,11 +129,7 @@ def effects() -> None:
         peak=0.7,
     )
     write("car_slide.wav", mix([(0, whoosh(0.16)), (0.12, 0.6 * knock(160, 0.1))], 0.24), peak=0.55)
-    write(
-        "car_exit.wav",
-        mix([(0, horn(note(72), 0.1)), (0.12, horn(note(76), 0.16)), (0.05, 0.5 * whoosh(0.3, 0.05, 0.4))], 0.36),
-        peak=0.7,
-    )
+    car_exit()
     write("wrong_gate.wav", mix([(0, horn(note(50), 0.12)), (0.15, horn(note(47), 0.18))], 0.36), peak=0.6)
     write(
         "gate_open.wav",
@@ -236,6 +249,9 @@ def music() -> None:
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     import sys
+    if "--exit-only" in sys.argv:
+        car_exit()
+        sys.exit()
     if "--tick-only" in sys.argv:
         ticktock()
         sys.exit()

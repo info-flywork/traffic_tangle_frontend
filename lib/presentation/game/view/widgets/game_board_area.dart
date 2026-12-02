@@ -11,7 +11,11 @@ class GameBoardArea extends StatelessWidget {
   static const double _topMargin = 20;
   static const double _inset = 12;
   static const double _boardWidth = 356;
-  static const double _gate = 24;
+  static const double _gate = 38;
+
+  /// Kapı, tahta kenarından dışarı bu kadar kayar: dış çerçevenin (tepsi
+  /// kenarı) kalınlığının ortasına oturur.
+  static const double _gateOut = 13;
 
   @override
   Widget build(BuildContext context) {
@@ -166,6 +170,8 @@ class _BoardFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Kabarık beyaz çerçeve içinde koyu lacivert kuyu; hücreler hafif
+    // çukur (üstte iç gölge, altta ışık) — parlak araçlar öne çıkar.
     return RepaintBoundary(
       child: SizedBox(
         width: width,
@@ -178,8 +184,12 @@ class _BoardFrame extends StatelessWidget {
           ),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: const Color(0xFFC9CED6),
               borderRadius: BorderRadius.circular(24),
+              gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFF2A2D63), Color(0xFF3A3F86)],
+              ),
               boxShadow: const [
                 BoxShadow(
                   color: Color(0x404A2C17),
@@ -199,18 +209,46 @@ class _BoardFrame extends StatelessWidget {
                       height: geo.cellSize,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: const Color(0xFFECEEF1),
                           borderRadius: BorderRadius.circular(8),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0x14000000),
-                              offset: Offset(0, 2),
-                              blurRadius: 2,
-                            ),
+                          // Çukur hücre: üstte koyu iç kenar, altta ışık.
+                          gradient: const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            stops: [0, 0.08, 0.92, 1],
+                            colors: [
+                              Color(0xFF2B2F68),
+                              Color(0xFF3F4590),
+                              Color(0xFF4D53A3),
+                              Color(0xFF6268BC),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                // Kuyunun üst kenarında iç gölge: tahta çukur görünür.
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  height: 18,
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(24),
+                        ),
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.black.withValues(alpha: 0.35),
+                            Colors.transparent,
                           ],
                         ),
                       ),
                     ),
+                  ),
+                ),
               ],
             ),
           ),

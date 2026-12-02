@@ -12,10 +12,16 @@ class _MockProgress extends Mock implements ProgressRepository {}
 
 void main() {
   late _MockProgress progress;
-  const level = LevelResult(levelNumber: 9, movesUsed: 9, coinBalance: 450);
+  const level = LevelResult(
+    levelNumber: 9,
+    movesUsed: 9,
+    coinsEarned: 50,
+    coinBalance: 450,
+  );
   const finale = LevelResult(
     levelNumber: 200,
     movesUsed: 20,
+    coinsEarned: 50,
     coinBalance: 1450,
     kind: ResultKind.finale,
     finaleBonus: 1000,

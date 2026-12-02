@@ -35,11 +35,11 @@ class LevelSpec {
     };
     var cars = (cap * factor).round().clamp(2, cap);
     // Dünya 1'in başı: 2 araçtan yavaş yavaş.
-    if (level <= 12) cars = 4 + level ~/ 5;
+    if (level <= 12) cars = 6 + level ~/ 6;
     // Sonrasında kolay bölüm de çok boş gelmesin: en az 4 araç, ilerledikçe
     // 5 ve 6.
     if (level > 12) {
-      cars = math.max(cars, math.min(5 + (level - 12) ~/ 20, 12));
+      cars = math.max(cars, math.min(7 + (level - 12) ~/ 20, 14));
     }
     final blocks = switch (tier) {
       LevelTier.easy => 0,
@@ -69,7 +69,8 @@ class LevelSpec {
   /// Araçlara göre tahta: yılanlar tahtayı doldurur, yalnız
   /// [empty] kare boş kalır (ortalama gövde ≥ 3,5 hücre).
   static int fitSize(int cars, int blocks, int empty) {
-    for (var s = 4; s < 8; s++) {
+    // En küçük tahta 6×6: hücreler küçük, yılanlar devasa görünmez.
+    for (var s = 6; s < 8; s++) {
       if (s * s - blocks - empty >= cars * 3.5) return s;
     }
     return 8;
@@ -263,7 +264,8 @@ class LevelGenerator {
       for (var k = 0; k < perColor; k++) {
         for (var tries = 0; tries < 20; tries++) {
           final side = rng.pick(GateSide.values);
-          final index = rng.nextInt(size);
+          // Köşe hücrelerine kapı konmaz: çıkışlar kenarın orta kısmında.
+          final index = 1 + rng.nextInt(size - 2);
           if (!used.add('${side.name}$index')) continue;
           gates.add(
             Gate(id: gates.length, side: side, index: index, color: color),
@@ -554,13 +556,25 @@ abstract final class HandmadeLevels {
   /// açılan yerden yukarı, en son sarı mavinin boşalttığı yoldan sağa.
   static final LevelDefinition b01 = LevelDefinition.parse(
     number: 1,
-    board: const ['....', '....', '....', '....'],
-    gates: const ['R@right:0', 'B@top:2', 'Y@right:2'],
+    // 6×6, 6 yılan: diğer bölümlerle aynı hücre boyu; sıra bağımlılığı
+    // kırmızı → mavi → yeşil, sarı → ikinci kırmızı.
+    board: const [
+      '......',
+      '......',
+      '......',
+      '......',
+      '......',
+      '......',
+    ],
+    gates: const ['R@right:1', 'B@top:2', 'Y@bottom:3', 'G@left:3'],
     features: const {LevelFeature.tutorial},
     snakes: const [
-      (CarColor.red, [(0, 3), (0, 2), (0, 1), (0, 0)]),
-      (CarColor.blue, [(1, 2), (1, 3), (2, 3), (2, 2)]),
-      (CarColor.yellow, [(3, 1), (2, 1), (2, 0), (1, 0)]),
+      (CarColor.red, [(1, 5), (1, 4), (0, 4), (0, 3), (0, 2)]),
+      (CarColor.blue, [(1, 2), (1, 1), (1, 0), (2, 0), (3, 0)]),
+      (CarColor.yellow, [(4, 3), (3, 3), (3, 4), (3, 5), (2, 5)]),
+      (CarColor.green, [(3, 1), (3, 2), (2, 2), (2, 3), (2, 4)]),
+      (CarColor.red, [(4, 4), (4, 5), (5, 5), (5, 4)]),
+      (CarColor.green, [(4, 1), (4, 0), (5, 0), (5, 1), (5, 2)]),
     ],
   );
 

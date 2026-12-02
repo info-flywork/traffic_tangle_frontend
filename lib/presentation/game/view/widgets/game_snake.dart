@@ -331,14 +331,18 @@ class _SnakePainter extends CustomPainter {
     // Figma ölçüleri 46 px hücreye göre; hücre boyuna ölçeklenir.
     final k = cell / 46;
     final (dark, base, light) = _palette(color, frozen: frozen);
+    // Otobüs gövdesi: uçlar yarım daire değil, köşeleri yuvarlatılmış kare.
+    // Çizgi uçları düz kesilir ve gövde yarı genişlik kadar uzatılır; sonra
+    // köşeler katmandan silinir.
+    final hw = (shell != null ? 46 : 42) * k / 2;
     final spine = points.length == 1
         ? (Path()..addOval(Rect.fromCircle(center: points.first, radius: 0.1)))
-        : _spine;
+        : _busSpine(hw);
     Paint stroke(Color c, double w) => Paint()
       ..color = c
       ..style = PaintingStyle.stroke
       ..strokeWidth = w
-      ..strokeCap = StrokeCap.round
+      ..strokeCap = points.length == 1 ? StrokeCap.round : StrokeCap.butt
       ..strokeJoin = StrokeJoin.round;
 
     if (glow) {
@@ -348,38 +352,46 @@ class _SnakePainter extends CustomPainter {
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
       );
     }
+    // Zemine düşen yumuşak gölge: araç tahtadan kalkmış görünür.
+    canvas
+      ..drawPath(
+        spine.shift(Offset(0, 5 * k)),
+        stroke(Colors.black.withValues(alpha: 0.28), 2 * hw)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, 3 * k),
+      )
+      ..save();
+    if (points.length >= 2) _drawWheels(canvas, hw, k);
+    canvas.saveLayer(null, Paint());
     final outer = shell;
+    final bodyW = outer != null ? 25 * k : 42 * k;
     if (outer != null) {
-      // Dış çerçeve: kendi paletiyle 44 px şerit, içinde beyaz ayraç; gövde
-      // daha ince çizilir (iki renk birlikte okunur).
       final (sDark, sBase, sLight) = _palette(outer, frozen: frozen);
-      canvas
-        ..drawPath(spine, stroke(sDark, 46 * k))
-        ..drawPath(spine, stroke(sBase, 42 * k))
-        ..drawPath(spine, stroke(sLight.withValues(alpha: 0.5), 38 * k))
-        ..drawPath(spine, stroke(sBase, 34 * k))
-        ..drawPath(spine, stroke(Colors.white.withValues(alpha: 0.9), 28 * k))
-        ..drawPath(spine, stroke(dark, 25 * k))
-        ..drawPath(spine, stroke(base, 21 * k))
-        ..drawPath(spine, stroke(light.withValues(alpha: 0.55), 6 * k));
+      _tube(canvas, spine, stroke, sDark, sBase, sLight, 46 * k, 30 * k);
+      canvas.drawPath(
+        spine,
+        stroke(Colors.white.withValues(alpha: 0.9), 28 * k),
+      );
+      _tube(canvas, spine, stroke, dark, base, light, 25 * k, 14 * k);
     } else {
-      // Koyu kenar 40, gövde 35, ortada parlaklık 9 (%55).
-      canvas
-        ..drawPath(spine, stroke(dark, 40 * k))
-        ..drawPath(spine, stroke(base, 35 * k))
-        ..drawPath(spine, stroke(light.withValues(alpha: 0.55), 9 * k));
+      _tube(canvas, spine, stroke, dark, base, light, 42 * k, 24 * k);
     }
-
-    // Hücre araları: şeride dik 30 px, 2.2 px, koyu %45.
-    final joint = Paint()
-      ..color = dark.withValues(alpha: 0.45)
-      ..strokeWidth = 2.2 * k
-      ..strokeCap = StrokeCap.round;
-    for (final j in joints) {
-      final d = _dirAt(j);
-      final n = Offset(-d.dy, d.dx) * (15 * k);
-      canvas.drawLine(j - n, j + n, joint);
+    // Parlak plastik: üst-sol yana kaymış ışık şeridi.
+    final gloss = spine.shift(Offset(-4 * k, -5 * k));
+    canvas
+      ..drawPath(gloss, stroke(Colors.white.withValues(alpha: 0.22), 11 * k))
+      ..drawPath(gloss, stroke(Colors.white.withValues(alpha: 0.45), 4 * k));
+    if (points.length >= 2) {
+      _roundEnd(canvas, points.first, _unit(points[0] - points[1]), hw);
+      _roundEnd(
+        canvas,
+        points.last,
+        _unit(points.last - points[points.length - 2]),
+        hw,
+      );
     }
+    canvas
+      ..restore()
+      ..restore();
 
     if (points.length < 2) return;
     _drawHead(canvas, points.first, _unit(points[0] - points[1]), dark, k);
@@ -392,51 +404,200 @@ class _SnakePainter extends CustomPainter {
     );
   }
 
-  /// Ön cam 22×6 (uçtan 7 px geride) + iki far (r 3.3, 15 px önde, ±10).
-  void _drawHead(Canvas canvas, Offset p, Offset d, Color dark, double k) {
-    final n = Offset(-d.dy, d.dx);
-    final angle = math.atan2(d.dy, d.dx) + math.pi / 2;
-    final glass = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: Offset.zero, width: 22 * k, height: 6 * k),
-      Radius.circular(2.5 * k),
+  /// Uçları yarı genişlik kadar uzatılmış omurga (düz kesik uçlar için).
+  Path _busSpine(double ext) {
+    final pts = [...points];
+    pts[0] = pts[0] + _unit(points[0] - points[1]) * ext;
+    final n = pts.length - 1;
+    pts[n] = pts[n] + _unit(points[n] - points[n - 1]) * ext;
+    final path = Path()..moveTo(pts.first.dx, pts.first.dy);
+    for (final q in pts.skip(1)) {
+      path.lineTo(q.dx, q.dy);
+    }
+    return path;
+  }
+
+  /// Uçtaki kare kesitin iki köşesini katmandan siler (yuvarlatılmış kare).
+  void _roundEnd(Canvas canvas, Offset p, Offset d, double hw) {
+    final r = hw * 0.6;
+    final mask = Path.combine(
+      PathOperation.difference,
+      Path()..addRect(Rect.fromLTRB(0, -hw - 10, hw + 10, hw + 10)),
+      Path()..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTRB(-hw, -hw, hw, hw),
+          Radius.circular(r),
+        ),
+      ),
     );
-    final edge = Paint()
-      ..color = dark
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5 * k;
     canvas
       ..save()
-      ..translate(p.dx + d.dx * 7 * k, p.dy + d.dy * 7 * k)
-      ..rotate(angle)
-      ..drawRRect(glass, Paint()..color = const Color(0xFFE3F3FF))
-      ..drawRRect(glass, edge)
+      ..translate(p.dx, p.dy)
+      ..rotate(math.atan2(d.dy, d.dx))
+      ..drawPath(mask, Paint()..blendMode = BlendMode.dstOut)
       ..restore();
-    final lamp = Paint()..color = const Color(0xFFFFF1A8);
-    final ring = Paint()
-      ..color = dark
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = k;
-    for (final s in const [-1, 1]) {
-      final c = p + d * (15 * k) + n * (s * 10 * k);
-      canvas
-        ..drawCircle(c, 3.3 * k, lamp)
-        ..drawCircle(c, 3.3 * k, ring);
+  }
+
+  /// Boru hacmi: kenardan merkeze koyu → gövde → açık renge giden iç içe
+  /// çizgiler (silindir gibi gölgelenir).
+  void _tube(
+    Canvas canvas,
+    Path spine,
+    Paint Function(Color, double) stroke,
+    Color dark,
+    Color base,
+    Color light,
+    double outer,
+    double inner,
+  ) {
+    const steps = 7;
+    for (var i = 0; i <= steps; i++) {
+      final t = i / steps;
+      final w = outer - (outer - inner) * t;
+      canvas.drawPath(spine, stroke(Color.lerp(dark, base, t)!, w));
+    }
+    const lightSteps = 5;
+    for (var i = 1; i <= lightSteps; i++) {
+      final t = i / lightSteps;
+      final w = inner * (1 - 0.7 * t);
+      canvas.drawPath(
+        spine,
+        stroke(Color.lerp(base, light, t * 0.8)!, w),
+      );
     }
   }
 
-  /// Stop lambaları: r 3, uçtan 14 px dışarıda, ±11.
+  /// Ön cam 22×6 (uçtan 7 px geride) + iki far (r 3.3, 15 px önde, ±10).
+  /// [c] merkezli, [d] yönüne döndürülmüş yuvarlak dikdörtgen (yerel x: yön).
+  void _local(
+    Canvas canvas,
+    Offset c,
+    Offset d,
+    double along,
+    double across,
+    double r,
+    Paint paint,
+  ) {
+    canvas
+      ..save()
+      ..translate(c.dx, c.dy)
+      ..rotate(math.atan2(d.dy, d.dx))
+      ..drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: Offset.zero, width: along, height: across),
+          Radius.circular(r),
+        ),
+        paint,
+      )
+      ..restore();
+  }
+
+  /// Ön ve arka hücrede gövdenin iki yanından taşan koyu tekerlekler.
+  void _drawWheels(Canvas canvas, double hw, double k) {
+    final tire = Paint()..color = const Color(0xFF1E2233);
+    final ends = [
+      (points.first, _unit(points[0] - points[1])),
+      (points.last, _unit(points.last - points[points.length - 2])),
+    ];
+    for (final (p, d) in ends) {
+      final n = Offset(-d.dy, d.dx);
+      for (final s in const [-1, 1]) {
+        _local(
+          canvas,
+          p + d * (4 * k) + n * (s * (hw + 0.5 * k)),
+          d,
+          15 * k,
+          7 * k,
+          2.5 * k,
+          tire,
+        );
+      }
+    }
+  }
+
+  /// Ön yüz: geniş ön cam üstünde iri gözler, burunda farlar ve tampon.
+  void _drawHead(Canvas canvas, Offset p, Offset d, Color dark, double k) {
+    final n = Offset(-d.dy, d.dx);
+    final glassC = p + d * (3 * k);
+    canvas
+      ..save()
+      ..translate(glassC.dx, glassC.dy)
+      ..rotate(math.atan2(d.dy, d.dx));
+    final glass = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: Offset.zero, width: 22 * k, height: 36 * k),
+      Radius.circular(8 * k),
+    );
+    canvas
+      ..drawRRect(
+        glass,
+        Paint()
+          ..shader = const LinearGradient(
+            colors: [Color(0xFF8EC9F2), Color(0xFFDDF2FF)],
+          ).createShader(glass.outerRect),
+      )
+      ..drawRRect(
+        glass,
+        Paint()
+          ..color = dark.withValues(alpha: 0.6)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.4 * k,
+      )
+      ..restore();
+    // Gözler ön camın üstünde.
+    final white = Paint()..color = Colors.white;
+    final rim = Paint()
+      ..color = const Color(0xFF1B1B2F)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2 * k;
+    final pupil = Paint()..color = const Color(0xFF1B1B2F);
+    for (final s in const [-1, 1]) {
+      final c = glassC + n * (s * 8.5 * k);
+      final pc = c + d * (1.8 * k);
+      canvas
+        ..drawCircle(c, 7.8 * k, white)
+        ..drawCircle(c, 7.8 * k, rim)
+        ..drawCircle(pc, 4.4 * k, pupil)
+        ..drawCircle(pc + Offset(-1.1 * k, -1.1 * k), 1.1 * k, white);
+    }
+    // Burun: farlar ve ince tampon.
+    final lamp = Paint()..color = const Color(0xFFFFE27A);
+    for (final s in const [-1, 1]) {
+      canvas.drawCircle(p + d * (17 * k) + n * (s * 13 * k), 2.6 * k, lamp);
+    }
+    _local(
+      canvas,
+      p + d * (20 * k),
+      d,
+      2.4 * k,
+      22 * k,
+      1.2 * k,
+      Paint()..color = dark.withValues(alpha: 0.55),
+    );
+  }
+
+  /// Arka yüz: koyu arka cam ve köşelerde stop lambaları.
   void _drawTail(Canvas canvas, Offset p, Offset d, Color dark, double k) {
     final n = Offset(-d.dy, d.dx);
+    _local(
+      canvas,
+      p + d * (11 * k),
+      d,
+      6 * k,
+      26 * k,
+      2.5 * k,
+      Paint()..color = const Color(0xFF2B3A5C).withValues(alpha: 0.85),
+    );
     final lamp = Paint()..color = const Color(0xFFFF4D4D);
-    final ring = Paint()
-      ..color = dark
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = k;
     for (final s in const [-1, 1]) {
-      final c = p + d * (14 * k) + n * (s * 11 * k);
-      canvas
-        ..drawCircle(c, 3 * k, lamp)
-        ..drawCircle(c, 3 * k, ring);
+      _local(
+        canvas,
+        p + d * (17 * k) + n * (s * 13 * k),
+        d,
+        3.5 * k,
+        6 * k,
+        1.5 * k,
+        lamp,
+      );
     }
   }
 

@@ -139,9 +139,9 @@ void main() {
     for (final level in levels.take(GameConfig.easyUntilLevel)) {
       expect(solver.solve(TrafficBoard(level))!.phases, lessThanOrEqualTo(2));
     }
-    // B2–B8 kolay ve küçük; tahta araç sayısına göre (5–7).
-    expect(levels.skip(1).take(7).every((l) => l.rows == 5), isTrue);
-    expect(levels.map((l) => l.rows).toSet(), containsAll([5, 6, 7]));
+    // Kolay görünümlü küçük tahta yok: üretilen bölümler en az 6×6.
+    expect(levels.skip(1).every((l) => l.rows >= 6), isTrue);
+    expect(levels.map((l) => l.rows).toSet(), containsAll([6, 7, 8]));
     for (final l in levels) {
       expect(l.rows, l.cols);
       expect(l.rows, inInclusiveRange(4, 8));
