@@ -12,6 +12,25 @@ class GameBoardArea extends StatelessWidget {
   static const double _inset = 12;
   static const double _boardWidth = 356;
   static const double _gate = 38;
+  static final _trayDecoration = BoxDecoration(
+        borderRadius: BorderRadius.circular(44),
+        border: Border.all(color: Colors.white, width: 2),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Colors.white, Color(0xFFE9E2D6)],
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x40331F0D),
+            offset: Offset(0, 16),
+            blurRadius: 24,
+          ),
+          BoxShadow(color: Color(0xFF8C7354), offset: Offset(0, 8)),
+        ],
+      );
+
+
 
   /// Kapı, tahta kenarından dışarı bu kadar kayar: dış çerçevenin (tepsi
   /// kenarı) kalınlığının ortasına oturur.
@@ -29,24 +48,13 @@ class GameBoardArea extends StatelessWidget {
     final boardHeight = geo.size.height + 2 * _inset;
     // Figma BoardFrame: BoardArea çevresinde 9 px + 2 px beyaz kenarlı,
     // beyaz→bej degrade, 44 px köşeli tepsi.
-    return Container(
-      padding: const EdgeInsets.all(9),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(44),
-        border: Border.all(color: Colors.white, width: 2),
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Colors.white, Color(0xFFE9E2D6)],
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x40331F0D),
-            offset: Offset(0, 16),
-            blurRadius: 24,
-          ),
-          BoxShadow(color: Color(0xFF8C7354), offset: Offset(0, 8)),
-        ],
+    // 3D etkinken tepsi de sahnede çizilir (perspektifle uyumlu kenarlar).
+    return ValueListenableBuilder<bool>(
+      valueListenable: _Bus3D.active,
+      builder: (context, active, child) => Container(
+        padding: EdgeInsets.all(active ? 11 : 9),
+        decoration: active ? null : _trayDecoration,
+        child: child,
       ),
       child: SizedBox(
         width: _boardWidth + 2 * _margin,
@@ -57,11 +65,52 @@ class GameBoardArea extends StatelessWidget {
             Positioned(
               left: _margin,
               top: _topMargin,
-              child: _BoardFrame(
+              child: ValueListenableBuilder<bool>(
+                valueListenable: _Bus3D.active,
+                // 3D etkinken kuyu ve beyaz kenar da sahnede çizilir.
+                builder: (_, active, _) => active
+                    ? SizedBox(width: _boardWidth, height: boardHeight)
+                    : _BoardFrame(
+                        width: _boardWidth,
+                        height: boardHeight,
+                        geo: geo,
+                        inset: _inset,
+                      ),
+              ),
+            ),
+            // Araçlar 3D (flutter_scene + Rapier); dokunma 2D katmanda.
+            Positioned(
+              left: _margin - _Bus3DLayer.pad,
+              top: _topMargin - _Bus3DLayer.pad,
+              width: _boardWidth + 2 * _Bus3DLayer.pad,
+              height: boardHeight + 2 * _Bus3DLayer.pad,
+              child: _Bus3DLayer(
+                key: ValueKey(state.level.number),
                 width: _boardWidth,
                 height: boardHeight,
-                geo: geo,
-                inset: _inset,
+                cell: geo.cellSize,
+                levelKey: state.level.number,
+                gates: [
+                  for (final g in snap.gates)
+                    (
+                      rect: _GateTile.rectOf(
+                        g.gate,
+                        geo,
+                        const Offset(_margin + _inset, _topMargin + _inset),
+                        boardHeight,
+                      ).shift(const Offset(-_margin, -_topMargin)),
+                      color: g.gate.color,
+                      side: g.gate.side,
+                      locked: g.isLocked,
+                    ),
+                ],
+                cells: [
+                  for (var r = 0; r < geo.rows; r++)
+                    for (var c = 0; c < geo.cols; c++)
+                      (geo.cellOrigin(r, c) & Size.square(geo.cellSize)).shift(
+                        const Offset(_inset, _inset),
+                      ),
+                ],
               ),
             ),
             ..._layers(snap, geo, boardHeight),
@@ -200,31 +249,33 @@ class _BoardFrame extends StatelessWidget {
             ),
             child: Stack(
               children: [
+                // 3D etkinken hücreler sahnede (otobüslerle aynı perspektif).
                 for (var r = 0; r < geo.rows; r++)
                   for (var c = 0; c < geo.cols; c++)
-                    Positioned(
-                      left: inset + geo.cellOrigin(r, c).dx,
-                      top: inset + geo.cellOrigin(r, c).dy,
-                      width: geo.cellSize,
-                      height: geo.cellSize,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          // Çukur hücre: üstte koyu iç kenar, altta ışık.
-                          gradient: const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            stops: [0, 0.08, 0.92, 1],
-                            colors: [
-                              Color(0xFF2B2F68),
-                              Color(0xFF3F4590),
-                              Color(0xFF4D53A3),
-                              Color(0xFF6268BC),
-                            ],
+                    if (!_Bus3D.active.value)
+                      Positioned(
+                        left: inset + geo.cellOrigin(r, c).dx,
+                        top: inset + geo.cellOrigin(r, c).dy,
+                        width: geo.cellSize,
+                        height: geo.cellSize,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            // Çukur hücre: üstte koyu iç kenar, altta ışık.
+                            gradient: const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              stops: [0, 0.08, 0.92, 1],
+                              colors: [
+                                Color(0xFF2B2F68),
+                                Color(0xFF3F4590),
+                                Color(0xFF4D53A3),
+                                Color(0xFF6268BC),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
                 // Kuyunun üst kenarında iç gölge: tahta çukur görünür.
                 Positioned(
                   left: 0,

@@ -18,9 +18,13 @@ class _GateTile extends StatelessWidget {
   final bool highlighted;
   final bool warned;
 
-  @override
-  Widget build(BuildContext context) {
-    final gate = view.gate;
+  /// Kapının tahta yığınındaki dikdörtgeni (2D ve 3D aynı yeri kullanır).
+  static Rect rectOf(
+    Gate gate,
+    BoardGeometry geo,
+    Offset origin,
+    double boardHeight,
+  ) {
     final horizontal = gate.side.axis == CarAxis.vertical; // üst / alt kenar
     final w = horizontal ? geo.cellSize + 6 : GameBoardArea._gate;
     final h = horizontal ? GameBoardArea._gate : geo.cellSize + 6;
@@ -42,17 +46,28 @@ class _GateTile extends StatelessWidget {
         GameBoardArea._topMargin + boardHeight + GameBoardArea._gateOut,
       _ => origin.dy + cell.dy + geo.cellSize / 2,
     };
+    return Rect.fromCenter(center: Offset(cx, cy), width: w, height: h);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = rectOf(view.gate, geo, origin, boardHeight);
+    final (w, h) = (r.width, r.height);
+    final (cx, cy) = (r.center.dx, r.center.dy);
     return Positioned(
       left: cx - w / 2,
       top: cy - h / 2,
       width: w,
       height: h,
-      child: _GateSprite(
-        view: view,
-        width: w,
-        height: h,
-        highlighted: highlighted,
-        warned: warned,
+      child: ValueListenableBuilder<bool>(
+        valueListenable: _Bus3D.active,
+        builder: (_, _, _) => _GateSprite(
+          view: view,
+          width: w,
+          height: h,
+          highlighted: highlighted,
+          warned: warned,
+        ),
       ),
     );
   }
@@ -97,14 +112,17 @@ class _GateSprite extends StatelessWidget {
                   border: Border.all(color: ColorName.colorYellow400, width: 3),
                 )
               : const BoxDecoration(),
-          child: CustomPaint(
-            size: Size(width, height),
-            painter: _GatePainter(
-              color: gate.color,
-              side: gate.side,
-              locked: view.isLocked,
-            ),
-          ),
+          // 3D etkinken kapı bloğu sahnede; burada yalnız vurgu / uyarı.
+          child: _Bus3D.active.value
+              ? SizedBox(width: width, height: height)
+              : CustomPaint(
+                  size: Size(width, height),
+                  painter: _GatePainter(
+                    color: gate.color,
+                    side: gate.side,
+                    locked: view.isLocked,
+                  ),
+                ),
         ),
         if (warned) const _GateWarnBadge(),
       ],

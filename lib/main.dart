@@ -9,8 +9,16 @@ import 'package:traffic_tangle/core/integrations/integrations.dart';
 import 'package:traffic_tangle/core/router/app_router.dart';
 import 'package:traffic_tangle/core/store/background_services.dart';
 import 'package:traffic_tangle/core/utils/constants/string_constants.dart';
+import 'package:traffic_tangle/domain/game/level_generator.dart';
+import 'package:traffic_tangle/presentation/scene_preview/board_scene_view.dart';
 
 Future<void> main() async {
+  // Yalnız yerel deneme: `--dart-define=SCENE_PREVIEW=true` 3D önizlemeyi açar.
+  if (const bool.fromEnvironment('SCENE_PREVIEW')) {
+    WidgetsFlutterBinding.ensureInitialized();
+    runApp(BoardScenePreviewApp(level: HandmadeLevels.b01));
+    return;
+  }
   await AppInit.initialize();
   configureDependencies();
   // Yalnızca kayıtlı cihaz oturumunu okur (ağ yok)

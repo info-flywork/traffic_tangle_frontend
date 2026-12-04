@@ -345,6 +345,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.2.0"
+  data_assets:
+    dependency: transitive
+    description:
+      name: data_assets
+      sha256: "8bfdbf25ec8a0f4b5a3c993042c4ab9996ba354f0b03d40f4e360f3730d71cae"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.20.0"
   dbus:
     dependency: transitive
     description:
@@ -465,6 +473,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.1"
+  flat_buffers:
+    dependency: transitive
+    description:
+      name: flat_buffers
+      sha256: "7c1de2d6eb5f3e61e5c50040841109f509deaaf2b12ec0d57b92456d9ea50345"
+      url: "https://pub.dev"
+    source: hosted
+    version: "25.9.23"
   flutter:
     dependency: "direct main"
     description: flutter
@@ -507,6 +523,19 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.15.0"
+  flutter_gpu:
+    dependency: transitive
+    description: flutter
+    source: sdk
+    version: "0.0.0"
+  flutter_gpu_shaders:
+    dependency: transitive
+    description:
+      name: flutter_gpu_shaders
+      sha256: "7f01082ae88cd5eda3e3aa65335129c8c8838513d35788c229289e87e452c0c1"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.5.3"
   flutter_launcher_icons:
     dependency: "direct dev"
     description:
@@ -560,6 +589,22 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_scene:
+    dependency: "direct main"
+    description:
+      name: flutter_scene
+      sha256: "12637c038aa46e10fcf4ff4b0d80f6b2f8ed98b25a74bbb6658bd646543b8609"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.24.6"
+  flutter_scene_rapier:
+    dependency: "direct main"
+    description:
+      name: flutter_scene_rapier
+      sha256: "580160182afab3b7aa1c00534b1d080a1cd7599a905a3641d2daaf4d8bc1f296"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.5.2"
   flutter_secure_storage:
     dependency: "direct main"
     description:
@@ -1124,6 +1169,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.28.0"
+  scene:
+    dependency: transitive
+    description:
+      name: scene
+      sha256: "0a3758a7923701054886117b4a338928cc84ce71a638b4fe1a2fc52671052d27"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.4.2"
   shared_preferences:
     dependency: "direct main"
     description:
@@ -1530,13 +1583,13 @@ packages:
     source: hosted
     version: "1.3.4"
   vector_math:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: vector_math
-      sha256: "1d774bbdf6b72a0b12122fc1560c9c2d2a67db5a4a4cc2bd8a5c990ab20e3188"
+      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.0"
+    version: "2.4.4"
   very_good_analysis:
     dependency: "direct dev"
     description:

@@ -1,12 +1,16 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
 import 'package:flutter/gestures.dart' show kPanSlop;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_scene/physics.dart' as fsp;
+import 'package:flutter_scene/scene.dart' as fs;
+import 'package:flutter_scene_rapier/flutter_scene_rapier.dart' as rp;
 import 'package:go_router/go_router.dart';
 import 'package:traffic_tangle/core/di/injection.dart';
 import 'package:traffic_tangle/core/game/board_geometry.dart';
@@ -38,10 +42,12 @@ import 'package:traffic_tangle/generated/locale_keys.g.dart';
 import 'package:traffic_tangle/presentation/game/bloc/game_bloc.dart';
 import 'package:traffic_tangle/presentation/game/bloc/game_event.dart';
 import 'package:traffic_tangle/presentation/game/bloc/game_state.dart';
+import 'package:vector_math/vector_math.dart' as vm;
 import 'package:traffic_tangle/presentation/game/game_args.dart';
 
 part 'mixin/game_view_mixin.dart';
 part 'widgets/game_board_area.dart';
+part 'widgets/game_bus3d.dart';
 part 'widgets/game_board_car.dart';
 part 'widgets/game_board_hand.dart';
 part 'widgets/game_car_overlay.dart';

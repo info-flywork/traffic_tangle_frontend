@@ -73,6 +73,12 @@ class _SnakeTileState extends State<_SnakeTile> with TickerProviderStateMixin {
   bool _trailFromTail = false;
 
   // Sürükleme.
+  /// Parmak bir sonraki hücreye varmadan gövde onu izler: [_peekTrail]
+  /// boyunca [_peekF] (0–0.5 hücre) kadar önden kayar; adım gelince
+  /// akış kaldığı yerden sürer (kare kare zıplamaz).
+  List<(int, int)>? _peekTrail;
+  double _peekF = 0;
+  double _slideFrom = 0;
   bool _fromTail = false;
   (int, int)? _sent;
   (int, int)? _blocked;
@@ -81,6 +87,7 @@ class _SnakeTileState extends State<_SnakeTile> with TickerProviderStateMixin {
   void dispose() {
     _bump.dispose();
     _slide.dispose();
+    _Bus3D.remove(widget.car.id);
     super.dispose();
   }
 
@@ -106,7 +113,9 @@ class _SnakeTileState extends State<_SnakeTile> with TickerProviderStateMixin {
   void _startSlide(List<(int, int)> trail, {required bool fromTail}) {
     _trail = trail;
     _trailFromTail = fromTail;
-    _slide.forward(from: 0);
+    final from = _slideFrom;
+    _slideFrom = 0;
+    _slide.forward(from: from);
   }
 
   Offset _center((int, int) c) =>
@@ -145,36 +154,52 @@ class _SnakeTileState extends State<_SnakeTile> with TickerProviderStateMixin {
     final body = _body;
     final end = _fromTail ? body.last : body.first;
     if (_sent != null && _sent != end) return; // önceki adım işleniyor
-    final target = _cellAt(d.localPosition);
-    var dr = target.$1 - end.$1;
-    var dc = target.$2 - end.$2;
-    if (dr == 0 && dc == 0) return;
-    // Parmak birden çok kutu ötedeyse baskın eksende tek adım.
-    if (dr.abs() >= dc.abs()) {
-      dr = dr.sign;
-      dc = 0;
-    } else {
-      dc = dc.sign;
-      dr = 0;
-    }
+    final pitch = widget.geo.pitch;
+    final v = d.localPosition - _center(end);
+    if (v.distance < 2) return _setPeek(null, 0);
+    // Baskın eksende tek adımlık yön.
+    final (dr, dc) = v.dy.abs() >= v.dx.abs()
+        ? (v.dy.sign.toInt(), 0)
+        : (0, v.dx.sign.toInt());
     final next = (end.$1 + dr, end.$2 + dc);
     final (r, c) = next;
     final geo = widget.geo;
     final inside = r >= 0 && c >= 0 && r < geo.rows && c < geo.cols;
-    if (inside &&
-        !widget.session
+    final allowed =
+        !inside ||
+        widget.session
             .snakeStepsOf(widget.car.id, fromTail: _fromTail)
-            .contains(next)) {
-      if (_blocked != next) {
+            .contains(next);
+    if (!allowed) {
+      _setPeek(null, 0);
+      if (_cellAt(d.localPosition) == next && _blocked != next) {
         _blocked = next;
         _lunge(Offset(dc.toDouble(), dr.toDouble()));
       }
       return;
     }
     _blocked = null;
+    final along = (dr != 0 ? v.dy * dr : v.dx * dc) / pitch;
+    if (along < 0.5) {
+      // Henüz hücre sınırında değil: gövde parmağı izler.
+      final trail = _fromTail ? [...body, next] : [...body.reversed, next];
+      return _setPeek(trail, along.clamp(0, 0.5));
+    }
+    _slideFrom = _peekF.clamp(0, 0.5);
+    _setPeek(null, 0);
     _sent = next;
     widget.onStep(r, c, fromTail: _fromTail);
   }
+
+  void _setPeek(List<(int, int)>? trail, double f) {
+    if (trail == null && _peekTrail == null) return;
+    setState(() {
+      _peekTrail = trail;
+      _peekF = f;
+    });
+  }
+
+  void _panEnd([Object? _]) => _setPeek(null, 0);
 
   Offset get _bumpOffset {
     final t = _bump.value;
@@ -193,6 +218,25 @@ class _SnakeTileState extends State<_SnakeTile> with TickerProviderStateMixin {
     final car = widget.car;
     final trail = _trail;
     final glow = widget.highlighted || widget.wandMode;
+    final peek = _peekTrail;
+    if (peek != null && _slide.value >= 1) {
+      final w = _snakeWindow(
+        [for (final c in peek) _center(c)],
+        _body.length,
+        _peekF,
+      );
+      return _SnakePainter(
+        points: _fromTail ? w.points.reversed.toList() : w.points,
+        joints: w.joints,
+        cell: widget.geo.cellSize,
+        color: car.color,
+        shell: car.shell,
+        frozen: car.isFrozen,
+        glow: glow,
+        busKey: widget.car.id,
+        shift: _bumpOffset,
+      );
+    }
     if (trail != null && _slide.value < 1) {
       final w = _snakeWindow(
         [for (final c in trail) _center(c)],
@@ -207,6 +251,8 @@ class _SnakeTileState extends State<_SnakeTile> with TickerProviderStateMixin {
         shell: car.shell,
         frozen: car.isFrozen,
         glow: glow,
+        busKey: widget.car.id,
+        shift: _bumpOffset,
       );
     }
     return _SnakePainter(
@@ -216,6 +262,8 @@ class _SnakeTileState extends State<_SnakeTile> with TickerProviderStateMixin {
       shell: car.shell,
       frozen: car.isFrozen,
       glow: glow,
+      busKey: widget.car.id,
+      shift: _bumpOffset,
     );
   }
 
@@ -224,7 +272,7 @@ class _SnakeTileState extends State<_SnakeTile> with TickerProviderStateMixin {
     final drag = widget.enabled && !widget.wandMode;
     return Positioned.fill(
       child: AnimatedBuilder(
-        animation: Listenable.merge([_bump, _slide]),
+        animation: Listenable.merge([_bump, _slide, _Bus3D.active]),
         builder: (context, _) => Transform.translate(
           offset: _bumpOffset,
           child: GestureDetector(
@@ -232,7 +280,12 @@ class _SnakeTileState extends State<_SnakeTile> with TickerProviderStateMixin {
             onTap: widget.wandMode ? widget.onWand : null,
             onPanStart: drag ? _panStart : null,
             onPanUpdate: drag ? _panUpdate : null,
-            child: CustomPaint(size: Size.infinite, painter: _painter()),
+            onPanEnd: drag ? _panEnd : null,
+            onPanCancel: drag ? _panEnd : null,
+            child: CustomPaint(
+              size: Size.infinite,
+              painter: _painter(),
+            ),
           ),
         ),
       ),
@@ -276,8 +329,15 @@ class _SnakePainter extends CustomPainter {
     this.shell,
     this.frozen = false,
     this.glow = false,
+    this.busKey,
+    this.shift = Offset.zero,
     List<Offset>? joints,
   }) : joints = joints ?? _midpoints(points);
+
+  /// Verilirse şerit 3D köprüye yazılır; 3D etkinse gövde 2D çizilmez.
+  final Object? busKey;
+  final Offset shift;
+  final bool flat = !_Bus3D.active.value;
 
   final List<Offset> points;
   final List<Offset> joints;
@@ -343,6 +403,32 @@ class _SnakePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (points.isEmpty) return;
+    final key = busKey;
+    if (key != null) {
+      _Bus3D.put(
+        key,
+        _Bus3DFrame(
+          [for (final p in points) p + shift],
+          color,
+          frozen: frozen,
+        ),
+      );
+      if (!flat) {
+        if (glow) {
+          canvas.drawPath(
+            _spine,
+            Paint()
+              ..color = Colors.white.withValues(alpha: 0.85)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = cell * 1.05
+              ..strokeCap = StrokeCap.round
+              ..strokeJoin = StrokeJoin.round
+              ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
+          );
+        }
+        return;
+      }
+    }
     // Figma ölçüleri 46 px hücreye göre; hücre boyuna ölçeklenir.
     final k = cell / 46;
     final (dark, base, light) = _palette(color, frozen: frozen);
@@ -711,6 +797,8 @@ class _SnakePainter extends CustomPainter {
       old.frozen != frozen ||
       old.glow != glow ||
       old.cell != cell ||
+      old.shift != shift ||
+      old.flat != flat ||
       old.spritesReady != spritesReady;
 }
 
@@ -761,24 +849,29 @@ class _DepartingSnake extends StatelessWidget {
     ];
     final length = body.length;
     final total = steps(route, length);
+    final busKey = 'dep${departure.serial}';
     return Positioned.fill(
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: total.toDouble()),
-        duration: durationOf(route, length),
-        curve: Curves.easeInSine,
-        builder: (context, s, _) {
-          final w = _snakeWindow(trail, length, s);
-          final points = w.points;
-          final joints = w.joints;
-          return CustomPaint(
-            painter: _SnakePainter(
-              points: points,
-              joints: joints,
-              cell: geo.cellSize,
-              color: car.color,
-            ),
-          );
-        },
+      child: _Bus3DClaim(
+        id: busKey,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: total.toDouble()),
+          duration: durationOf(route, length),
+          curve: Curves.easeInSine,
+          builder: (context, s, _) {
+            final w = _snakeWindow(trail, length, s);
+            final points = w.points;
+            final joints = w.joints;
+            return CustomPaint(
+              painter: _SnakePainter(
+                points: points,
+                joints: joints,
+                cell: geo.cellSize,
+                color: car.color,
+                busKey: busKey,
+              ),
+            );
+          },
+        ),
       ),
     );
   }
