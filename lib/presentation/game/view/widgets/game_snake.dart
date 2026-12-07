@@ -411,6 +411,7 @@ class _SnakePainter extends CustomPainter {
           [for (final p in points) p + shift],
           color,
           frozen: frozen,
+          shell: shell,
         ),
       );
       if (!flat) {

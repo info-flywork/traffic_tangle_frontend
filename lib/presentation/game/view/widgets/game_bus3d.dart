@@ -3,11 +3,14 @@ part of '../game_view.dart';
 /// Bir otobüsün o anki şeridi (tahta çerçevesi koordinatlarında, baştan
 /// kuyruğa) — 2D sürükleme / kayma animasyonu bunu yazar, 3D katman okur.
 class _Bus3DFrame {
-  _Bus3DFrame(this.points, this.color, {required this.frozen});
+  _Bus3DFrame(this.points, this.color, {required this.frozen, this.shell});
 
   final List<Offset> points;
   final CarColor color;
   final bool frozen;
+
+  /// Kabuk rengi: araç bu renkte sayılır (kabuk soyulana kadar).
+  final CarColor? shell;
 }
 
 /// 2D oyun mantığı (dokunma, adım, kayma) ile 3D çizim arasındaki köprü.
@@ -70,6 +73,7 @@ class _BusRig {
   late final List<fs.Node> taillights;
   late final List<fs.Node> wheels;
   CarColor? color;
+  CarColor? shell;
   bool frozen = false;
 
   /// Rapier ile düşen vekil gövde (açılış): görsel yüksekliği buradan.
@@ -428,7 +432,9 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
   _BusRig _rig(Object key, _Bus3DFrame f) {
     final existing = _rigs[key];
     if (existing != null) {
-      if (existing.color != f.color || existing.frozen != f.frozen) {
+      if (existing.color != f.color ||
+          existing.shell != f.shell ||
+          existing.frozen != f.frozen) {
         _paint(existing, f);
       }
       return existing;
@@ -456,12 +462,25 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
     return rig;
   }
 
+  /// Kabuklu araç: gövde kabuk renginde (oyun mantığı bu rengi sayar),
+  /// üst şerit içteki asıl renkte (2D'deki iç tüp gibi).
+  fs.Material _toneMat(_BusRig rig, int tone) {
+    final shell = rig.shell;
+    if (shell == null) {
+      return _carMat(rig.color!, frozen: rig.frozen, tone: tone);
+    }
+    return tone == 0
+        ? _carMat(shell, frozen: rig.frozen)
+        : _carMat(rig.color!, frozen: rig.frozen);
+  }
+
   void _paint(_BusRig rig, _Bus3DFrame f) {
     rig
       ..color = f.color
+      ..shell = f.shell
       ..frozen = f.frozen;
-    final body = _carMat(f.color, frozen: f.frozen);
-    final top = _carMat(f.color, frozen: f.frozen, tone: 1);
+    final body = _toneMat(rig, 0);
+    final top = _toneMat(rig, 1);
     for (final n in rig.segments) {
       n.mesh = fs.Mesh(_cube, body);
     }
@@ -493,7 +512,7 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
       final node = fs.Node(
         mesh: fs.Mesh(
           g,
-          _carMat(rig.color!, frozen: rig.frozen, tone: tone),
+          _toneMat(rig, tone),
         ),
       );
       rig.root.add(node);
