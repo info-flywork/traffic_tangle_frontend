@@ -577,28 +577,46 @@ class _VanishingSnake extends StatelessWidget {
       for (final (r, c) in car.body!) origin + geo.cellOrigin(r, c) + half,
     ];
     final center = points.reduce((a, b) => a + b) / points.length.toDouble();
+    final busKey = 'van${car.id}';
     return Positioned.fill(
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 1),
-        duration: _ExitFxLayer.duration,
-        curve: Curves.easeOut,
-        builder: (context, v, _) => Opacity(
-          opacity: (1 - v).clamp(0, 1),
-          child: Transform(
-            alignment: Alignment.topLeft,
-            transform: Matrix4.identity()
-              ..translateByDouble(center.dx, center.dy, 0, 1)
-              ..scaleByDouble(1 + 0.25 * v, 1 + 0.25 * v, 1, 1)
-              ..translateByDouble(-center.dx, -center.dy, 0, 1),
-            child: CustomPaint(
-              painter: _SnakePainter(
-                points: points,
-                cell: geo.cellSize,
-                color: car.color,
-                glow: true,
+      child: _Bus3DClaim(
+        id: busKey,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: _ExitFxLayer.duration,
+          curve: Curves.easeOut,
+          builder: (context, v, _) {
+            // 3D: otobüs sahnede yerinde şişip yükselerek küçülür.
+            if (_Bus3D.active.value) {
+              return CustomPaint(
+                painter: _SnakePainter(
+                  points: points,
+                  cell: geo.cellSize,
+                  color: car.color,
+                  busKey: busKey,
+                  vanish: v,
+                ),
+              );
+            }
+            return Opacity(
+              opacity: (1 - v).clamp(0, 1),
+              child: Transform(
+                alignment: Alignment.topLeft,
+                transform: Matrix4.identity()
+                  ..translateByDouble(center.dx, center.dy, 0, 1)
+                  ..scaleByDouble(1 + 0.25 * v, 1 + 0.25 * v, 1, 1)
+                  ..translateByDouble(-center.dx, -center.dy, 0, 1),
+                child: CustomPaint(
+                  painter: _SnakePainter(
+                    points: points,
+                    cell: geo.cellSize,
+                    color: car.color,
+                    glow: true,
+                  ),
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );

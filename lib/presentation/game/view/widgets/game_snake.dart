@@ -331,12 +331,14 @@ class _SnakePainter extends CustomPainter {
     this.glow = false,
     this.busKey,
     this.shift = Offset.zero,
+    this.vanish = 0,
     List<Offset>? joints,
   }) : joints = joints ?? _midpoints(points);
 
   /// Verilirse şerit 3D köprüye yazılır; 3D etkinse gövde 2D çizilmez.
   final Object? busKey;
   final Offset shift;
+  final double vanish;
   final bool flat = !_Bus3D.active.value;
 
   final List<Offset> points;
@@ -412,21 +414,10 @@ class _SnakePainter extends CustomPainter {
           color,
           frozen: frozen,
           shell: shell,
+          vanish: vanish,
         ),
       );
       if (!flat) {
-        if (glow) {
-          canvas.drawPath(
-            _spine,
-            Paint()
-              ..color = Colors.white.withValues(alpha: 0.85)
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = cell * 1.05
-              ..strokeCap = StrokeCap.round
-              ..strokeJoin = StrokeJoin.round
-              ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
-          );
-        }
         return;
       }
     }
@@ -799,6 +790,7 @@ class _SnakePainter extends CustomPainter {
       old.glow != glow ||
       old.cell != cell ||
       old.shift != shift ||
+      old.vanish != vanish ||
       old.flat != flat ||
       old.spritesReady != spritesReady;
 }

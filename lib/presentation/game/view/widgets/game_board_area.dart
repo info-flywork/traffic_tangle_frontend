@@ -13,24 +13,22 @@ class GameBoardArea extends StatelessWidget {
   static const double _boardWidth = 356;
   static const double _gate = 38;
   static final _trayDecoration = BoxDecoration(
-        borderRadius: BorderRadius.circular(44),
-        border: Border.all(color: Colors.white, width: 2),
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Colors.white, Color(0xFFE9E2D6)],
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x40331F0D),
-            offset: Offset(0, 16),
-            blurRadius: 24,
-          ),
-          BoxShadow(color: Color(0xFF8C7354), offset: Offset(0, 8)),
-        ],
-      );
-
-
+    borderRadius: BorderRadius.circular(44),
+    border: Border.all(color: Colors.white, width: 2),
+    gradient: const LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Colors.white, Color(0xFFE9E2D6)],
+    ),
+    boxShadow: const [
+      BoxShadow(
+        color: Color(0x40331F0D),
+        offset: Offset(0, 16),
+        blurRadius: 24,
+      ),
+      BoxShadow(color: Color(0xFF8C7354), offset: Offset(0, 8)),
+    ],
+  );
 
   /// Kapı, tahta kenarından dışarı bu kadar kayar: dış çerçevenin (tepsi
   /// kenarı) kalınlığının ortasına oturur.
@@ -49,13 +47,24 @@ class GameBoardArea extends StatelessWidget {
     // Figma BoardFrame: BoardArea çevresinde 9 px + 2 px beyaz kenarlı,
     // beyaz→bej degrade, 44 px köşeli tepsi.
     // 3D etkinken tepsi de sahnede çizilir (perspektifle uyumlu kenarlar).
-    return ValueListenableBuilder<bool>(
-      valueListenable: _Bus3D.active,
-      builder: (context, active, child) => Container(
-        padding: EdgeInsets.all(active ? 11 : 9),
-        decoration: active ? null : _trayDecoration,
-        child: child,
-      ),
+    // 3D yüklenirken (pending) eski 2D tasarım bir an bile görünmesin.
+    return ListenableBuilder(
+      listenable: Listenable.merge([_Bus3D.active, _Bus3D.failed]),
+      builder: (context, child) {
+        final active = _Bus3D.active.value;
+        final pending = _Bus3D.hidden;
+        return Container(
+          padding: EdgeInsets.all(active || pending ? 11 : 9),
+          decoration: active || pending ? null : _trayDecoration,
+          // Offstage kapalıyken katmansız çizer (golden'lar değişmez); açıkken
+          // durum korunur, 3D sahne arka planda hazırlanır.
+          child: SizedBox(
+            width: _boardWidth + 2 * _margin,
+            height: boardHeight + _topMargin + _vMargin,
+            child: Offstage(offstage: pending, child: child),
+          ),
+        );
+      },
       child: SizedBox(
         width: _boardWidth + 2 * _margin,
         height: boardHeight + _topMargin + _vMargin,
@@ -102,6 +111,12 @@ class GameBoardArea extends StatelessWidget {
                       color: g.gate.color,
                       side: g.gate.side,
                       locked: g.isLocked,
+                    ),
+                ],
+                blocks: [
+                  for (final (r, c) in state.level.blocks)
+                    (geo.cellOrigin(r, c) & Size.square(geo.cellSize)).shift(
+                      const Offset(_inset, _inset),
                     ),
                 ],
                 cells: [
@@ -166,7 +181,12 @@ class GameBoardArea extends StatelessWidget {
                 Positioned.fromRect(
                   rect: (geo.cellOrigin(r, c) & Size.square(geo.cellSize))
                       .shift(const Offset(_inset, _inset)),
-                  child: Assets.icons.icBoardObstacle.svg(fit: BoxFit.fill),
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: _Bus3D.active,
+                    builder: (_, on, _) => on
+                        ? const SizedBox.shrink()
+                        : Assets.icons.icBoardObstacle.svg(fit: BoxFit.fill),
+                  ),
                 ),
               for (final car in snap.cars)
                 _BoardCar(

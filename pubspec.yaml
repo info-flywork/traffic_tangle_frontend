@@ -1,7 +1,7 @@
 name: traffic_tangle
 description: "Traffic Tangle"
 publish_to: 'none'
-version: 0.1.2+5
+version: 0.1.3+6
 
 environment:
   sdk: ^3.12.1
@@ -71,6 +71,7 @@ flutter:
     - assets/colors/
     - assets/icons/
     - assets/images/
+    - assets/images/3d/
     - assets/mock/
     - assets/translations/
     - assets/sounds/
