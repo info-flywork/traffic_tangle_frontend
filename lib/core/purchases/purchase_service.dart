@@ -7,6 +7,9 @@ import 'package:traffic_tangle/data/model/billing/entitlements.dart';
 
 enum PaywallOutcome { purchased, restored, cancelled, notPresented, error }
 
+/// Tek seferlik (tüketilebilir) ürün satın almanın sonucu.
+enum ProductPurchaseOutcome { purchased, cancelled, unavailable, error }
+
 /// Satın alma ve premium. Paywall RevenueCat'in (panelden tasarlanan)
 /// paywall'ıdır; satın alma sonrası premium durumu SUNUCUDAN doğrulanır (POST
 /// /billing/sync) — istemcinin "aldım" demesine güvenilmez.
@@ -26,6 +29,13 @@ abstract class PurchaseService implements SessionHook {
   Future<PaywallOutcome> showPaywallIfNeeded();
   Future<Entitlements> restore();
   Future<Entitlements> refresh();
+
+  /// Mağazadan yerelleştirilmiş fiyat etiketleri (ürün kimliği → "₺49,99").
+  /// Ulaşılamayan ürün haritada yer almaz.
+  Future<Map<String, String>> productPrices(List<String> productIds);
+
+  /// Coin paketi gibi tüketilebilir ürünü satın alır.
+  Future<ProductPurchaseOutcome> purchaseProduct(String productId);
 }
 
 /// Sunucu ucu çağrıları (backend şablonu: GET /me/entitlements, POST
@@ -85,6 +95,14 @@ class MockPurchaseService extends PurchaseService {
 
   @override
   Future<Entitlements> refresh() async => _current;
+
+  @override
+  Future<Map<String, String>> productPrices(List<String> productIds) async =>
+      const {};
+
+  @override
+  Future<ProductPurchaseOutcome> purchaseProduct(String productId) async =>
+      ProductPurchaseOutcome.purchased;
 
   @override
   Future<void> onSignedIn(String backendUserId) async {}

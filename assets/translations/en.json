@@ -286,6 +286,8 @@
     "badge_bonus": "+%20",
     "badge_best_short": "EN İYİ",
     "coming_soon": "Yakında",
+    "purchase_failed": "Satın alma tamamlanamadı. Lütfen tekrar dene.",
+    "purchase_unavailable": "Bu ürün şu anda satın alınamıyor.",
     "confirm_short_body": "{}× {} için {} altın ödenecek.",
     "confirm_buy_short": "Satın Al",
     "success_booster_qty": "{}× {} hesabına eklendi.",

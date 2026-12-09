@@ -75,7 +75,7 @@ void configureDependencies() {
       () => SectionSelectBloc(getIt(), getIt()),
     )
     ..registerFactory<SettingsBloc>(() => SettingsBloc(getIt()))
-    ..registerFactory<StoreBloc>(() => StoreBloc(getIt()))
+    ..registerFactory<StoreBloc>(() => StoreBloc(getIt(), getIt()))
     ..registerFactory<SplashBloc>(
       () => SplashBloc(getIt(), getIt(), getIt(), getIt()),
     );

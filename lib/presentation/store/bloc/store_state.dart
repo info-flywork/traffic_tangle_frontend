@@ -25,6 +25,16 @@ final class StoreBoosterAdded extends StoreResult {
   List<Object?> get props => [type];
 }
 
+/// Gerçek parayla satın alma tamamlanamadı (iptal hariç).
+final class StorePurchaseFailed extends StoreResult {
+  const StorePurchaseFailed({this.unavailable = false});
+
+  final bool unavailable;
+
+  @override
+  List<Object?> get props => [unavailable];
+}
+
 final class StoreNotEnoughCoins extends StoreResult {
   const StoreNotEnoughCoins();
 
@@ -33,9 +43,17 @@ final class StoreNotEnoughCoins extends StoreResult {
 }
 
 final class StoreState extends Equatable {
-  const StoreState({required this.progress, this.busy = false, this.result});
+  const StoreState({
+    required this.progress,
+    this.busy = false,
+    this.result,
+    this.prices = const {},
+  });
 
   final PlayerProgress progress;
+
+  /// Mağazadan gelen yerelleştirilmiş fiyatlar (ürün kimliği → etiket).
+  final Map<String, String> prices;
 
   /// Satın alma sürüyor (çift dokunuşu engeller).
   final bool busy;
@@ -46,12 +64,14 @@ final class StoreState extends Equatable {
     bool? busy,
     StoreResult? result,
     bool clearResult = false,
+    Map<String, String>? prices,
   }) => StoreState(
+    prices: prices ?? this.prices,
     progress: progress ?? this.progress,
     busy: busy ?? this.busy,
     result: clearResult ? null : result ?? this.result,
   );
 
   @override
-  List<Object?> get props => [progress, busy, result];
+  List<Object?> get props => [progress, busy, result, prices];
 }

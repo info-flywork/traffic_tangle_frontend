@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 import 'package:traffic_tangle/core/integrations/integration_config.dart';
@@ -128,5 +129,60 @@ class RevenueCatPurchaseService extends PurchaseService with EntitlementsApi {
       // ağ yok: son bilinen durum kalır
     }
     return _current;
+  }
+
+  final Map<String, StoreProduct> _products = {};
+
+  Future<void> _loadProducts(List<String> ids) async {
+    final missing = ids.where((id) => !_products.containsKey(id)).toList();
+    if (missing.isEmpty) return;
+    final list = await Purchases.getProducts(
+      missing,
+      productCategory: ProductCategory.nonSubscription,
+    );
+    for (final p in list) {
+      _products[p.identifier] = p;
+    }
+  }
+
+  @override
+  Future<Map<String, String>> productPrices(List<String> productIds) async {
+    await configure();
+    if (!_configured) return const {};
+    try {
+      await _loadProducts(productIds);
+    } on Object catch (_) {
+      return const {};
+    }
+    return {
+      for (final id in productIds)
+        if (_products[id] != null) id: _products[id]!.priceString,
+    };
+  }
+
+  @override
+  Future<ProductPurchaseOutcome> purchaseProduct(String productId) async {
+    await configure();
+    if (!_configured) return ProductPurchaseOutcome.unavailable;
+    try {
+      await _loadProducts([productId]);
+      final product = _products[productId];
+      if (product == null) return ProductPurchaseOutcome.unavailable;
+      await Purchases.purchase(PurchaseParams.storeProduct(product));
+      return ProductPurchaseOutcome.purchased;
+    } on PlatformException catch (e) {
+      final code = PurchasesErrorHelper.getErrorCode(e);
+      return switch (code) {
+        PurchasesErrorCode.purchaseCancelledError =>
+          ProductPurchaseOutcome.cancelled,
+        PurchasesErrorCode.productNotAvailableForPurchaseError ||
+        PurchasesErrorCode.purchaseNotAllowedError ||
+        PurchasesErrorCode.storeProblemError =>
+          ProductPurchaseOutcome.unavailable,
+        _ => ProductPurchaseOutcome.error,
+      };
+    } on Object catch (_) {
+      return ProductPurchaseOutcome.error;
+    }
   }
 }

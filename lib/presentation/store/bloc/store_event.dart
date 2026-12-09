@@ -47,3 +47,13 @@ final class StoreBoosterBought extends StoreEvent {
 final class StoreResultShown extends StoreEvent {
   const StoreResultShown();
 }
+
+/// Mağaza fiyatları yüklendi.
+final class StorePricesLoaded extends StoreEvent {
+  const StorePricesLoaded(this.prices);
+
+  final Map<String, String> prices;
+
+  @override
+  List<Object?> get props => [prices];
+}

@@ -47,15 +47,15 @@ abstract final class StoreCatalog {
   static const removeAdsPrice = '₺99,99';
 
   static const coinPacks = [
-    StoreProduct(id: 'coins_500', priceLabel: '₺49,99', coins: 500),
+    StoreProduct(id: 'traffic_tangle_500', priceLabel: '₺49,99', coins: 500),
     StoreProduct(
-      id: 'coins_1200',
+      id: 'traffic_tangle_1200',
       priceLabel: '₺99,99',
       coins: 1200,
       badge: StoreBadge.bonus20,
     ),
     StoreProduct(
-      id: 'coins_3000',
+      id: 'traffic_tangle_3000',
       priceLabel: '₺199,99',
       coins: 3000,
       badge: StoreBadge.bestValue,

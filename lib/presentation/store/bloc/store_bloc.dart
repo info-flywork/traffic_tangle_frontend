@@ -1,25 +1,29 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:traffic_tangle/core/purchases/purchase_service.dart';
 import 'package:traffic_tangle/data/repository/progress_repository.dart';
+import 'package:traffic_tangle/domain/store/store_catalog.dart';
 import 'package:traffic_tangle/presentation/store/bloc/store_event.dart';
 import 'package:traffic_tangle/presentation/store/bloc/store_state.dart';
 
-/// Mağaza. Gerçek ödeme henüz bağlı değil: coin paketleri ve Başlangıç
-/// Paketi içeriği doğrudan (yerelde) eklenir; mağaza ürünleri bağlanınca
-/// [_onProduct] ödeme servisini çağıracak.
+/// Mağaza. Coin paketleri RevenueCat üzerinden App Store / Google Play'den
+/// satın alınır; ödeme tamamlanınca içerik eklenir. Fiyatlar mağazadan gelir.
 class StoreBloc extends Bloc<StoreEvent, StoreState> {
-  StoreBloc(this._progress) : super(StoreState(progress: _progress.current)) {
+  StoreBloc(this._progress, this._purchases)
+    : super(StoreState(progress: _progress.current)) {
     on<StoreStarted>(_onStarted);
     on<StoreProgressChanged>(
       (e, emit) => emit(state.copyWith(progress: e.progress)),
     );
+    on<StorePricesLoaded>((e, emit) => emit(state.copyWith(prices: e.prices)));
     on<StoreProductBought>(_onProduct);
     on<StoreBoosterBought>(_onBooster);
     on<StoreResultShown>((_, emit) => emit(state.copyWith(clearResult: true)));
   }
 
   final ProgressRepository _progress;
+  final PurchaseService _purchases;
   StreamSubscription<dynamic>? _sub;
 
   void _onStarted(StoreStarted e, Emitter<StoreState> emit) {
@@ -27,6 +31,16 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
     _sub = _progress.watchProgress().listen(
       (p) => add(StoreProgressChanged(p)),
     );
+    unawaited(_loadPrices());
+  }
+
+  Future<void> _loadPrices() async {
+    final ids = [
+      StoreCatalog.starterPack.id,
+      for (final p in StoreCatalog.coinPacks) p.id,
+    ];
+    final prices = await _purchases.productPrices(ids);
+    if (!isClosed && prices.isNotEmpty) add(StorePricesLoaded(prices));
   }
 
   Future<void> _onProduct(
@@ -35,7 +49,22 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
   ) async {
     if (state.busy) return;
     emit(state.copyWith(busy: true));
-    // TODO(store): gerçek ödeme (RevenueCat ürünü) + sunucu doğrulaması.
+    final outcome = await _purchases.purchaseProduct(e.product.id);
+    if (outcome != ProductPurchaseOutcome.purchased) {
+      emit(
+        state.copyWith(
+          busy: false,
+          result: switch (outcome) {
+            ProductPurchaseOutcome.cancelled => null,
+            ProductPurchaseOutcome.unavailable => const StorePurchaseFailed(
+              unavailable: true,
+            ),
+            _ => const StorePurchaseFailed(),
+          },
+        ),
+      );
+      return;
+    }
     await _progress.grantProduct(e.product, starter: e.starter);
     emit(
       state.copyWith(

@@ -84,7 +84,7 @@ class _StoreViewState extends State<StoreView> with StoreViewMixin {
                                 null => null,
                               },
                               price: _PriceLabel(
-                                text: p.priceLabel,
+                                text: state.prices[p.id] ?? p.priceLabel,
                                 small: true,
                               ),
                               onTap: () => onBuyPack(p),

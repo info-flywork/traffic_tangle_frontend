@@ -86,7 +86,10 @@ class _StoreSuccessPopup extends StatelessWidget {
           ],
         ),
       ),
-      StoreNotEnoughCoins() => (Assets.images.imgStoreCoinsS, ''),
+      StoreNotEnoughCoins() || StorePurchaseFailed() => (
+        Assets.images.imgStoreCoinsS,
+        '',
+      ),
     };
     return AppPopupCard(
       child: _popupBody(

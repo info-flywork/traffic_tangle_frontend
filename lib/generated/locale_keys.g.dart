@@ -291,6 +291,8 @@ abstract class LocaleKeys {
   static const store_badge_bonus = 'store.badge_bonus';
   static const store_badge_best_short = 'store.badge_best_short';
   static const store_coming_soon = 'store.coming_soon';
+  static const store_purchase_failed = 'store.purchase_failed';
+  static const store_purchase_unavailable = 'store.purchase_unavailable';
   static const store_confirm_short_body = 'store.confirm_short_body';
   static const store_confirm_buy_short = 'store.confirm_buy_short';
   static const store_success_booster_qty = 'store.success_booster_qty';

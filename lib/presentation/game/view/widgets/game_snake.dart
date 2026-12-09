@@ -358,14 +358,6 @@ class _SnakePainter extends CustomPainter {
     for (var i = 0; i + 1 < p.length; i++) (p[i] + p[i + 1]) / 2,
   ];
 
-  Path get _spine {
-    final path = Path()..moveTo(points.first.dx, points.first.dy);
-    for (final p in points.skip(1)) {
-      path.lineTo(p.dx, p.dy);
-    }
-    return path;
-  }
-
   /// Figma Araç/* paleti: (koyu kenar, gövde, parlaklık).
   static (Color, Color, Color) _palette(
     CarColor color, {

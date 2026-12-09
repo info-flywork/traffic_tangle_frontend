@@ -23,6 +23,20 @@ mixin StoreViewMixin on State<StoreView> {
 
   Future<void> onResult(BuildContext context, StoreState state) async {
     final result = state.result!;
+    if (result is StorePurchaseFailed) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            (result.unavailable
+                    ? LocaleKeys.store_purchase_unavailable
+                    : LocaleKeys.store_purchase_failed)
+                .tr(),
+          ),
+        ),
+      );
+      _bloc.add(const StoreResultShown());
+      return;
+    }
     await _showPopup<void>(
       context,
       (_) => result is StoreNotEnoughCoins
