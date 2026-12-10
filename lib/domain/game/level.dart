@@ -249,6 +249,7 @@ class LevelDefinition extends Equatable {
     this.features = const {},
     this.solutionMoves = 0,
     this.blocks = const [],
+    this.holes = const [],
   });
 
   factory LevelDefinition.fromJson(Map<String, dynamic> json) =>
@@ -272,6 +273,10 @@ class LevelDefinition extends Equatable {
         solutionMoves: json['solution'] as int? ?? 0,
         blocks: [
           for (final b in json['blocks'] as List<dynamic>? ?? const [])
+            ((b as List<dynamic>)[0] as int, b[1] as int),
+        ],
+        holes: [
+          for (final b in json['holes'] as List<dynamic>? ?? const [])
             ((b as List<dynamic>)[0] as int, b[1] as int),
         ],
       );
@@ -385,6 +390,13 @@ class LevelDefinition extends Equatable {
   /// Sabit engel hücreleri (gri blok; hiçbir araç giremez).
   final List<(int, int)> blocks;
 
+  /// Tahtadan çıkarılmış kenar hücreleri: tahta şekli dikdörtgen olmaz
+  /// (girinti / köşe kesiği). Oyun mantığında duvar, görünümde çerçeve.
+  final List<(int, int)> holes;
+
+  /// Tahtaya ait (delik olmayan) hücre mi.
+  bool isCell(int r, int c) => !holes.contains((r, c));
+
   /// Dünya numarası (1–10).
   int get world => (number - 1) ~/ 20 + 1;
 
@@ -402,6 +414,7 @@ class LevelDefinition extends Equatable {
     bool clearMoveLimit = false,
     Set<LevelFeature>? features,
     int? solutionMoves,
+    List<(int, int)>? holes,
   }) => LevelDefinition(
     number: number ?? this.number,
     rows: rows,
@@ -413,6 +426,7 @@ class LevelDefinition extends Equatable {
     features: features ?? this.features,
     solutionMoves: solutionMoves ?? this.solutionMoves,
     blocks: blocks,
+    holes: holes ?? this.holes,
   );
 
   Map<String, dynamic> toJson() => {
@@ -426,6 +440,10 @@ class LevelDefinition extends Equatable {
     if (blocks.isNotEmpty)
       'blocks': [
         for (final (r, c) in blocks) [r, c],
+      ],
+    if (holes.isNotEmpty)
+      'holes': [
+        for (final (r, c) in holes) [r, c],
       ],
     'gates': [for (final g in gates) g.toJson()],
     'cars': [for (final c in cars) c.toJson()],
@@ -451,5 +469,6 @@ class LevelDefinition extends Equatable {
     features,
     solutionMoves,
     blocks,
+    holes,
   ];
 }

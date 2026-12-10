@@ -14,6 +14,16 @@ abstract final class GameConfig {
   /// Dünya başına bölüm.
   static const int levelsPerWorld = 50;
 
+  // ---------------------------------------------------------------- Can
+  /// En fazla can.
+  static const int maxLives = 5;
+
+  /// Bir canın yenilenme süresi.
+  static const Duration lifeRegen = Duration(minutes: 30);
+
+  /// Mağazada canları doldurma fiyatı (coin).
+  static const int livesRefillPrice = 300;
+
   // ---------------------------------------------------------------- Ekonomi
   /// Yeni oyuncunun başlangıç bakiyesi (coin).
   static const int startCoins = 300;

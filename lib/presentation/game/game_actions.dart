@@ -198,6 +198,24 @@ class GameActions {
 
   Future<void> markTutorialSeen() => _progress.markTutorialSeen();
 
+  /// Bölümden vazgeçildi: süre / hamle bitince ya da başlamış bölümden
+  /// çıkınca / yeniden başlayınca bir can düşer. Henüz başlamamış (giriş
+  /// ekranındaki) bölümde ve öğreticide can harcanmaz.
+  Future<void> loseLifeIfFailed(GameReady s) async {
+    if (s.isTutorial ||
+        s.phase == GamePhase.cleared ||
+        s.phase == GamePhase.resumeOffer) {
+      return;
+    }
+    final started =
+        s.phase == GamePhase.outOfTime ||
+        s.phase == GamePhase.playing ||
+        (s.isModal && s.before == GamePhase.playing);
+    if (started) await _progress.loseLife();
+  }
+
+  bool get outOfLives => _progress.lives.isEmpty;
+
   /// Süre: saatin işlediği süre (kayıttan devamda öncesi dahil) ile bu
   /// oturumun duvar saatinden büyüğü — dondurma / duraklatma kırpmaya
   /// takılmasın (sunucu üst sınırı kendisi kırpar).

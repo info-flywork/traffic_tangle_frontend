@@ -26,8 +26,22 @@ class GameSkeletonBody extends StatelessWidget {
                 const AppSkeletonBox(height: 108, radius: 24),
                 const AppSkeletonBox(height: 102, radius: 18),
                 const AppSkeletonBox(width: 230, height: 56, radius: 28),
-                const AppSkeletonBox(width: 356, height: 356, radius: 24),
-                const Spacer(),
+                // Tahta kutusu kalan alana sığar (küçük ekranda taşmasın).
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (_, c) {
+                      final side = c.biggest.shortestSide.clamp(0.0, 356.0);
+                      return Align(
+                        alignment: Alignment.topCenter,
+                        child: AppSkeletonBox(
+                          width: side,
+                          height: side,
+                          radius: 24,
+                        ),
+                      );
+                    },
+                  ),
+                ),
                 Row(
                   spacing: 8,
                   children: List.generate(

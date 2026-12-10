@@ -330,7 +330,7 @@ class TrafficBoard {
 
   void _rebuildGrid() {
     _grid.fillRange(0, _grid.length, -1);
-    for (final (r, c) in level.blocks) {
+    for (final (r, c) in [...level.blocks, ...level.holes]) {
       _grid[r * cols + c] = block;
     }
     for (var i = 0; i < carCount; i++) {

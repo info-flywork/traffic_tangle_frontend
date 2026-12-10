@@ -295,6 +295,44 @@ class _SnakeTileState extends State<_SnakeTile> with TickerProviderStateMixin {
 
 /// [trail] boyunca [length] hücrelik gövde penceresi; [s] kadar (hücre)
 /// ilerlemiş. Noktalar ilerleyen uçtan geriye; vagon araları ayrıca.
+/// Baştan kuyruğa şeridin [r] içinde kalan kısmı; dışarı taşan uç kenarda
+/// kesilir. Tamamı dışarıdaysa boş.
+List<Offset> _clipToRect(
+  List<Offset> pts,
+  Rect r, {
+  double minLength = 1,
+}) {
+  Offset cut(Offset a, Offset b) {
+    // a içeride, b dışarıda: a→b doğrusunun kenarı kestiği nokta.
+    var t = 1.0;
+    final d = b - a;
+    if (d.dx > 0) t = math.min(t, (r.right - a.dx) / d.dx);
+    if (d.dx < 0) t = math.min(t, (r.left - a.dx) / d.dx);
+    if (d.dy > 0) t = math.min(t, (r.bottom - a.dy) / d.dy);
+    if (d.dy < 0) t = math.min(t, (r.top - a.dy) / d.dy);
+    return a + d * t.clamp(0.0, 1.0);
+  }
+
+  bool inR(Offset p) =>
+      p.dx >= r.left - 0.01 &&
+      p.dx <= r.right + 0.01 &&
+      p.dy >= r.top - 0.01 &&
+      p.dy <= r.bottom + 0.01;
+  final first = pts.indexWhere(inR);
+  if (first < 0) return const [];
+  final out = <Offset>[if (first > 0) cut(pts[first], pts[first - 1])];
+  for (var i = first; i < pts.length && inR(pts[i]); i++) {
+    out.add(pts[i]);
+  }
+  // Kapıya girmekte olan kısa uç (kütük gibi görünür) gösterilmez.
+  var len = 0.0;
+  for (var i = 1; i < out.length; i++) {
+    len += (out[i] - out[i - 1]).distance;
+  }
+  if (out.length < 2 || len < minLength) return const [];
+  return out;
+}
+
 ({List<Offset> points, List<Offset> joints}) _snakeWindow(
   List<Offset> trail,
   int length,
@@ -396,8 +434,13 @@ class _SnakePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (points.isEmpty) return;
     final key = busKey;
+    if (points.isEmpty) {
+      // 3D'de son kare takılı kalmasın: boş kare otobüsü gizler.
+      if (key != null)
+        _Bus3D.put(key, _Bus3DFrame(const [], color, frozen: false));
+      return;
+    }
     if (key != null) {
       _Bus3D.put(
         key,
@@ -835,17 +878,29 @@ class _DepartingSnake extends StatelessWidget {
     final length = body.length;
     final total = steps(route, length);
     final busKey = 'dep${departure.serial}';
+    // Burun (yarım hücre) kenarı aşmasın diye biraz içeriden kırpılır.
+    final inside = (origin & geo.size).deflate(geo.cellSize * 0.1);
     return Positioned.fill(
       child: _Bus3DClaim(
         id: busKey,
         child: TweenAnimationBuilder<double>(
           tween: Tween(begin: 0, end: total.toDouble()),
           duration: durationOf(route, length),
-          curve: Curves.easeInSine,
+          // Süpürge gibi: yavaş başlar, kapıya yaklaştıkça hızla çekilir.
+          curve: Curves.easeInQuad,
           builder: (context, s, _) {
             final w = _snakeWindow(trail, length, s);
-            final points = w.points;
-            final joints = w.joints;
+            // 3D otobüs tahta kırpmasına girmez: kapıdan geçen kısmı burada
+            // kesilir, otobüs kapıya girerek kaybolur.
+            final points = _clipToRect(
+              w.points,
+              inside,
+              minLength: geo.cellSize * 0.9,
+            );
+            final joints = [
+              for (final j in w.joints)
+                if (inside.contains(j)) j,
+            ];
             return CustomPaint(
               painter: _SnakePainter(
                 points: points,

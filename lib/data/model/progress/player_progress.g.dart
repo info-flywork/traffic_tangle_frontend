@@ -30,6 +30,8 @@ PlayerProgress _$PlayerProgressFromJson(Map<String, dynamic> json) =>
               ?.map((e) => e as String)
               .toList() ??
           const [],
+      lives: (json['lives'] as num?)?.toInt() ?? 5,
+      livesUpdatedAtMs: (json['lives_updated_at_ms'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$PlayerProgressToJson(PlayerProgress instance) =>
@@ -47,4 +49,6 @@ Map<String, dynamic> _$PlayerProgressToJson(PlayerProgress instance) =>
       'tutorial_seen': instance.tutorialSeen,
       'finale_shown': instance.finaleShown,
       'renewed_building_ids': instance.renewedBuildingIds,
+      'lives': instance.lives,
+      'lives_updated_at_ms': instance.livesUpdatedAtMs,
     };

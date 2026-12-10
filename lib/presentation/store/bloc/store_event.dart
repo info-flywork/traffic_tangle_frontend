@@ -57,3 +57,8 @@ final class StorePricesLoaded extends StoreEvent {
   @override
   List<Object?> get props => [prices];
 }
+
+/// Coin ile canları doldur.
+final class StoreLivesBought extends StoreEvent {
+  const StoreLivesBought();
+}

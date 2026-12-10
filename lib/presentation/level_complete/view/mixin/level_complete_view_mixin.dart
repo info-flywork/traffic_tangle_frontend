@@ -31,9 +31,14 @@ mixin LevelCompleteViewMixin on State<LevelCompleteView> {
     if (state is LevelCompleteReady && state.exit != null) {
       switch (state.exit!) {
         case LevelCompleteExit.nextLevel:
-          context.go(
-            RoutePaths.game.path,
-            extra: GameArgs.play(state.result.levelNumber + 1),
+          unawaited(
+            LivesGate.play(
+              context,
+              () => context.go(
+                RoutePaths.game.path,
+                extra: GameArgs.play(state.result.levelNumber + 1),
+              ),
+            ),
           );
         case LevelCompleteExit.replayLevels:
           context.go(RoutePaths.sectionSelect.path);

@@ -11,6 +11,11 @@ mixin StoreViewMixin on State<StoreView> {
   void onBuyPack(StoreProduct product) =>
       _bloc.add(StoreProductBought(product));
 
+  void onBuyLives() {
+    _missing = GameConfig.livesRefillPrice - _bloc.state.progress.coins;
+    _bloc.add(const StoreLivesBought());
+  }
+
   /// Güçlendirici: önce onay, onaylanırsa satın alma.
   Future<void> onBoosterTap(StoreBooster booster) async {
     _missing = booster.price - _bloc.state.progress.coins;
@@ -23,6 +28,20 @@ mixin StoreViewMixin on State<StoreView> {
 
   Future<void> onResult(BuildContext context, StoreState state) async {
     final result = state.result!;
+    if (result is StoreLivesFull || result is StoreLivesAdded) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            (result is StoreLivesFull
+                    ? LocaleKeys.lives_store_full
+                    : LocaleKeys.lives_full)
+                .tr(),
+          ),
+        ),
+      );
+      _bloc.add(const StoreResultShown());
+      return;
+    }
     if (result is StorePurchaseFailed) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

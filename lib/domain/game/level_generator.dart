@@ -146,8 +146,15 @@ class LevelGenerator {
       return _finish(handmade, solver.solve(_board(handmade))!);
     }
     var spec = LevelSpec.of(level);
+    // Önce şekilli tahta (birkaç şekil denenir), olmazsa düz tahta.
+    if (level >= firstShapedLevel) {
+      for (var v = 0; v < 16; v++) {
+        final found = _search(level, spec, v);
+        if (found != null) return _finish(found.$1, found.$2);
+      }
+    }
     while (true) {
-      final found = _search(level, spec);
+      final found = _search(level, spec, -1);
       if (found != null) return _finish(found.$1, found.$2);
       // Bu ölçülerle çözülebilir düzen çıkmadı: önce buz, sonra kilit, sonra
       // araç sayısı bir azaltılır (çözümsüz bölüm hiç yayımlanmaz).
@@ -171,13 +178,13 @@ class LevelGenerator {
     }
   }
 
-  (LevelDefinition, Solution)? _search(int level, LevelSpec spec) {
+  (LevelDefinition, Solution)? _search(int level, LevelSpec spec, int variant) {
     LevelDefinition? best;
     Solution? bestSolution;
     var bestScore = 1 << 30;
     for (var attempt = 0; attempt < GameConfig.generatorAttempts; attempt++) {
       final rng = SeededRandom(GameConfig.seedFor(level) + attempt * 104729);
-      final candidate = _attempt(level, spec, rng);
+      final candidate = _attempt(level, spec, rng, variant);
       if (candidate == null) continue;
       final solution = solver.solve(_board(candidate));
       if (solution == null) continue;
@@ -244,11 +251,100 @@ class LevelGenerator {
       features: features,
       solutionMoves: solution.moves,
       blocks: level.blocks,
+      holes: level.holes,
     );
   }
 
-  LevelDefinition? _attempt(int number, LevelSpec spec, SeededRandom rng) {
-    final size = spec.size;
+  /// Öğretici bölümler düz (kare) tahtada.
+  static const int firstShapedLevel = 1;
+
+  /// Bölümün tahta şekli: kenarlardan girinti ve köşe kesikleri (delik
+  /// hücreler). Bölüm numarasından türetilir; denemeler arasında sabit.
+  /// Tahta bir hücre büyütülür, kesilen alan aşağı yukarı geri gelir.
+  static Set<(int, int)> shapeFor(int number, int size, [int variant = 0]) {
+    final rng = SeededRandom(number * 7919 + 13 + variant * 104723);
+    final holes = <(int, int)>{};
+    final target = 2 * size - 1;
+    final sides = [...GateSide.values];
+    rng.shuffle(sides);
+    var tries = 0;
+    while (holes.length < target && tries++ < 12) {
+      final kind = rng.nextInt(3);
+      if (kind == 0) {
+        // Köşe kesiği: 1×2, 2×1 ya da 2×2.
+        final cr = rng.nextInt(2) == 0 ? 0 : size - 1;
+        final cc = rng.nextInt(2) == 0 ? 0 : size - 1;
+        final h = 1 + rng.nextInt(2), w = 1 + rng.nextInt(2);
+        if (h * w == 1) continue;
+        for (var i = 0; i < h; i++) {
+          for (var j = 0; j < w; j++) {
+            holes.add((cr == 0 ? i : size - 1 - i, cc == 0 ? j : size - 1 - j));
+          }
+        }
+      } else {
+        // Kenar girintisi: 1–2 derin, kenarın bir parçası boyunca.
+        final side = sides[tries % sides.length];
+        final depth = rng.nextInt(3) == 0 ? 2 : 1;
+        final len = 2 + rng.nextInt(math.max(1, size - 4));
+        final a = rng.nextInt(math.max(1, size - len + 1));
+        for (var i = a; i < a + len && i < size; i++) {
+          for (var d = 0; d < depth; d++) {
+            holes.add(switch (side) {
+              GateSide.top => (d, i),
+              GateSide.bottom => (size - 1 - d, i),
+              GateSide.left => (i, d),
+              GateSide.right => (i, size - 1 - d),
+            });
+          }
+        }
+      }
+    }
+    // Dar cep kalmasın: en çok bir komşusu olan hücre de delik olur.
+    var changed = true;
+    while (changed) {
+      changed = false;
+      for (var r = 0; r < size; r++) {
+        for (var c = 0; c < size; c++) {
+          if (holes.contains((r, c))) continue;
+          var n = 0;
+          for (final (dr, dc) in const [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
+            final rr = r + dr, cc = c + dc;
+            if (rr >= 0 &&
+                rr < size &&
+                cc >= 0 &&
+                cc < size &&
+                !holes.contains((rr, cc))) {
+              n++;
+            }
+          }
+          if (n <= 1) {
+            holes.add((r, c));
+            changed = true;
+          }
+        }
+      }
+    }
+    return holes;
+  }
+
+  /// [variant] < 0: düz tahta; aksi hâlde o numaralı şekil.
+  LevelDefinition? _attempt(
+    int number,
+    LevelSpec spec,
+    SeededRandom rng,
+    int variant,
+  ) {
+    final shaped = variant >= 0;
+    final size = shaped ? math.min(spec.size + 1, 9) : spec.size;
+    final holes = shaped
+        ? shapeFor(number, size, variant)
+        : const <(int, int)>{};
+    bool edgeOk(GateSide side, int index) => !holes.contains(switch (side) {
+      GateSide.top => (0, index),
+      GateSide.bottom => (size - 1, index),
+      GateSide.left => (index, 0),
+      GateSide.right => (index, size - 1),
+    });
     final straight = spec.cars - spec.snakes;
     final colors = switch (spec.cars) {
       <= 2 => [CarColor.red, CarColor.blue],
@@ -266,6 +362,7 @@ class LevelGenerator {
           final side = rng.pick(GateSide.values);
           // Köşe hücrelerine kapı konmaz: çıkışlar kenarın orta kısmında.
           final index = 1 + rng.nextInt(size - 2);
+          if (!edgeOk(side, index)) continue;
           if (!used.add('${side.name}$index')) continue;
           gates.add(
             Gate(id: gates.length, side: side, index: index, color: color),
@@ -294,12 +391,16 @@ class LevelGenerator {
 
     // Yerleştirme.
     final grid = List.generate(size, (_) => List.filled(size, false));
+    for (final (r, c) in holes) {
+      grid[r][c] = true;
+    }
 
     // Gri engeller: kenar dışındaki boş hücrelere (kapı ağızlarını kapatmaz).
     final blocks = <(int, int)>[];
     final inner = [
       for (var r = 1; r < size - 1; r++)
-        for (var c = 1; c < size - 1; c++) (r, c),
+        for (var c = 1; c < size - 1; c++)
+          if (!holes.contains((r, c))) (r, c),
     ];
     rng.shuffle(inner);
     for (final cell in inner.take(spec.blocks)) {
@@ -404,6 +505,7 @@ class LevelGenerator {
       ],
       timeLimitSeconds: GameConfig.timeMinSeconds,
       blocks: blocks,
+      holes: holes.toList(),
     );
   }
 
@@ -554,28 +656,42 @@ class LevelGenerator {
 abstract final class HandmadeLevels {
   /// B01 — öğretici (3 yılan tren): önce kırmızı sağa çıkar, sonra mavi
   /// açılan yerden yukarı, en son sarı mavinin boşalttığı yoldan sağa.
-  static final LevelDefinition b01 = LevelDefinition.parse(
-    number: 1,
-    // Figma 11 Öğretici (yeni yılan): 7×7, üç yılan; öğretici sırası
-    // listedeki sırayla (en küçük kimlik önce): mavi yolu açar, kırmızı
-    // yukarı çıkar, sarı dönemeçlerde kıvrılıp aşağı iner.
-    board: const [
-      '.......',
-      '.......',
-      '.......',
-      '.......',
-      '.......',
-      '.......',
-      '.......',
-    ],
-    gates: const ['B@right:2', 'R@top:1', 'Y@bottom:3'],
-    features: const {LevelFeature.tutorial},
-    snakes: const [
-      (CarColor.blue, [(2, 3), (2, 2), (2, 1)]),
-      (CarColor.red, [(3, 1), (4, 1), (5, 1)]),
-      (CarColor.yellow, [(4, 3), (3, 3), (3, 4), (3, 5), (4, 5)]),
-    ],
-  );
+  static final LevelDefinition b01 =
+      LevelDefinition.parse(
+        number: 1,
+        // Figma 11 Öğretici (yeni yılan): 7×7, üç yılan; öğretici sırası
+        // listedeki sırayla (en küçük kimlik önce): mavi yolu açar, kırmızı
+        // yukarı çıkar, sarı dönemeçlerde kıvrılıp aşağı iner.
+        board: const [
+          '.......',
+          '.......',
+          '.......',
+          '.......',
+          '.......',
+          '.......',
+          '.......',
+        ],
+        gates: const ['B@right:2', 'R@top:1', 'Y@bottom:3'],
+        features: const {LevelFeature.tutorial},
+        snakes: const [
+          (CarColor.blue, [(2, 3), (2, 2), (2, 1)]),
+          (CarColor.red, [(3, 1), (4, 1), (5, 1)]),
+          (CarColor.yellow, [(4, 3), (3, 3), (3, 4), (3, 5), (4, 5)]),
+        ],
+      ).copyWith(
+        // Şekilli tahta: köşe kesikleri (kapılara ve araçlara değmez).
+        holes: const [
+          (0, 0),
+          (0, 5),
+          (0, 6),
+          (1, 6),
+          (5, 0),
+          (6, 0),
+          (6, 5),
+          (6, 6),
+          (5, 6),
+        ],
+      );
 
   /// Düz araçlı eski öğretici tahta (motor testleri için örnek).
   static final LevelDefinition straightDemo = LevelDefinition.parse(

@@ -1130,6 +1130,10 @@ class $AssetsImagesGen {
   AssetGenImage get imgHandpointer =>
       const AssetGenImage('assets/images/img_handpointer.png');
 
+  /// File path: assets/images/img_heart.png
+  AssetGenImage get imgHeart =>
+      const AssetGenImage('assets/images/img_heart.png');
+
   /// File path: assets/images/img_pop_exit.png
   AssetGenImage get imgPopExit =>
       const AssetGenImage('assets/images/img_pop_exit.png');
@@ -1230,6 +1234,7 @@ class $AssetsImagesGen {
     imgCoin2,
     imgColorBox,
     imgHandpointer,
+    imgHeart,
     imgPopExit,
     imgPopPause,
     imgPopStar,

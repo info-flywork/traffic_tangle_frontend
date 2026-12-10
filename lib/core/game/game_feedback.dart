@@ -5,7 +5,9 @@ import 'package:traffic_tangle/domain/game/game_events.dart';
 /// Motor olaylarını ses + titreşime çevirir. Oyun BLoC'u her hamlenin /
 /// saatin olaylarını buraya verir (view'da getIt yok — AR-08).
 class GameFeedback {
-  const GameFeedback(this.sound, this.haptics);
+  GameFeedback(this.sound, this.haptics);
+
+  static DateTime _lastSlide = DateTime(2000);
 
   final SoundManager sound;
   final HapticManager haptics;
@@ -14,8 +16,12 @@ class GameFeedback {
     for (final event in events) {
       switch (event) {
         case CarMoved():
-          sound.play(GameSound.carSlide, volume: 0.5);
-          haptics.light();
+          // Kayma sesi yok; yalnız hafif titreşim (her karede değil).
+          final now = DateTime.now();
+          if (now.difference(_lastSlide) > const Duration(milliseconds: 220)) {
+            _lastSlide = now;
+            haptics.light();
+          }
         case CarExited(:final kind):
           sound.play(switch (kind) {
             ExitKind.gate => GameSound.carExit,

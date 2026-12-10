@@ -25,13 +25,16 @@ class _ReadyColumn extends StatelessWidget {
                 ? () => bloc.add(const GameResetTapped())
                 : null,
           ),
-          SizedBox(height: s.isTutorial ? 12 : 20),
-          SizedBox(
-            // Öğretici kartı iki satır açıklama taşır.
-            height: s.isTutorial ? 92 : 64,
-            child: Center(child: _Instruction(state: s)),
-          ),
-          SizedBox(height: s.isTutorial ? 12 : 20),
+          // Uyarı / kural balonları gösterilmez; yalnız öğretici kartı.
+          if (s.isTutorial) ...[
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 92,
+              child: Center(child: _Instruction(state: s)),
+            ),
+            const SizedBox(height: 12),
+          ] else
+            const SizedBox(height: 20),
           Expanded(
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -64,50 +67,6 @@ class _Instruction extends StatelessWidget {
 
   final GameReady state;
 
-  static (String, bool) _textFor(GameReady s) {
-    final features = s.level.features;
-    if (features.contains(LevelFeature.frozenCars)) {
-      return (LocaleKeys.game_frozen_body.tr(), true);
-    }
-    // Kilitli kapı: "Yeşil kapı, 2 mavi araç çıkınca açılır." (Figma A)
-    final locked = s.level.gates.where((g) => g.lock != null).firstOrNull;
-    if (locked != null) {
-      final lock = locked.lock!;
-      return (
-        LocaleKeys.game_locked_message.tr(
-          args: [
-            _cap(_colorWord(locked.color)),
-            '${lock.count}',
-            _colorWord(lock.color),
-          ],
-        ),
-        true,
-      );
-    }
-    if (features.contains(LevelFeature.twoColor)) {
-      return (LocaleKeys.game_two_color_body.tr(), true);
-    }
-    if (features.contains(LevelFeature.blocks)) {
-      return (LocaleKeys.game_blocks_body.tr(), true);
-    }
-    if (features.contains(LevelFeature.bigBoard)) {
-      return (
-        LocaleKeys.game_big_board_body.tr(
-          args: [
-            '${s.level.rows}',
-            '${s.level.rows}',
-            '${s.snapshot.cars.length}',
-          ],
-        ),
-        true,
-      );
-    }
-    if (features.contains(LevelFeature.newLayout)) {
-      return (LocaleKeys.game_new_layout_body.tr(), true);
-    }
-    return (LocaleKeys.game_intro_body.tr(), false);
-  }
-
   @override
   Widget build(BuildContext context) {
     // Bildirimler (ipucu, yanlış kapı, çubuk…) balonun içinde gösterilir;
@@ -119,11 +78,13 @@ class _Instruction extends StatelessWidget {
         child: _TutorialCard(key: ValueKey(step), step: step),
       );
     }
+    // Bölüm kuralı balonu gösterilmez; yalnız anlık bildirimler (ipucu,
+    // yanlış kapı…) çıkar.
     final band = state.isModal ? null : _bandFor(state);
-    final (rule, ruleNew) = _textFor(state);
-    final error = band?.error ?? false;
-    final text = band == null ? rule : [band.title, ?band.body].join('\n');
-    final isNew = band == null && ruleNew;
+    if (band == null) return const SizedBox.shrink();
+    final error = band.error;
+    final text = [band.title, ?band.body].join('\n');
+    const isNew = false;
     return AnimatedSwitcher(
       duration: AppMotion.fast,
       child: KeyedSubtree(

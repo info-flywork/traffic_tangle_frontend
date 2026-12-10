@@ -247,6 +247,18 @@
     "back_to_city_cta": "Bölümlere dön",
     "replay_levels_cta": "Bölümleri tekrar oyna"
   },
+  "lives": {
+    "full": "Dolu",
+    "empty_title": "Canın kalmadı",
+    "next_in": "Sonraki can: {}",
+    "refill": "Canları doldur",
+    "go_store": "Mağazaya git",
+    "not_enough_coins": "Yeterli altının yok.",
+    "store_title": "CANLAR",
+    "store_label": "5 Can",
+    "store_full": "Canların zaten dolu.",
+    "lost": "Bir can kaybettin"
+  },
   "store": {
     "title": "Mağaza",
     "back_label": "Geri",

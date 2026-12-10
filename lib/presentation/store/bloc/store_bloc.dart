@@ -19,6 +19,7 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
     on<StorePricesLoaded>((e, emit) => emit(state.copyWith(prices: e.prices)));
     on<StoreProductBought>(_onProduct);
     on<StoreBoosterBought>(_onBooster);
+    on<StoreLivesBought>(_onLives);
     on<StoreResultShown>((_, emit) => emit(state.copyWith(clearResult: true)));
   }
 
@@ -93,6 +94,22 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
         result: ok
             ? StoreBoosterAdded(e.booster.type)
             : const StoreNotEnoughCoins(),
+      ),
+    );
+  }
+
+  Future<void> _onLives(StoreLivesBought e, Emitter<StoreState> emit) async {
+    if (state.busy) return;
+    if (_progress.lives.isFull) {
+      return emit(state.copyWith(result: const StoreLivesFull()));
+    }
+    emit(state.copyWith(busy: true));
+    final ok = await _progress.buyLivesRefill();
+    emit(
+      state.copyWith(
+        busy: false,
+        progress: _progress.current,
+        result: ok ? const StoreLivesAdded() : const StoreNotEnoughCoins(),
       ),
     );
   }

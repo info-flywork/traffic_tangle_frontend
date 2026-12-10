@@ -116,6 +116,7 @@ class _Bus3DLayer extends StatefulWidget {
     required this.cells,
     required this.gates,
     this.blocks = const [],
+    this.holes = const [],
     super.key,
   });
 
@@ -140,6 +141,9 @@ class _Bus3DLayer extends StatefulWidget {
   /// Engel hücreleri (çerçeve koordinatları): 3D trafik konisi.
   final List<Rect> blocks;
 
+  /// Tahtadan çıkarılmış kenar hücreleri: beyaz kenarla doldurulur.
+  final List<Rect> holes;
+
   @override
   State<_Bus3DLayer> createState() => _Bus3DLayerState();
 }
@@ -151,8 +155,8 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
   final Map<Object, _BusRig> _rigs = {};
   bool _ready = false;
 
-  static const double _hh = 0.28; // gövde yarı yüksekliği
-  static const double _width = 0.8; // gövde genişliği (hücre)
+  static const double _hh = 0.32; // gövde yarı yüksekliği
+  static const double _width = 0.88; // gövde genişliği (hücre)
   static const double _tilt = 20 * math.pi / 180;
   static const double _fov = 22 * math.pi / 180;
 
@@ -304,6 +308,13 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
 
   // --- koordinatlar ---------------------------------------------------
 
+  /// 2D kapı karesinin dışa kaymasından 3D'de geri alınan pay. Şekilli
+  /// tahtada kapı, duvar ekseninin (hücre sınırı + kenar + tepsi/2) üstüne
+  /// oturur.
+  double get _gateBack => widget.holes.isNotEmpty
+      ? GameBoardArea._gateOut - _Bus3DLayer.tray / 2
+      : GameBoardArea._gateOut - 4;
+
   vm.Vector3 _world(Offset p, [double y = 0]) => vm.Vector3(
     // Bu kamerada sahnenin +x'i ekranın soluna düşer: ayna çevrilir.
     (widget.width / 2 - p.dx) / widget.cell,
@@ -339,9 +350,9 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
         )
         ..add(
           fs.Node(
-            localTransform: vm.Matrix4.translation(c + vm.Vector3(0, -0.004, 0))
-              ..scaleByVector3(vm.Vector3(w * 0.9, 0.006, h * 0.9)),
-            mesh: fs.Mesh(_cube, top),
+            // Yuvarlak köşeli, hafif kabarık karo.
+            localTransform: vm.Matrix4.translation(c + vm.Vector3(0, -0.01, 0)),
+            mesh: fs.Mesh(_roundBox(w * 0.88, 0.05, h * 0.88, 0.12), top),
           ),
         );
     }
@@ -447,6 +458,7 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
         mesh: fs.Mesh(_cube, m),
       ),
     );
+    if (widget.holes.isNotEmpty) return _addShapedWell(t, top, bottom);
     _addTray(w, h);
     box(vm.Vector3(0, bottom - 0.02, 0), vm.Vector3(w - t, 0.04, h - t), floor);
     const hy = top - bottom;
@@ -465,6 +477,258 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
             mesh: fs.Mesh(_cyl, rim),
           ),
         );
+      }
+    }
+  }
+
+  /// Dikdörtgen olmayan tahta: kuyu tabanı, beyaz kenar ve tepsi hücrelerin
+  /// şeklini izler (girinti yerinde arka plan görünür).
+  void _addShapedWell(double t, double top, double bottom) {
+    final floor = _mat(const Color(0xFF2E3270), roughness: 0.85);
+    final trayTop = _mat(const Color(0xFFF4F0E8), roughness: 0.5);
+    final trayBase = _mat(const Color(0xFF8C7354), roughness: 0.8);
+    final cell = widget.cell;
+    final cells = widget.cells;
+    if (cells.isEmpty) return;
+    final pitch = cells.length > 1
+        ? cells
+              .map((r) => (r.left - cells.first.left).abs())
+              .where((d) => d > 1)
+              .fold<double>(double.infinity, math.min)
+        : cell;
+    final gap = pitch.isFinite ? pitch - cells.first.width : 4.0;
+    (int, int) key(Offset c) =>
+        ((c.dx / pitch).round(), (c.dy / pitch).round());
+    final set = {for (final r in cells) key(r.center)};
+    // Kuyu kenarının hücre dışına taşma payı (dikdörtgen tahtadaki gibi).
+    final e = GameBoardArea._inset - gap / 2;
+    final trayE = e + _Bus3DLayer.tray;
+    void box(Rect r, double y0, double y1, fs.Material m) {
+      final c = _world(r.center);
+      _scene.add(
+        fs.Node(
+          localTransform:
+              vm.Matrix4.translation(vm.Vector3(c.x, (y0 + y1) / 2, c.z))
+                ..scaleByVector3(
+                  vm.Vector3(r.width / cell, y1 - y0, r.height / cell),
+                ),
+          mesh: fs.Mesh(_cube, m),
+        ),
+      );
+    }
+
+    for (final r in cells) {
+      final (i, j) = key(r.center);
+      final l = !set.contains((i - 1, j));
+      final rt = !set.contains((i + 1, j));
+      final tp = !set.contains((i, j - 1));
+      final bt = !set.contains((i, j + 1));
+      Rect grow(double d) => Rect.fromLTRB(
+        r.left - gap / 2 - (l ? d : 0),
+        r.top - gap / 2 - (tp ? d : 0),
+        r.right + gap / 2 + (rt ? d : 0),
+        r.bottom + gap / 2 + (bt ? d : 0),
+      );
+      final f = grow(e);
+      box(f, -0.45, -0.17, trayTop);
+      box(f, bottom - 0.04, bottom, floor);
+    }
+    _addRoundWall(
+      set: set,
+      pitch: pitch,
+      origin: cells.first.center - Offset(0, 0),
+      originKey: key(cells.first.center),
+      inner: e,
+      outer: trayE,
+      top: trayTop,
+      base: trayBase,
+    );
+  }
+
+  /// Şekilli tahtanın beyaz duvarı: hücre bölgesinin dış çizgisi boyunca tek
+  /// parça, üstü yuvarlak, köşeleri kavisli süpürme. Kapı önlerinde duvar
+  /// açılır ve yuvarlak uçla biter.
+  void _addRoundWall({
+    required Set<(int, int)> set,
+    required double pitch,
+    required Offset origin,
+    required (int, int) originKey,
+    required double inner,
+    required double outer,
+    required fs.Material top,
+    required fs.Material base,
+  }) {
+    // Izgara köşesi (i, j) → ekran pikseli (hücre sınırları).
+    final (oi, oj) = originKey;
+    Offset gp(int i, int j) => Offset(
+      origin.dx + (i - oi - 0.5) * pitch,
+      origin.dy + (j - oj - 0.5) * pitch,
+    );
+    // Sınır kenarları (saat yönünde, bölge sağda kalacak şekilde değil —
+    // yalnız zincirleme için yönlü): her hücrenin dolu olmayan yanı.
+    final next = <(int, int), (int, int)>{};
+    for (final (i, j) in set) {
+      if (!set.contains((i, j - 1))) next[(i, j)] = (i + 1, j);
+      if (!set.contains((i + 1, j))) next[(i + 1, j)] = (i + 1, j + 1);
+      if (!set.contains((i, j + 1))) next[(i + 1, j + 1)] = (i, j + 1);
+      if (!set.contains((i - 1, j))) next[(i, j + 1)] = (i, j);
+    }
+    final halfPx = (outer - inner) / 2;
+    final mid = inner + halfPx; // duvar ekseninin hücre sınırından uzaklığı
+    final seen = <(int, int)>{};
+    for (final startKey in next.keys.toList()) {
+      if (seen.contains(startKey)) continue;
+      // Döngüdeki köşe noktaları (yalnız yön değişen köşeler).
+      final pts = <(int, int)>[];
+      var cur = startKey;
+      while (!seen.contains(cur)) {
+        seen.add(cur);
+        pts.add(cur);
+        final n = next[cur];
+        if (n == null) break;
+        cur = n;
+      }
+      final corners = <Offset>[];
+      for (var k = 0; k < pts.length; k++) {
+        final a = pts[(k - 1 + pts.length) % pts.length];
+        final b = pts[k];
+        final c = pts[(k + 1) % pts.length];
+        final d1 = (b.$1 - a.$1, b.$2 - a.$2);
+        final d2 = (c.$1 - b.$1, c.$2 - b.$2);
+        if (d1 == d2) continue;
+        // Dışa normal: ilerleme yönünün solu (bölge sağda).
+        Offset nrm((int, int) d) => Offset(d.$2.toDouble(), -d.$1.toDouble());
+        corners.add(gp(b.$1, b.$2) + (nrm(d1) + nrm(d2)) * mid);
+      }
+      if (corners.length < 4) continue;
+      // Köşeleri kavisle: yoğun nokta dizisi.
+      final dense = <Offset>[];
+      final rad = halfPx * 0.45;
+      for (var k = 0; k < corners.length; k++) {
+        final a = corners[(k - 1 + corners.length) % corners.length];
+        final b = corners[k];
+        final c = corners[(k + 1) % corners.length];
+        final din = b - a;
+        final dout = c - b;
+        final rr = math.min(
+          rad,
+          math.min(din.distance, dout.distance) / 2 - 0.5,
+        );
+        final u1 = din / din.distance;
+        final u2 = dout / dout.distance;
+        final p0 = b - u1 * rr;
+        final p1 = b + u2 * rr;
+        const steps = 6;
+        for (var q = 0; q <= steps; q++) {
+          final t = q / steps;
+          // İkinci derece Bezier: köşeye teğet yumuşak kavis.
+          final m1 = Offset.lerp(p0, b, t)!;
+          final m2 = Offset.lerp(b, p1, t)!;
+          dense.add(Offset.lerp(m1, m2, t)!);
+        }
+        // Kenar boyunca ara noktalar (kapı kesimi için).
+        final p2 =
+            c -
+            u2 *
+                math.min(
+                  rad,
+                  math.min(
+                            dout.distance,
+                            (corners[(k + 2) % corners.length] - c).distance,
+                          ) /
+                          2 -
+                      0.5,
+                );
+        final len = (p2 - p1).distance;
+        final segs = math.max(1, (len / (pitch / 3)).ceil());
+        for (var q = 1; q < segs; q++) {
+          dense.add(Offset.lerp(p1, p2, q / segs)!);
+        }
+      }
+      // Kapı önlerinde duvar açılır.
+      bool atGate(Offset p) => widget.gates.any((g) {
+        final out = switch (g.side) {
+          GateSide.left => const Offset(-1, 0),
+          GateSide.right => const Offset(1, 0),
+          GateSide.top => const Offset(0, -1),
+          GateSide.bottom => const Offset(0, 1),
+        };
+        final r = Rect.fromCenter(
+          center: g.rect.center - out * _gateBack,
+          width: g.side.axis == CarAxis.horizontal
+              ? _Bus3DLayer.tray
+              : g.rect.width,
+          height: g.side.axis == CarAxis.horizontal
+              ? g.rect.height
+              : _Bus3DLayer.tray,
+        );
+        return r.contains(p);
+      });
+      final flags = [for (final p in dense) atGate(p)];
+      // Kapı kenarı: iki nokta arasında sınırı ikiye bölerek bul (duvar
+      // kapıya tam bitişik, boşluksuz biter).
+      Offset edge(Offset inside, Offset outside) {
+        var a = inside, b = outside;
+        for (var k = 0; k < 14; k++) {
+          final m = Offset.lerp(a, b, 0.5)!;
+          if (atGate(m)) {
+            b = m;
+          } else {
+            a = m;
+          }
+        }
+        return a;
+      }
+
+      final runs = <List<Offset>>[];
+      if (!flags.contains(true)) {
+        // Kapalı döngü: dikiş yerinde üst üste bin, uçlar düz kalsın.
+        runs.add([...dense, dense[0], dense[1]]);
+      } else {
+        final n = dense.length;
+        final s0 = flags.indexOf(true);
+        var run = <Offset>[];
+        for (var q = 1; q <= n; q++) {
+          final idx = (s0 + q) % n;
+          final prev = (idx - 1 + n) % n;
+          if (flags[idx]) {
+            if (!flags[prev] && run.isNotEmpty) {
+              run.add(edge(dense[prev], dense[idx]));
+            }
+            if (run.length > 1) runs.add(run);
+            run = <Offset>[];
+          } else {
+            if (flags[prev]) run.add(edge(dense[idx], dense[prev]));
+            run.add(dense[idx]);
+          }
+        }
+        if (run.length > 1) runs.add(run);
+      }
+      final hw = halfPx / widget.cell;
+      final closed = !flags.contains(true);
+      for (final run in runs) {
+        final path = [for (final p in run) _world(p)];
+        for (final (y0, y1, m, rT) in [
+          (-0.45, 0.14, top, hw * 0.35),
+          (-0.75, -0.45, base, 0.0),
+        ]) {
+          _scene.add(
+            fs.Node(
+              mesh: fs.Mesh(
+                _sweep(
+                  path,
+                  halfW: hw,
+                  y0: y0,
+                  y1: y1,
+                  rTop: rT,
+                  rBottom: 0.001,
+                  capR: 0.001,
+                ),
+                m,
+              ),
+            ),
+          );
+        }
       }
     }
   }
@@ -542,16 +806,22 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
         GateSide.bottom => const Offset(0, 1),
       };
       // 3D'de kapı beyaz kenarın üstüne oturur (2D'deki dış kaymayı geri al).
-      final c = _world(g.rect.center - out * (GameBoardArea._gateOut - 4));
-      final w = g.rect.width / widget.cell;
-      final h = g.rect.height / widget.cell;
+      final c = _world(g.rect.center - out * _gateBack);
+      // Şekilli tahtada kapı duvarla aynı kalınlıkta ve aynı hizada.
+      final shaped = widget.holes.isNotEmpty;
+      final across = g.side.axis == CarAxis.horizontal;
+      final w =
+          (shaped && across ? _Bus3DLayer.tray : g.rect.width) / widget.cell;
+      final h =
+          (shaped && !across ? _Bus3DLayer.tray : g.rect.height) / widget.cell;
       final body = _carMat(g.color, frozen: false);
       add(
         fs.Node(
+          // Yuvarlak kenarlı kapı bloğu.
           localTransform: vm.Matrix4.translation(
             vm.Vector3(c.x, (top + bottom) / 2, c.z),
-          )..scaleByVector3(vm.Vector3(w, top - bottom, h)),
-          mesh: fs.Mesh(_cube, body),
+          ),
+          mesh: fs.Mesh(_roundBox(w, top - bottom, h, 0.1), body),
         ),
       );
       final d = (_world(g.rect.center + out) - _world(g.rect.center))
@@ -800,6 +1070,38 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
 
   /// Yuvarlak köşeli dikdörtgen kesiti [path] boyunca süpürür; uçlarda
   /// plan görünüşünde [capR] yarıçaplı yuvarlak burun ve kapak.
+  /// Yuvarlak kenarlı kutu (merkez orijinde; ölçeklenmeden kullanılır ki
+  /// köşe yarıçapı bozulmasın). Aynı ölçüler önbellekten gelir.
+  static final Map<(int, int, int, int), fs.MeshGeometry> _rbCache = {};
+  static fs.MeshGeometry _roundBox(double sx, double sy, double sz, double r) {
+    int q(double v) => (v * 1000).round();
+    return _rbCache.putIfAbsent((q(sx), q(sy), q(sz), q(r)), () {
+      final rr = math.min(r, math.min(sx, sz) / 2 - 0.001);
+      final ry = math.min(rr, sy / 2 - 0.001);
+      final ds = <double>[];
+      for (final f in const [0.0, 0.08, 0.25, 0.5, 0.75, 1.0]) {
+        ds.add(rr * f);
+      }
+      final mid = sx - 2 * rr;
+      for (var k = 1; k < 4; k++) {
+        ds.add(rr + mid * k / 4);
+      }
+      for (final f in const [1.0, 0.75, 0.5, 0.25, 0.08, 0.0]) {
+        ds.add(sx - rr * f);
+      }
+      final path = [for (final d in ds) vm.Vector3(d - sx / 2, 0, 0)];
+      return _sweep(
+        path,
+        halfW: sz / 2,
+        y0: -sy / 2,
+        y1: sy / 2,
+        rTop: ry,
+        rBottom: ry * 0.5,
+        capR: rr,
+      );
+    });
+  }
+
   static fs.MeshGeometry _sweep(
     List<vm.Vector3> path, {
     required double halfW,

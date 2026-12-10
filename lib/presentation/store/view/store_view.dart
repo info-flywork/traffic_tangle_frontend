@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:traffic_tangle/core/theme/app_text_styles.dart';
 import 'package:traffic_tangle/core/widgets/app_clean_shell.dart';
+import 'package:traffic_tangle/core/widgets/app_lives.dart';
 import 'package:traffic_tangle/core/widgets/app_popup.dart';
 import 'package:traffic_tangle/core/widgets/app_pressable.dart';
 import 'package:traffic_tangle/data/model/progress/booster_type.dart';
+import 'package:traffic_tangle/domain/game/game_config.dart';
 import 'package:traffic_tangle/domain/store/store_catalog.dart';
 import 'package:traffic_tangle/generated/assets.gen.dart';
 import 'package:traffic_tangle/generated/locale_keys.g.dart';
@@ -49,6 +51,8 @@ class _StoreViewState extends State<StoreView> with StoreViewMixin {
                           style: AppCleanText.title,
                         ),
                       ),
+                      const AppLivesPill(),
+                      const SizedBox(width: 8),
                       AppCoinStatPill(coins: state.progress.coins),
                     ],
                   ),
@@ -67,6 +71,8 @@ class _StoreViewState extends State<StoreView> with StoreViewMixin {
                       //   ),
                       //   onTap: onRemoveAds,
                       // ),
+                      AppSectionHeader(LocaleKeys.lives_store_title.tr()),
+                      _LivesStoreCard(onTap: onBuyLives),
                       AppSectionHeader(LocaleKeys.store_section_coins.tr()),
                       _TileRow(
                         children: [

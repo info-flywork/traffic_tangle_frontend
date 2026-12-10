@@ -191,7 +191,12 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
   Future<void> _onRestarted(GameRestarted e, Emitter<GameState> emit) async {
     final s = _ready;
-    if (s != null) emit(await _actions.restart(s));
+    if (s == null) return;
+    await _actions.loseLifeIfFailed(s);
+    if (!s.isTutorial && _actions.outOfLives) {
+      return emit(s.copyWith(exit: GameExit.sectionSelect));
+    }
+    emit(await _actions.restart(s));
   }
 
   Future<void> _onHint(GameHintTapped e, Emitter<GameState> emit) async {
@@ -271,6 +276,15 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     final s = _ready;
     if (s == null) return;
     await _actions.markTutorialSeen();
+    // Atlanan öğretici bölümü geçilmiş sayılır: sıradaki bölüm açılır, aynı
+    // öğretici tahtası tekrar gelmez.
+    try {
+      await _progress.completeLevel(
+        s.level.number,
+        movesUsed: s.level.cars.length,
+        durationMs: 20000,
+      );
+    } on Object catch (_) {}
     emit(s.copyWith(exit: GameExit.city));
   }
 
@@ -294,6 +308,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   Future<void> _onCity(GameCityTapped e, Emitter<GameState> emit) async {
     final s = _ready;
     if (s == null) return;
+    await _actions.loseLifeIfFailed(s);
     await _actions.save(s);
     emit(s.copyWith(exit: GameExit.city));
   }

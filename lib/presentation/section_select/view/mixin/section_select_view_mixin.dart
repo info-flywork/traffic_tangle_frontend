@@ -9,7 +9,13 @@ mixin SectionSelectViewMixin on State<SectionSelectView> {
       switch (nav.kind) {
         case SectionSelectNavKind.play:
           unawaited(
-            context.push(RoutePaths.game.path, extra: GameArgs.play(nav.level)),
+            LivesGate.play(
+              context,
+              () => context.push(
+                RoutePaths.game.path,
+                extra: GameArgs.play(nav.level),
+              ),
+            ),
           );
         case SectionSelectNavKind.locked:
           final required = state.highestUnlockedLevel;
@@ -18,9 +24,12 @@ mixin SectionSelectViewMixin on State<SectionSelectView> {
               context,
               lockedLevel: nav.level,
               requiredLevel: required,
-              onPlay: () => context.push(
-                RoutePaths.game.path,
-                extra: GameArgs.play(required),
+              onPlay: () => LivesGate.play(
+                context,
+                () => context.push(
+                  RoutePaths.game.path,
+                  extra: GameArgs.play(required),
+                ),
               ),
             ),
           );

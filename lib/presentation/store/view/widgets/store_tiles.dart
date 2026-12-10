@@ -239,3 +239,73 @@ class _PriceLabel extends StatelessWidget {
     );
   }
 }
+
+/// Can doldurma kartı: kalp, can durumu (sayı / geri sayım) ve coin fiyatı.
+class _LivesStoreCard extends StatelessWidget {
+  const _LivesStoreCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppPressable(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: const [
+            BoxShadow(color: Color(0xFFC4CEE2), offset: Offset(0, 5)),
+          ],
+        ),
+        child: LivesBuilder(
+          builder: (context, l) => Row(
+            spacing: 12,
+            children: [
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  Assets.images.imgHeart.image(width: 56, height: 56),
+                  Text('${l.count}', style: AppCleanText.heavy(20)),
+                ],
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 2,
+                  children: [
+                    Text(
+                      LocaleKeys.lives_store_label.tr(),
+                      style: AppCleanText.heavy(
+                        16,
+                      ).copyWith(color: const Color(0xFF1C1C1E)),
+                    ),
+                    Text(
+                      l.nextIn == null
+                          ? LocaleKeys.lives_store_full.tr()
+                          : LocaleKeys.lives_next_in.tr(
+                              args: [formatLifeTimer(l.nextIn!)],
+                            ),
+                      style: AppCleanText.heavy(
+                        13,
+                      ).copyWith(color: const Color(0xFF6B7280)),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(
+                width: 110,
+                child: _PriceLabel(
+                  text: '${GameConfig.livesRefillPrice}',
+                  coin: true,
+                  small: true,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

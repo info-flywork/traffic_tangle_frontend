@@ -9,7 +9,9 @@ import 'package:traffic_tangle/data/model/progress/result_kind.dart';
 import 'package:traffic_tangle/data/model/progress/saved_game.dart';
 import 'package:traffic_tangle/data/repository/level_repository.dart';
 import 'package:traffic_tangle/data/repository/progress_remote.dart';
+import 'package:traffic_tangle/core/utils/app_clock.dart';
 import 'package:traffic_tangle/domain/game/game_config.dart';
+import 'package:traffic_tangle/domain/progress/lives.dart';
 import 'package:traffic_tangle/domain/store/store_catalog.dart';
 
 // AR-28: canlı — yerel kalıcı ilerleme; watchProgress her değişikliği aynı
@@ -61,6 +63,22 @@ class ProgressRepository {
   Stream<PlayerProgress> watchProgress() async* {
     yield current;
     yield* _changes.stream;
+  }
+
+  /// Can durumu (yenilenme hesaba katılmış).
+  LivesStatus get lives => Lives.status(current, AppClock.now());
+
+  /// Kaybedilen bölüm: bir can düşer (yalnız cihazda).
+  Future<void> loseLife() => _write(Lives.lose(current, AppClock.now()));
+
+  /// Mağaza: coin karşılığı canları doldurur. Dolu ya da coin yetmezse false.
+  Future<bool> buyLivesRefill() async {
+    final p = Lives.refill(current, AppClock.now());
+    final price = GameConfig.livesRefillPrice;
+    if (p.lives >= GameConfig.maxLives || p.coins < price) return false;
+    await _addStoreCoinDelta(-price);
+    await _write(Lives.fill(p).copyWith(coins: p.coins - price));
+    return true;
   }
 
   /// Bölüm bitti: +5 coin; ilk bitişte +1 yıldız, dünya sonunda +500 ve
@@ -337,6 +355,8 @@ class ProgressRepository {
       magicWandCount: local.magicWandCount,
       colorBoxCount: local.colorBoxCount,
       hintCount: local.hintCount,
+      lives: local.lives,
+      livesUpdatedAtMs: local.livesUpdatedAtMs,
       starterPackBought: server.starterPackBought || local.starterPackBought,
     );
   }

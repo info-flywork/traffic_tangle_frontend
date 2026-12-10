@@ -35,6 +35,21 @@ final class StorePurchaseFailed extends StoreResult {
   List<Object?> get props => [unavailable];
 }
 
+final class StoreLivesAdded extends StoreResult {
+  const StoreLivesAdded();
+
+  @override
+  List<Object?> get props => [];
+}
+
+/// Canlar zaten dolu.
+final class StoreLivesFull extends StoreResult {
+  const StoreLivesFull();
+
+  @override
+  List<Object?> get props => [];
+}
+
 final class StoreNotEnoughCoins extends StoreResult {
   const StoreNotEnoughCoins();
 

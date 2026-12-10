@@ -36,6 +36,7 @@ class SectionSelectLoadedBody extends StatelessWidget {
                     style: AppCleanText.title,
                   ),
                 ),
+                const AppLivesPill(),
                 AppCoinStatPill(
                   coins: s.coins,
                   onPlus: () => context.go(RoutePaths.store.path),

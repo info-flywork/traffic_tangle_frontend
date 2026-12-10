@@ -141,18 +141,21 @@ void main() {
     }
     // Kolay görünümlü küçük tahta yok: üretilen bölümler en az 6×6.
     expect(levels.skip(1).every((l) => l.rows >= 6), isTrue);
-    expect(levels.map((l) => l.rows).toSet(), containsAll([6, 7, 8]));
+    expect(levels.map((l) => l.rows).toSet(), containsAll([7, 8, 9]));
+    // Şekilli tahta: kare tabana en çok iki kenar sırası eklenir.
     for (final l in levels) {
-      expect(l.rows, l.cols);
-      expect(l.rows, inInclusiveRange(4, 8));
+      expect((l.rows - l.cols).abs(), lessThanOrEqualTo(2));
+      expect(l.rows, inInclusiveRange(4, 10));
     }
-    // Yılanlar tahtayı doldurur: üretilen her bölümde zorluğa göre 3–5 kare boş.
+    expect(levels.where((l) => l.holes.isEmpty), isEmpty);
+    // Yılanlar tahtayı doldurur: zorluğa göre 3–5 kare boş (kenar
+    // çıkıntılarındaki boş hücreler hariç en az bu kadar).
     for (final l in levels.skip(1)) {
       final used =
           l.cars.fold(0, (n, c) => n + c.body!.length) + l.blocks.length;
       expect(
         l.rows * l.cols - used,
-        LevelSpec.emptyFor(LevelSpec.tierFor(l.number)),
+        greaterThanOrEqualTo(LevelSpec.emptyFor(LevelSpec.tierFor(l.number))),
         reason: 'B${l.number}',
       );
     }
@@ -162,7 +165,7 @@ void main() {
     );
     // Zor bölümlerin payı ikinci yarıda daha fazla.
     int big(Iterable<LevelDefinition> ls) =>
-        ls.where((l) => l.rows >= 7).length;
+        ls.where((l) => l.rows >= 9).length;
     expect(big(levels.skip(100)), greaterThan(big(levels.take(100))));
     expect(
       levels.every(

@@ -290,6 +290,17 @@ abstract class LocaleKeys {
   static const store_pack_coins = 'store.pack_coins';
   static const store_badge_bonus = 'store.badge_bonus';
   static const store_badge_best_short = 'store.badge_best_short';
+  static const lives = 'lives';
+  static const lives_full = 'lives.full';
+  static const lives_empty_title = 'lives.empty_title';
+  static const lives_next_in = 'lives.next_in';
+  static const lives_refill = 'lives.refill';
+  static const lives_go_store = 'lives.go_store';
+  static const lives_not_enough_coins = 'lives.not_enough_coins';
+  static const lives_store_title = 'lives.store_title';
+  static const lives_store_label = 'lives.store_label';
+  static const lives_store_full = 'lives.store_full';
+  static const lives_lost = 'lives.lost';
   static const store_coming_soon = 'store.coming_soon';
   static const store_purchase_failed = 'store.purchase_failed';
   static const store_purchase_unavailable = 'store.purchase_unavailable';

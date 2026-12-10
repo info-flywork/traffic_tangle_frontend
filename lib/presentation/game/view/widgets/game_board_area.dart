@@ -34,6 +34,27 @@ class GameBoardArea extends StatelessWidget {
   /// kenarı) kalınlığının ortasına oturur.
   static const double _gateOut = 13;
 
+  /// Delik hücrelerin çerçeveyle doldurulacak alanı (tahta koordinatı):
+  /// hücre + aralık; kenardaysa tahta kenarına kadar uzar.
+  static List<Rect> holeRects(
+    List<(int, int)> holes,
+    BoardGeometry geo,
+    double boardHeight,
+  ) => [
+    for (final (r, c) in holes)
+      () {
+        final cell = (geo.cellOrigin(r, c) & Size.square(geo.cellSize))
+            .shift(const Offset(_inset, _inset))
+            .inflate(geo.gap / 2 + 0.5);
+        return Rect.fromLTRB(
+          c == 0 ? 0 : cell.left,
+          r == 0 ? 0 : cell.top,
+          c == geo.cols - 1 ? _boardWidth : cell.right,
+          r == geo.rows - 1 ? boardHeight : cell.bottom,
+        );
+      }(),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final snap = state.snapshot;
@@ -48,6 +69,33 @@ class GameBoardArea extends StatelessWidget {
     // beyaz→bej degrade, 44 px köşeli tepsi.
     // 3D etkinken tepsi de sahnede çizilir (perspektifle uyumlu kenarlar).
     // 3D yüklenirken (pending) eski 2D tasarım bir an bile görünmesin.
+    // Kenarda tamamen boş sütun/satır varsa dolu kısmın dış sınırı ekranın
+    // ortasına gelsin.
+    final holeSet = state.level.holes.toSet();
+    int? minC, maxC, minR, maxR;
+    for (var r = 0; r < snap.rows; r++) {
+      for (var c = 0; c < snap.cols; c++) {
+        if (holeSet.contains((r, c))) continue;
+        minC = minC == null || c < minC ? c : minC;
+        maxC = maxC == null || c > maxC ? c : maxC;
+        minR = minR == null || r < minR ? r : minR;
+        maxR = maxR == null || r > maxR ? r : maxR;
+      }
+    }
+    final pitch = geo.cellSize + geo.gap;
+    final shift = minC == null
+        ? Offset.zero
+        : Offset(
+            ((snap.cols - 1 - maxC!) - minC) / 2 * pitch,
+            ((snap.rows - 1 - maxR!) - minR!) / 2 * pitch,
+          );
+    return Transform.translate(
+      offset: shift,
+      child: _frame(geo, boardHeight, snap),
+    );
+  }
+
+  Widget _frame(BoardGeometry geo, double boardHeight, GameSnapshot snap) {
     return ListenableBuilder(
       listenable: Listenable.merge([_Bus3D.active, _Bus3D.failed]),
       builder: (context, child) {
@@ -84,6 +132,8 @@ class GameBoardArea extends StatelessWidget {
                         height: boardHeight,
                         geo: geo,
                         inset: _inset,
+                        holes: holeRects(state.level.holes, geo, boardHeight),
+                        isCell: state.level.isCell,
                       ),
               ),
             ),
@@ -119,12 +169,15 @@ class GameBoardArea extends StatelessWidget {
                       const Offset(_inset, _inset),
                     ),
                 ],
+                holes: holeRects(state.level.holes, geo, boardHeight),
                 cells: [
                   for (var r = 0; r < geo.rows; r++)
                     for (var c = 0; c < geo.cols; c++)
-                      (geo.cellOrigin(r, c) & Size.square(geo.cellSize)).shift(
-                        const Offset(_inset, _inset),
-                      ),
+                      if (state.level.isCell(r, c))
+                        (geo.cellOrigin(r, c) & Size.square(geo.cellSize))
+                            .shift(
+                              const Offset(_inset, _inset),
+                            ),
                 ],
               ),
             ),
@@ -205,6 +258,7 @@ class GameBoardArea extends StatelessWidget {
       Positioned.fill(
         child: _ExitFxLayer(
           blocks: state.level.blocks,
+          holes: state.level.holes,
           cars: snap.cars,
           gates: snap.gates,
           geo: geo,
@@ -230,12 +284,16 @@ class _BoardFrame extends StatelessWidget {
     required this.height,
     required this.geo,
     required this.inset,
+    this.holes = const [],
+    this.isCell,
   });
 
   final double width;
   final double height;
   final BoardGeometry geo;
   final double inset;
+  final List<Rect> holes;
+  final bool Function(int r, int c)? isCell;
 
   @override
   Widget build(BuildContext context) {
@@ -272,7 +330,7 @@ class _BoardFrame extends StatelessWidget {
                 // 3D etkinken hücreler sahnede (otobüslerle aynı perspektif).
                 for (var r = 0; r < geo.rows; r++)
                   for (var c = 0; c < geo.cols; c++)
-                    if (!_Bus3D.active.value)
+                    if (!_Bus3D.active.value && (isCell?.call(r, c) ?? true))
                       Positioned(
                         left: inset + geo.cellOrigin(r, c).dx,
                         top: inset + geo.cellOrigin(r, c).dy,
@@ -320,6 +378,17 @@ class _BoardFrame extends StatelessWidget {
                     ),
                   ),
                 ),
+                // Delikler: beyaz çerçeve içeri girer (tahta dikdörtgen değil).
+                for (final h in holes)
+                  Positioned.fromRect(
+                    rect: h,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -659,7 +728,8 @@ class _TutorialArrow extends StatelessWidget {
       return Positioned.fromRect(
         rect: box,
         child: IgnorePointer(
-          child: CustomPaint(painter: _ArrowPainter(vertical: vertical)),
+          // Ok çizilmez; öğreticide yalnız parmak hareketi görünür.
+          child: vertical ? const SizedBox.shrink() : const SizedBox.shrink(),
         ),
       );
     }

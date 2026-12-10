@@ -22,6 +22,8 @@ class PlayerProgress extends Equatable implements BaseModel<PlayerProgress> {
     this.tutorialSeen = false,
     this.finaleShown = false,
     this.renewedBuildingIds = const [],
+    this.lives = 5,
+    this.livesUpdatedAtMs = 0,
   });
 
   factory PlayerProgress.fromJson(Map<String, dynamic> json) =>
@@ -62,6 +64,12 @@ class PlayerProgress extends Equatable implements BaseModel<PlayerProgress> {
   final bool finaleShown;
   final List<String> renewedBuildingIds;
 
+  /// Can sayısı (en fazla 5); yenilenme [livesUpdatedAtMs]'den hesaplanır.
+  final int lives;
+
+  /// Can yenilenme saatinin başladığı an (epoch ms); 0 = dolu.
+  final int livesUpdatedAtMs;
+
   PlayerProgress copyWith({
     int? coins,
     int? stars,
@@ -76,6 +84,8 @@ class PlayerProgress extends Equatable implements BaseModel<PlayerProgress> {
     bool? tutorialSeen,
     bool? finaleShown,
     List<String>? renewedBuildingIds,
+    int? lives,
+    int? livesUpdatedAtMs,
   }) => PlayerProgress(
     coins: coins ?? this.coins,
     stars: stars ?? this.stars,
@@ -90,6 +100,8 @@ class PlayerProgress extends Equatable implements BaseModel<PlayerProgress> {
     tutorialSeen: tutorialSeen ?? this.tutorialSeen,
     finaleShown: finaleShown ?? this.finaleShown,
     renewedBuildingIds: renewedBuildingIds ?? this.renewedBuildingIds,
+    lives: lives ?? this.lives,
+    livesUpdatedAtMs: livesUpdatedAtMs ?? this.livesUpdatedAtMs,
   );
 
   @override
@@ -114,5 +126,7 @@ class PlayerProgress extends Equatable implements BaseModel<PlayerProgress> {
     tutorialSeen,
     finaleShown,
     renewedBuildingIds,
+    lives,
+    livesUpdatedAtMs,
   ];
 }

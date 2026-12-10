@@ -1,3 +1,4 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -15,6 +16,11 @@ abstract final class AppInit {
   /// İlk kareden önce yalnızca zorunlular — paralel (flutter-startup).
   static Future<void> initialize() async {
     WidgetsFlutterBinding.ensureInitialized();
+    // RESET_DEVICE: yalnız test (--dart-define) — kayıtlı cihaz kimliğini ve
+    // token'ları siler; sunucu yeni oyuncu açar (ilk kez oynuyormuş gibi).
+    if (const bool.fromEnvironment('RESET_DEVICE')) {
+      await const FlutterSecureStorage().deleteAll();
+    }
     await Future.wait([
       SystemChrome.setPreferredOrientations(AppOrientation.preferred),
       EasyLocalization.ensureInitialized(),
