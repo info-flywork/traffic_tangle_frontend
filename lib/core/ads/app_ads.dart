@@ -23,6 +23,7 @@ typedef AdLoad<T> =
 class AppAds {
   AppAds._({
     Future<bool> Function()? canRequestAds,
+    Future<PrivacyOptionsRequirementStatus> Function()? privacyOptionsStatus,
     Future<Object?> Function()? initializeSdk,
     AdLoad<RewardedAd>? loadRewarded,
     AdLoad<InterstitialAd>? loadInterstitial,
@@ -32,6 +33,10 @@ class AppAds {
        // SDK tekil nesnelerine yalnız çağrı anında dokunulur (testlerde yok)
        _canRequestAds =
            canRequestAds ?? (() => ConsentInformation.instance.canRequestAds()),
+       _privacyOptionsStatus =
+           privacyOptionsStatus ??
+           (() => ConsentInformation.instance
+               .getPrivacyOptionsRequirementStatus()),
        _initializeSdk =
            initializeSdk ?? (() => MobileAds.instance.initialize()),
        _loadRewardedAd = loadRewarded ?? _sdkLoadRewarded,
@@ -44,10 +49,14 @@ class AppAds {
     required Future<bool> Function() canRequestAds,
     required AdLoad<RewardedAd> loadRewarded,
     required AdLoad<InterstitialAd> loadInterstitial,
+    Future<PrivacyOptionsRequirementStatus> Function()? privacyOptionsStatus,
     InterstitialPacing? pacing,
     bool Function()? adFree,
   }) : this._(
          canRequestAds: canRequestAds,
+         privacyOptionsStatus:
+             privacyOptionsStatus ??
+             () async => PrivacyOptionsRequirementStatus.notRequired,
          initializeSdk: () async => null,
          loadRewarded: loadRewarded,
          loadInterstitial: loadInterstitial,
@@ -120,6 +129,8 @@ class AppAds {
   }
 
   final Future<bool> Function() _canRequestAds;
+  final Future<PrivacyOptionsRequirementStatus> Function()
+  _privacyOptionsStatus;
   final Future<Object?> Function() _initializeSdk;
   final AdLoad<RewardedAd> _loadRewardedAd;
   final AdLoad<InterstitialAd> _loadInterstitialAd;
@@ -214,8 +225,7 @@ class AppAds {
   }
 
   Future<void> _refreshPrivacyOptions() async {
-    final status = await ConsentInformation.instance
-        .getPrivacyOptionsRequirementStatus();
+    final status = await _privacyOptionsStatus();
     privacyOptionsRequired.value =
         status == PrivacyOptionsRequirementStatus.required;
   }
@@ -242,9 +252,20 @@ class AppAds {
       if (!done.isCompleted) done.complete();
     });
     await done.future;
-    await _refreshPrivacyOptions();
-    // rıza verildiyse reklamlar başlar, geri alındıysa durur
+    await onPrivacyOptionsClosed();
+  }
+
+  /// Gizlilik formu kapanınca: önce rıza uygulanır (verildiyse reklamlar
+  /// başlar, geri alındıysa durur), sonra satırın durumu yenilenir. Yenileme
+  /// hatası rızanın uygulanmasını engellemez.
+  @visibleForTesting
+  Future<void> onPrivacyOptionsClosed() async {
     await applyConsent();
+    try {
+      await _refreshPrivacyOptions();
+    } on Object catch (e) {
+      debugPrint('gizlilik seçenekleri durumu alınamadı: $e');
+    }
   }
 
   // --- ödüllü ---

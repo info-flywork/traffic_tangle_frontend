@@ -93,6 +93,38 @@ void main() {
     expect(lateInterstitial.shows, 0);
   });
 
+  test(
+    'gizlilik formundan sonra durum yenilemesi hata verse de geri alma işler',
+    () async {
+      ads = AppAds.forTesting(
+        canRequestAds: () async => consent,
+        privacyOptionsStatus: () async => throw Exception('durum alınamadı'),
+        loadRewarded: (onLoaded, onFailed) =>
+            rewardedLoads.add(PendingLoad(onLoaded, onFailed)),
+        loadInterstitial: (onLoaded, onFailed) =>
+            interstitialLoads.add(PendingLoad(onLoaded, onFailed)),
+        pacing: InterstitialPacing(now: () => now),
+      );
+      await ads.applyConsent();
+      final rewarded = FakeRewardedAd();
+      final interstitial = FakeInterstitialAd();
+      rewardedLoads.single.onLoaded(rewarded);
+      interstitialLoads.single.onLoaded(interstitial);
+      expect(ads.rewardedReady.value, isTrue);
+
+      consent = false;
+      await ads.onPrivacyOptionsClosed();
+
+      expect(rewarded.disposed, isTrue);
+      expect(interstitial.disposed, isTrue);
+      expect(ads.rewardedReady.value, isFalse);
+      await finishUntilDue();
+      expect(interstitial.shows, 0);
+      expect(rewardedLoads, hasLength(1));
+      expect(interstitialLoads, hasLength(1));
+    },
+  );
+
   test('izin yeniden verilince reklamlar yeniden yüklenir', () async {
     await ads.applyConsent();
     consent = false;
