@@ -26,3 +26,8 @@ final class SettingsVibrationToggled extends SettingsEvent {
 final class SettingsPrivacyTapped extends SettingsEvent {
   const SettingsPrivacyTapped();
 }
+
+/// "Satın alımları geri yükle".
+final class SettingsRestoreTapped extends SettingsEvent {
+  const SettingsRestoreTapped();
+}

@@ -29,20 +29,29 @@ mixin LevelCompleteViewMixin on State<LevelCompleteView> {
 
   void onStateChanged(BuildContext context, LevelCompleteState state) {
     if (state is LevelCompleteReady && state.exit != null) {
-      switch (state.exit!) {
-        case LevelCompleteExit.nextLevel:
-          unawaited(
-            LivesGate.play(
-              context,
-              () => context.go(
-                RoutePaths.game.path,
-                extra: GameArgs.play(state.result.levelNumber + 1),
-              ),
-            ),
-          );
-        case LevelCompleteExit.replayLevels:
-          context.go(RoutePaths.sectionSelect.path);
-      }
+      unawaited(_leave(state, state.exit!));
+    }
+  }
+
+  Future<void> _leave(LevelCompleteReady state, LevelCompleteExit exit) async {
+    // Geçiş reklamı: sıklık kuralı uygunsa gösterilir, kapanınca devam
+    if (AppAds.supported) {
+      await AppAds.instance.onLevelFinished(
+        levelNumber: state.result.levelNumber,
+      );
+      if (!mounted) return;
+    }
+    switch (exit) {
+      case LevelCompleteExit.nextLevel:
+        await LivesGate.play(
+          context,
+          () => context.go(
+            RoutePaths.game.path,
+            extra: GameArgs.play(state.result.levelNumber + 1),
+          ),
+        );
+      case LevelCompleteExit.replayLevels:
+        context.go(RoutePaths.sectionSelect.path);
     }
   }
 }

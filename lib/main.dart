@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:traffic_tangle/app.dart';
+import 'package:traffic_tangle/core/ads/app_ads.dart';
+import 'package:traffic_tangle/core/ads/no_ads_store.dart';
 import 'package:traffic_tangle/core/di/injection.dart';
 import 'package:traffic_tangle/core/init/app_init.dart';
 import 'package:traffic_tangle/core/integrations/integrations.dart';
@@ -39,6 +41,11 @@ Future<void> main() async {
     );
     startBackgroundServices(
       overlayContext: () => rootNavigatorKey.currentContext,
+    );
+    // Reklamlar: rıza formu → takip izni → SDK → önceden yükleme (mock ve
+    // testte kapalı)
+    unawaited(
+      AppAds.instance.start(adFree: () => getIt<NoAdsStore>().isActive),
     );
   });
 }

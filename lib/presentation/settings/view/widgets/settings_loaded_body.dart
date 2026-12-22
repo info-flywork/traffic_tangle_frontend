@@ -8,7 +8,8 @@ class SettingsLoadedBody extends StatelessWidget {
     required this.onVibrationToggle,
     required this.onLanguageTap,
     required this.onPrivacyTap,
-    required this.onComingSoon,
+    required this.onRestoreTap,
+    this.onPrivacyOptionsTap,
     super.key,
   });
 
@@ -18,7 +19,10 @@ class SettingsLoadedBody extends StatelessWidget {
   final VoidCallback onVibrationToggle;
   final VoidCallback onLanguageTap;
   final VoidCallback onPrivacyTap;
-  final VoidCallback onComingSoon;
+  final VoidCallback onRestoreTap;
+
+  /// Reklam rıza ayarları; null ise satır görünmez (rıza gerekmeyen bölge).
+  final VoidCallback? onPrivacyOptionsTap;
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +102,8 @@ class SettingsLoadedBody extends StatelessWidget {
                 color: const Color(0xFF34C759),
                 icon: Assets.icons.icSetRestore,
                 label: LocaleKeys.settings_restore_label.tr(),
-                onTap: onComingSoon,
+                busy: state.restoring,
+                onTap: onRestoreTap,
               ),
             ],
           ),
@@ -118,6 +123,13 @@ class SettingsLoadedBody extends StatelessWidget {
                 label: LocaleKeys.settings_privacy_label.tr(),
                 onTap: onPrivacyTap,
               ),
+              if (onPrivacyOptionsTap != null)
+                _SettingsRow(
+                  color: const Color(0xFF7A55D8),
+                  icon: Assets.icons.icSetPrivacy,
+                  label: LocaleKeys.settings_privacy_options_label.tr(),
+                  onTap: onPrivacyOptionsTap!,
+                ),
             ],
           ),
           if (state.version.isNotEmpty) ...[
@@ -210,6 +222,7 @@ class _SettingsRow extends StatelessWidget {
     required this.onTap,
     this.toggle,
     this.value,
+    this.busy = false,
   });
 
   final Color color;
@@ -219,12 +232,15 @@ class _SettingsRow extends StatelessWidget {
   final bool? toggle;
   final String? value;
 
+  /// İşlem sürüyor: ok yerine yükleniyor göstergesi, dokunuş kapalı.
+  final bool busy;
+
   @override
   Widget build(BuildContext context) {
     final dark = Color.lerp(color, const Color(0xFF191864), 0.42)!;
     return MergeSemantics(
       child: InkWell(
-        onTap: onTap,
+        onTap: busy ? null : onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
           child: Row(
@@ -321,11 +337,20 @@ class _SettingsRow extends StatelessWidget {
                       ),
                     ),
                   ),
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  color: Color(0xFF5278C1),
-                  size: 26,
-                ),
+                if (busy)
+                  const SizedBox.square(
+                    dimension: 22,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2.6,
+                      color: Color(0xFF5278C1),
+                    ),
+                  )
+                else
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: Color(0xFF5278C1),
+                    size: 26,
+                  ),
               ],
             ],
           ),

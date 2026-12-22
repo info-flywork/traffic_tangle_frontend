@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
+import 'package:traffic_tangle/core/ads/no_ads_store.dart';
 import 'package:traffic_tangle/core/cache/query_cache.dart';
 import 'package:traffic_tangle/core/di/app_integrations.dart';
 import 'package:traffic_tangle/core/game/game_feedback.dart';
@@ -76,8 +77,15 @@ void configureDependencies() {
     ..registerFactory<SectionSelectBloc>(
       () => SectionSelectBloc(getIt(), getIt()),
     )
-    ..registerFactory<SettingsBloc>(() => SettingsBloc(getIt()))
-    ..registerFactory<StoreBloc>(() => StoreBloc(getIt(), getIt()))
+    ..registerLazySingleton<NoAdsStore>(
+      () => NoAdsStore(getIt<SharedPrefManager>().prefs),
+    )
+    ..registerFactory<SettingsBloc>(
+      () => SettingsBloc(getIt(), purchases: getIt(), noAds: getIt()),
+    )
+    ..registerFactory<StoreBloc>(
+      () => StoreBloc(getIt(), getIt(), noAds: getIt()),
+    )
     ..registerFactory<SplashBloc>(
       () => SplashBloc(getIt(), getIt(), getIt(), getIt()),
     );

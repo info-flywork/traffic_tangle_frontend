@@ -2,7 +2,7 @@ abstract final class StringConstants {
   /// Gizlilik ve destek sayfası (mağaza gereği).
   static const String privacyUrl = String.fromEnvironment(
     'PRIVACY_URL',
-    defaultValue: 'https://example.com/privacy',
+    defaultValue: 'https://fly-work.com/traffictangle/privacy-policy',
   );
 
   /// API adresi. Varsayılan canlı URL; yerelde denemek için

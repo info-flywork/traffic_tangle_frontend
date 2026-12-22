@@ -122,6 +122,19 @@ class RevenueCatPurchaseService extends PurchaseService with EntitlementsApi {
   }
 
   @override
+  Future<Set<String>> restoreProducts() async {
+    await configure();
+    if (!_configured) throw StateError('RevenueCat yapılandırılmadı');
+    final info = await Purchases.restorePurchases();
+    // Premium durumu da sunucuyla eşitlensin; ağ yoksa geri yükleme bozulmaz
+    unawaited(refresh());
+    return {
+      for (final t in info.nonSubscriptionTransactions) t.productIdentifier,
+      ...info.allPurchasedProductIdentifiers,
+    };
+  }
+
+  @override
   Future<Entitlements> refresh() async {
     try {
       _set(await fetchEntitlements());

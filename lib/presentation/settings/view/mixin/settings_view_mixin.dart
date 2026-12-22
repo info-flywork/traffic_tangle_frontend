@@ -3,6 +3,9 @@ part of '../settings_view.dart';
 mixin SettingsViewMixin on State<SettingsView> {
   SettingsBloc get _bloc => context.read<SettingsBloc>();
 
+  /// Gösterilen son geri yükleme sonucu (her sonuç bir kez).
+  int _restoreSeen = 0;
+
   void onStateChanged(BuildContext context, SettingsState state) {
     if (state is SettingsLoaded && state.openPrivacy > 0) {
       launchUrl(
@@ -10,11 +13,30 @@ mixin SettingsViewMixin on State<SettingsView> {
         mode: LaunchMode.externalApplication,
       ).ignore();
     }
+    if (state is SettingsLoaded && state.restoreCount != _restoreSeen) {
+      _restoreSeen = state.restoreCount;
+      final (text, type) = switch (state.restoreOutcome) {
+        RestoreOutcome.restored => (
+          LocaleKeys.settings_restore_success,
+          SnackBarType.success,
+        ),
+        RestoreOutcome.nothing || null => (
+          LocaleKeys.settings_restore_nothing,
+          SnackBarType.info,
+        ),
+        RestoreOutcome.failed => (
+          LocaleKeys.settings_restore_failed,
+          SnackBarType.failure,
+        ),
+      };
+      AppSnackbar.show(context: context, text: text.tr(), type: type);
+    }
   }
 
-  void onComingSoon() => ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(content: Text(LocaleKeys.store_coming_soon.tr())),
-  );
+  void onRestoreTap() => _bloc.add(const SettingsRestoreTapped());
+
+  /// Reklam rızasını sonradan değiştirme (AB / İngiltere / İsviçre).
+  void onPrivacyOptionsTap() => AppAds.instance.showPrivacyOptions().ignore();
 
   void onSoundToggle() => _bloc.add(const SettingsSoundToggled());
 

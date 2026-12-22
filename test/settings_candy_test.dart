@@ -22,7 +22,7 @@ void main() {
             onVibrationToggle: () => taps.add(3),
             onLanguageTap: () => taps.add(4),
             onPrivacyTap: () => taps.add(5),
-            onComingSoon: () => taps.add(6),
+            onRestoreTap: () => taps.add(6),
           ),
         ),
       ),

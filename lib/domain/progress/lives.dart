@@ -67,6 +67,17 @@ abstract final class Lives {
     );
   }
 
+  /// Bir can ekler (ödüllü reklam). Dolu ise değişmez; dolunca yenilenme
+  /// saati durur.
+  static PlayerProgress gain(PlayerProgress p, DateTime now) {
+    final r = refill(p, now);
+    if (r.lives >= GameConfig.maxLives) return r;
+    final lives = r.lives + 1;
+    return lives >= GameConfig.maxLives
+        ? r.copyWith(lives: lives, livesUpdatedAtMs: 0)
+        : r.copyWith(lives: lives);
+  }
+
   /// Canları doldurur.
   static PlayerProgress fill(PlayerProgress p) =>
       p.copyWith(lives: GameConfig.maxLives, livesUpdatedAtMs: 0);

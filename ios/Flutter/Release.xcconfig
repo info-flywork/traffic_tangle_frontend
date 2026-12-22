@@ -1,2 +1,7 @@
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
 #include "Generated.xcconfig"
+
+// AdMob uygulama kimliği: release'te gerçek kimlik. Profile da bu dosyayı
+// kullanır; orada Google test kimliği kalır.
+ADMOB_APP_ID = ca-app-pub-4582165392746789~7624470304
+ADMOB_APP_ID[config=Profile] = ca-app-pub-3940256099942544~1458002511

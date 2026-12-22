@@ -9,7 +9,7 @@ class _BundleTile extends StatelessWidget {
   final StoreProduct product;
   final String? price;
   final VoidCallback buy;
-  bool get preview => product.removeAds || (price ?? '').isEmpty;
+  bool get preview => (price ?? '').isEmpty;
 
   void _open(BuildContext context) {
     if (!preview) {

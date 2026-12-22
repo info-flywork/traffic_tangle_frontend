@@ -1,22 +1,31 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:traffic_tangle/core/ads/no_ads_store.dart';
+import 'package:traffic_tangle/core/purchases/purchase_service.dart';
 import 'package:traffic_tangle/data/repository/settings_repository.dart';
 import 'package:traffic_tangle/presentation/settings/bloc/settings_event.dart';
 import 'package:traffic_tangle/presentation/settings/bloc/settings_state.dart';
 
 class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
-  SettingsBloc(this._repo, {Future<String> Function()? versionLoader})
-    : _versionLoader = versionLoader ?? _packageVersion,
-      super(const SettingsLoading()) {
+  SettingsBloc(
+    this._repo, {
+    Future<String> Function()? versionLoader,
+    this._purchases,
+    this._noAds,
+  }) : _versionLoader = versionLoader ?? _packageVersion,
+       super(const SettingsLoading()) {
     on<SettingsStarted>(_onStarted);
     on<SettingsSoundToggled>(_onSoundToggled);
     on<SettingsMusicToggled>(_onMusicToggled);
     on<SettingsVibrationToggled>(_onVibrationToggled);
     on<SettingsPrivacyTapped>(_onPrivacyTapped);
+    on<SettingsRestoreTapped>(_onRestoreTapped);
   }
 
   final SettingsRepository _repo;
   final Future<String> Function() _versionLoader;
+  final PurchaseService? _purchases;
+  final NoAdsStore? _noAds;
 
   static Future<String> _packageVersion() async =>
       (await PackageInfo.fromPlatform()).version;
@@ -83,5 +92,31 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     Emitter<SettingsState> emit,
   ) async {
     emit(_loaded.copyWith(openPrivacy: _loaded.openPrivacy + 1));
+  }
+
+  /// Satın alımları mağazadan geri yükler; reklamsız paket varsa bayrak
+  /// yeniden açılır.
+  Future<void> _onRestoreTapped(
+    SettingsRestoreTapped event,
+    Emitter<SettingsState> emit,
+  ) async {
+    final purchases = _purchases;
+    if (_loaded.restoring || purchases == null) return;
+    emit(_loaded.copyWith(restoring: true));
+    RestoreOutcome outcome;
+    try {
+      final owned = await purchases.restoreProducts();
+      final noAds = await _noAds?.applyOwnedProducts(owned) ?? false;
+      outcome = noAds ? RestoreOutcome.restored : RestoreOutcome.nothing;
+    } on Object {
+      outcome = RestoreOutcome.failed;
+    }
+    emit(
+      _loaded.copyWith(
+        restoring: false,
+        restoreOutcome: outcome,
+        restoreCount: _loaded.restoreCount + 1,
+      ),
+    );
   }
 }

@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:traffic_tangle/core/ads/app_ads.dart';
+import 'package:traffic_tangle/core/ads/rewarded_life.dart';
 import 'package:traffic_tangle/core/di/injection.dart';
 import 'package:traffic_tangle/core/router/route_paths.dart';
 import 'package:traffic_tangle/core/snackbar/app_snackbar.dart';
@@ -134,9 +137,28 @@ abstract final class LivesGate {
   }
 }
 
-/// "Canın kalmadı": sonraki cana kalan süre ve coin ile doldurma.
+/// "Canın kalmadı": sonraki cana kalan süre, coin ile doldurma ve (reklam
+/// hazırsa) reklam izleyip 1 can kazanma.
 class NoLivesDialog extends StatelessWidget {
-  const NoLivesDialog({super.key});
+  const NoLivesDialog({super.key, this.rewardedReady, this.watchAd});
+
+  /// Ödüllü reklam hazır mı; varsayılan [AppAds.rewardedReady].
+  final ValueListenable<bool>? rewardedReady;
+
+  /// Reklamı gösterir, ödül kazanıldıysa canı ekler; varsayılan
+  /// [RewardedLife.claim].
+  final Future<bool> Function()? watchAd;
+
+  Future<void> _watchAd(BuildContext context) async {
+    final earned = await (watchAd ?? RewardedLife(getIt()).claim)();
+    if (!context.mounted) return;
+    if (earned) return Navigator.of(context).pop(true);
+    AppSnackbar.show(
+      context: context,
+      text: LocaleKeys.lives_ad_not_finished.tr(),
+      type: SnackBarType.failure,
+    );
+  }
 
   Future<void> _refill(BuildContext context) async {
     final ok = await getIt<ProgressRepository>().buyLivesRefill();
@@ -173,25 +195,37 @@ class NoLivesDialog extends StatelessWidget {
                             args: [formatLifeTimer(l.nextIn!)],
                           ),
                   ),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: 14,
-                    children: [
-                      CandyButton(
-                        label: LocaleKeys.lives_refill.tr(),
-                        style: AppPopupButtonStyle.green,
-                        price: GameConfig.livesRefillPrice,
-                        onTap: () => _refill(context),
-                      ),
-                      CandyButton(
-                        label: LocaleKeys.lives_go_store.tr(),
-                        symbol: Icons.storefront_rounded,
-                        onTap: () {
-                          Navigator.of(context).pop(false);
-                          context.go(RoutePaths.store.path);
-                        },
-                      ),
-                    ],
+                  // "Reklam izle" yalnız reklam yüklüyken görünür
+                  ValueListenableBuilder<bool>(
+                    valueListenable:
+                        rewardedReady ?? AppAds.instance.rewardedReady,
+                    builder: (context, adReady, _) => Column(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 14,
+                      children: [
+                        if (adReady)
+                          CandyButton(
+                            label: LocaleKeys.lives_watch_ad.tr(),
+                            style: AppPopupButtonStyle.secondary,
+                            symbol: Icons.ondemand_video_rounded,
+                            onTap: () => _watchAd(context),
+                          ),
+                        CandyButton(
+                          label: LocaleKeys.lives_refill.tr(),
+                          style: AppPopupButtonStyle.green,
+                          price: GameConfig.livesRefillPrice,
+                          onTap: () => _refill(context),
+                        ),
+                        CandyButton(
+                          label: LocaleKeys.lives_go_store.tr(),
+                          symbol: Icons.storefront_rounded,
+                          onTap: () {
+                            Navigator.of(context).pop(false);
+                            context.go(RoutePaths.store.path);
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

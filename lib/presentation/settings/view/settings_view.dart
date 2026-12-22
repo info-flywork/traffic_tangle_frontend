@@ -3,8 +3,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart' show CupertinoSwitch;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:traffic_tangle/core/ads/app_ads.dart';
+import 'package:traffic_tangle/core/snackbar/app_snackbar.dart';
 import 'package:traffic_tangle/core/theme/app_text_styles.dart';
 import 'package:traffic_tangle/core/utils/constants/string_constants.dart';
+import 'package:traffic_tangle/core/utils/enum/snackbar_type.dart';
 import 'package:traffic_tangle/core/widgets/app_clean_shell.dart';
 import 'package:traffic_tangle/core/widgets/app_skeleton.dart';
 import 'package:traffic_tangle/core/widgets/app_state_switcher.dart';
@@ -37,14 +40,21 @@ class _SettingsViewState extends State<SettingsView> with SettingsViewMixin {
           return AppStateSwitcher(
             child: switch (state) {
               SettingsLoading() => const SettingsSkeletonBody(),
-              SettingsLoaded() => SettingsLoadedBody(
-                state: state,
-                onSoundToggle: onSoundToggle,
-                onMusicToggle: onMusicToggle,
-                onVibrationToggle: onVibrationToggle,
-                onLanguageTap: onLanguageTap,
-                onPrivacyTap: onPrivacyTap,
-                onComingSoon: onComingSoon,
+              // "Gizlilik seçenekleri" yalnız rıza formu gerekli bölgede
+              SettingsLoaded() => ValueListenableBuilder<bool>(
+                valueListenable: AppAds.instance.privacyOptionsRequired,
+                builder: (context, privacyOptions, _) => SettingsLoadedBody(
+                  state: state,
+                  onSoundToggle: onSoundToggle,
+                  onMusicToggle: onMusicToggle,
+                  onVibrationToggle: onVibrationToggle,
+                  onLanguageTap: onLanguageTap,
+                  onPrivacyTap: onPrivacyTap,
+                  onRestoreTap: onRestoreTap,
+                  onPrivacyOptionsTap: privacyOptions
+                      ? onPrivacyOptionsTap
+                      : null,
+                ),
               ),
             },
           );

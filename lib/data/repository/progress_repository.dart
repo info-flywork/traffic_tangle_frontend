@@ -71,6 +71,9 @@ class ProgressRepository {
   /// Kaybedilen bölüm: bir can düşer (yalnız cihazda).
   Future<void> loseLife() => _write(Lives.lose(current, AppClock.now()));
 
+  /// Ödüllü reklam: bir can eklenir (yalnız cihazda).
+  Future<void> gainLife() => _write(Lives.gain(current, AppClock.now()));
+
   /// Mağaza: coin karşılığı canları doldurur. Dolu ya da coin yetmezse false.
   Future<bool> buyLivesRefill() async {
     final p = Lives.refill(current, AppClock.now());

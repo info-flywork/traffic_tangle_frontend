@@ -33,6 +33,8 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // AdMob uygulama kimliği: debug / profile'da Google test kimliği
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
     }
 
     signingConfigs {
@@ -50,6 +52,8 @@ android {
                 signingConfigs.getByName("release")
             else
                 signingConfigs.getByName("debug")
+            // AdMob: yalnız release'te gerçek uygulama kimliği
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-4582165392746789~4602546138"
         }
     }
 }

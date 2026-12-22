@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:traffic_tangle/core/ads/no_ads_store.dart';
 import 'package:traffic_tangle/core/purchases/purchase_service.dart';
 import 'package:traffic_tangle/data/repository/progress_repository.dart';
 import 'package:traffic_tangle/domain/store/store_catalog.dart';
@@ -9,8 +10,9 @@ import 'package:traffic_tangle/presentation/store/bloc/store_state.dart';
 
 /// Mağaza. Coin paketleri RevenueCat üzerinden App Store / Google Play'den
 /// satın alınır; ödeme tamamlanınca içerik eklenir. Fiyatlar mağazadan gelir.
+/// Reklamsız paket alınınca [NoAdsStore] bayrağı kalıcı olarak açılır.
 class StoreBloc extends Bloc<StoreEvent, StoreState> {
-  StoreBloc(this._progress, this._purchases)
+  StoreBloc(this._progress, this._purchases, {this._noAds})
     : super(StoreState(progress: _progress.current)) {
     on<StoreStarted>(_onStarted);
     on<StoreProgressChanged>(
@@ -25,6 +27,7 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
 
   final ProgressRepository _progress;
   final PurchaseService _purchases;
+  final NoAdsStore? _noAds;
   StreamSubscription<dynamic>? _sub;
 
   void _onStarted(StoreStarted e, Emitter<StoreState> emit) {
@@ -38,8 +41,7 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
   Future<void> _loadPrices() async {
     final ids = [
       StoreCatalog.starterPack.id,
-      for (final p in StoreCatalog.bundles)
-        if (!p.removeAds) p.id,
+      for (final p in StoreCatalog.bundles) p.id,
       for (final p in StoreCatalog.goldPacks) p.id,
       for (final p in StoreCatalog.coinPacks) p.id,
     ];
@@ -52,9 +54,8 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
     Emitter<StoreState> emit,
   ) async {
     if (state.busy) return;
-    if (e.product.removeAds ||
-        (e.product.id.startsWith('tt_') &&
-            (state.prices[e.product.id] ?? '').isEmpty)) {
+    if (e.product.id.startsWith('tt_') &&
+        (state.prices[e.product.id] ?? '').isEmpty) {
       emit(
         state.copyWith(result: const StorePurchaseFailed(unavailable: true)),
       );
@@ -78,6 +79,7 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
       return;
     }
     await _progress.grantProduct(e.product, starter: e.starter);
+    if (e.product.removeAds) await _noAds?.activate();
     emit(
       state.copyWith(
         busy: false,

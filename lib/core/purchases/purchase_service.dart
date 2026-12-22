@@ -36,6 +36,11 @@ abstract class PurchaseService implements SessionHook {
 
   /// Coin paketi gibi tüketilebilir ürünü satın alır.
   Future<ProductPurchaseOutcome> purchaseProduct(String productId);
+
+  /// Satın alımları mağazadan geri yükler; sahip olunan tek seferlik ürün
+  /// kimliklerini döner (ör. reklamsız paket). Mağazaya ulaşılamazsa hata
+  /// fırlatır.
+  Future<Set<String>> restoreProducts();
 }
 
 /// Sunucu ucu çağrıları (backend şablonu: GET /me/entitlements, POST
@@ -64,6 +69,7 @@ class MockPurchaseService extends PurchaseService {
   );
 
   Entitlements _current;
+  final Set<String> _owned = {};
   final _controller = StreamController<Entitlements>.broadcast();
 
   void _set(Entitlements e) {
@@ -101,8 +107,13 @@ class MockPurchaseService extends PurchaseService {
       const {};
 
   @override
-  Future<ProductPurchaseOutcome> purchaseProduct(String productId) async =>
-      ProductPurchaseOutcome.purchased;
+  Future<ProductPurchaseOutcome> purchaseProduct(String productId) async {
+    _owned.add(productId);
+    return ProductPurchaseOutcome.purchased;
+  }
+
+  @override
+  Future<Set<String>> restoreProducts() async => {..._owned};
 
   @override
   Future<void> onSignedIn(String backendUserId) async {}

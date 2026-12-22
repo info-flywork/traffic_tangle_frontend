@@ -219,6 +219,11 @@ abstract class LocaleKeys {
   static const settings_restore_label = 'settings.restore_label';
   static const settings_help_label = 'settings.help_label';
   static const settings_privacy_label = 'settings.privacy_label';
+  static const settings_privacy_options_label =
+      'settings.privacy_options_label';
+  static const settings_restore_success = 'settings.restore_success';
+  static const settings_restore_nothing = 'settings.restore_nothing';
+  static const settings_restore_failed = 'settings.restore_failed';
   static const settings = 'settings';
   static const splash_brand_name = 'splash.brand_name';
   static const splash = 'splash';
@@ -301,6 +306,8 @@ abstract class LocaleKeys {
   static const lives_store_label = 'lives.store_label';
   static const lives_store_full = 'lives.store_full';
   static const lives_lost = 'lives.lost';
+  static const lives_watch_ad = 'lives.watch_ad';
+  static const lives_ad_not_finished = 'lives.ad_not_finished';
   static const store_coming_soon = 'store.coming_soon';
   static const store_purchase_failed = 'store.purchase_failed';
   static const store_purchase_unavailable = 'store.purchase_unavailable';

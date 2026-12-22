@@ -212,7 +212,11 @@
     "remove_ads_label": "Reklamları Kaldır",
     "restore_label": "Satın Alımları Geri Yükle",
     "help_label": "Yardım",
-    "privacy_label": "Gizlilik Politikası"
+    "privacy_label": "Gizlilik Politikası",
+    "privacy_options_label": "Gizlilik Seçenekleri",
+    "restore_success": "Satın alımların geri yüklendi. Reklamsız oyun açık.",
+    "restore_nothing": "Geri yüklenecek bir satın alım bulunamadı.",
+    "restore_failed": "Geri yükleme yapılamadı. İnternetini kontrol edip tekrar dene."
   },
   "splash": {
     "brand_name": "flywork"
@@ -257,7 +261,9 @@
     "store_title": "CANLAR",
     "store_label": "5 Can",
     "store_full": "Canların zaten dolu.",
-    "lost": "Bir can kaybettin"
+    "lost": "Bir can kaybettin",
+    "watch_ad": "Reklam izle, 1 can kazan",
+    "ad_not_finished": "Reklam sonuna kadar izlenmedi, can eklenmedi."
   },
   "store": {
     "title": "Mağaza",
