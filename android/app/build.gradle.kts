@@ -15,7 +15,8 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.example.traffic_tangle"
-    compileSdk = flutter.compileSdkVersion
+    // lifecycle 2.11 (google_mobile_ads) compose parçaları 37 istiyor
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
