@@ -35,24 +35,50 @@ class _StoreConfirmPopup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final name = _boosterName(booster.type);
-    return AppPopupCard(
+    return CandyCard(
+      theme: CandyTheme.pause,
       onClose: () => Navigator.pop(context, false),
       child: _popupBody(
-        AppPopupHeader(
-          art: _boosterArt(booster.type).image(fit: BoxFit.contain),
+        CandyHeader(
+          art: Stack(
+            alignment: Alignment.center,
+            children: [
+              _boosterArt(booster.type).image(height: 104, fit: BoxFit.contain),
+              Positioned(
+                bottom: 4,
+                right: 0,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 4,
+                  ),
+                  decoration: _gloss(
+                    const [Color(0xFFFF819A), Color(0xFFEC104A)],
+                    17,
+                    const Color(0xFF971033),
+                  ),
+                  child: _word(
+                    '×${booster.quantity}',
+                    17,
+                    edge: const Color(0xFF8D143C),
+                  ),
+                ),
+              ),
+            ],
+          ),
           title: name,
           body: LocaleKeys.store_confirm_short_body.tr(
             args: ['${booster.quantity}', name, '${booster.price}'],
           ),
         ),
         [
-          AppPopupButton(
+          CandyButton(
             label: LocaleKeys.store_confirm_buy_short.tr(),
             style: AppPopupButtonStyle.green,
             price: booster.price,
             onTap: () => Navigator.pop(context, true),
           ),
-          AppPopupButton(
+          CandyButton(
             label: LocaleKeys.store_confirm_cancel.tr(),
             style: AppPopupButtonStyle.secondary,
             onTap: () => Navigator.pop(context, false),
@@ -73,9 +99,10 @@ class _StoreSuccessPopup extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = result;
     final (art, body) = switch (r) {
-      StoreCoinsAdded(:final coins) => (
-        Assets.images.imgStoreCoins2,
-        LocaleKeys.store_success_coins_short.tr(args: [_thousands(coins)]),
+      StoreCoinsAdded(:final coins, :final contents) => (
+        const AssetGenImage('assets/images/shop_pile.png'),
+        contents ??
+            LocaleKeys.store_success_coins_short.tr(args: [_thousands(coins)]),
       ),
       StoreBoosterAdded(:final type) => (
         _boosterArt(type),
@@ -90,33 +117,26 @@ class _StoreSuccessPopup extends StatelessWidget {
       StorePurchaseFailed() ||
       StoreLivesAdded() ||
       StoreLivesFull() => (
-        Assets.images.imgStoreCoinsS,
+        const AssetGenImage('assets/images/shop_stack.png'),
         '',
       ),
     };
-    return AppPopupCard(
+    return CandyCard(
+      theme: CandyTheme.win,
       child: _popupBody(
-        AppPopupHeader(
+        CandyHeader(
           art: art.image(fit: BoxFit.contain),
           title: LocaleKeys.store_success_title.tr(),
           body: body,
         ),
         [
-          AppPopupButton(
+          CandyButton(
             label: LocaleKeys.store_success_ok.tr(),
+            symbol: Icons.check_rounded,
             style: AppPopupButtonStyle.game,
             onTap: () => Navigator.pop(context),
           ),
         ],
-        middle: Container(
-          width: 40,
-          height: 40,
-          decoration: const BoxDecoration(
-            color: Color(0xFF3CC23A),
-            shape: BoxShape.circle,
-          ),
-          child: const Icon(Icons.check_rounded, color: Colors.white, size: 26),
-        ),
       ),
     );
   }
@@ -130,16 +150,19 @@ class _StoreNoCoinPopup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppPopupCard(
+    return CandyCard(
+      theme: CandyTheme.timeout,
       onClose: () => Navigator.pop(context),
       child: _popupBody(
-        AppPopupHeader(
-          art: Assets.images.imgStoreCoinsS.image(fit: BoxFit.contain),
+        CandyHeader(
+          art: const AssetGenImage(
+            'assets/images/shop_stack.png',
+          ).image(fit: BoxFit.contain),
           title: LocaleKeys.store_no_coin_title.tr(),
           body: LocaleKeys.store_no_coin_body.tr(args: ['$missing']),
         ),
         [
-          AppPopupButton(
+          CandyButton(
             label: LocaleKeys.store_confirm_cancel.tr(),
             style: AppPopupButtonStyle.secondary,
             onTap: () => Navigator.pop(context),

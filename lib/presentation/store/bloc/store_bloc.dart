@@ -38,6 +38,9 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
   Future<void> _loadPrices() async {
     final ids = [
       StoreCatalog.starterPack.id,
+      for (final p in StoreCatalog.bundles)
+        if (!p.removeAds) p.id,
+      for (final p in StoreCatalog.goldPacks) p.id,
       for (final p in StoreCatalog.coinPacks) p.id,
     ];
     final prices = await _purchases.productPrices(ids);
@@ -49,6 +52,14 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
     Emitter<StoreState> emit,
   ) async {
     if (state.busy) return;
+    if (e.product.removeAds ||
+        (e.product.id.startsWith('tt_') &&
+            (state.prices[e.product.id] ?? '').isEmpty)) {
+      emit(
+        state.copyWith(result: const StorePurchaseFailed(unavailable: true)),
+      );
+      return;
+    }
     emit(state.copyWith(busy: true));
     final outcome = await _purchases.purchaseProduct(e.product.id);
     if (outcome != ProductPurchaseOutcome.purchased) {
@@ -71,7 +82,10 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
       state.copyWith(
         busy: false,
         progress: _progress.current,
-        result: StoreCoinsAdded(e.product.coins),
+        result: StoreCoinsAdded(
+          e.product.totalCoins,
+          e.product.title.isEmpty ? null : e.product.contents,
+        ),
       ),
     );
   }

@@ -73,6 +73,9 @@ class AppCleanShell extends StatelessWidget {
 
 /// Figma TabBar: lacivert sekmeler, etkin sekme yükseltilmiş sarı.
 class AppTabBar extends StatelessWidget {
+  static const double baseHeight = 80;
+  static const double rise = 32;
+
   const AppTabBar({required this.active, this.onPlay, super.key});
 
   final AppTab active;
@@ -98,7 +101,7 @@ class AppTabBar extends StatelessWidget {
             onTap: onTap,
             child: on
                 ? Container(
-                    height: 112 + bottom,
+                    height: baseHeight + rise + bottom,
                     padding: EdgeInsets.only(bottom: bottom + 10),
                     decoration: BoxDecoration(
                       borderRadius: const BorderRadius.vertical(
@@ -118,17 +121,23 @@ class AppTabBar extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         icon.image(width: 84, height: 70),
-                        Text(
-                          label.toUpperCase(),
-                          style: AppCleanText.heavy(
-                            17,
-                          ).copyWith(shadows: AppCleanText.shadow),
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              label.toUpperCase(),
+                              maxLines: 1,
+                              style: AppCleanText.heavy(
+                                17,
+                              ).copyWith(shadows: AppCleanText.shadow),
+                            ),
+                          ),
                         ),
                       ],
                     ),
                   )
                 : Container(
-                    height: 80 + bottom,
+                    height: baseHeight + bottom,
                     padding: EdgeInsets.only(top: 12, bottom: bottom),
                     alignment: Alignment.topCenter,
                     decoration: BoxDecoration(
@@ -179,7 +188,22 @@ class AppTabBar extends StatelessWidget {
   }
 }
 
-/// Figma StatPill (Coin): koyu hap, turuncu +, değer, coin.
+const homeStatDecoration = BoxDecoration(
+  borderRadius: BorderRadius.all(Radius.circular(20)),
+  border: Border.fromBorderSide(
+    BorderSide(color: Color(0xFF94BCFF), width: 1.7),
+  ),
+  gradient: LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF17255B), Color(0xFF315DB4), Color(0xFF527CE2)],
+  ),
+  boxShadow: [
+    BoxShadow(color: Color(0xFF182375), offset: Offset(0, 3)),
+    BoxShadow(color: Color(0x55251669), blurRadius: 6, offset: Offset(0, 5)),
+  ],
+);
+
 class AppCoinStatPill extends StatelessWidget {
   const AppCoinStatPill({required this.coins, this.onPlus, super.key});
 
@@ -191,36 +215,43 @@ class AppCoinStatPill extends StatelessWidget {
     return AppPressable(
       onTap: onPlus,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(4, 4, 6, 4),
-        decoration: BoxDecoration(
-          color: const Color(0xFF181E3E),
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: const [
-            BoxShadow(color: Color(0xFF080C1E), offset: Offset(0, 3)),
-          ],
-        ),
+        padding: const EdgeInsets.fromLTRB(1, 1, 4, 1),
+        decoration: homeStatDecoration,
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          spacing: 8,
+          spacing: 3,
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFF951E),
-                borderRadius: BorderRadius.circular(8),
-                boxShadow: const [
-                  BoxShadow(color: Color(0xFFBE5A0A), offset: Offset(0, 2)),
-                ],
-              ),
-              child: Text('+', style: AppCleanText.heavy(20)),
-            ),
+            Image.asset('assets/images/shop_coin.png', width: 36, height: 36),
             Text(
               '$coins',
               style: AppCleanText.heavy(
                 18,
               ).copyWith(shadows: AppCleanText.shadow),
             ),
-            Assets.icons.icStatCoin.svg(width: 22, height: 22),
+            Container(
+              width: 25,
+              height: 25,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFFE2FF79)),
+                gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFFCDFF41), Color(0xFF42BB04)],
+                ),
+                boxShadow: const [
+                  BoxShadow(color: Color(0xFF126916), offset: Offset(0, 2)),
+                ],
+              ),
+              child: const Icon(
+                Icons.add_rounded,
+                color: Colors.white,
+                size: 22,
+                shadows: [
+                  Shadow(color: Color(0xFF23742A), offset: Offset(0, 1)),
+                ],
+              ),
+            ),
           ],
         ),
       ),

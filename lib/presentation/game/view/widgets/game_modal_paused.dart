@@ -13,7 +13,7 @@ class _PausedModal extends StatelessWidget {
     final bloc = context.read<GameBloc>();
     final level = '${state.snapshot.levelNumber}';
     return _ModalBody(
-      header: AppPopupHeader(
+      header: CandyHeader(
         art: Assets.images.imgPopPause.image(fit: BoxFit.contain),
         title: LocaleKeys.game_paused_title.tr(),
         body: LocaleKeys.game_paused_body_clock.tr(
@@ -22,16 +22,16 @@ class _PausedModal extends StatelessWidget {
       ),
       middle: const _SettingsToggles(),
       buttons: [
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_cta_resume.tr(),
           style: AppPopupButtonStyle.game,
           onTap: () => bloc.add(const GameCardClosed()),
         ),
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_cta_restart.tr(),
           onTap: () => bloc.add(const GameRestarted()),
         ),
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_cta_exit_level.tr(),
           style: AppPopupButtonStyle.danger,
           onTap: () => bloc.add(const GameCityTapped()),
@@ -58,16 +58,19 @@ class _SettingsToggles extends StatelessWidget {
           spacing: 12,
           children: [
             _ToggleTile(
+              label: LocaleKeys.settings_sound_label.tr(),
               icon: Assets.icons.icToggleSound,
               on: s.soundEffects,
               onTap: () => repo.setSoundEffects(value: !s.soundEffects),
             ),
             _ToggleTile(
+              label: LocaleKeys.settings_music_label.tr(),
               icon: Assets.icons.icToggleMusic,
               on: s.music,
               onTap: () => repo.setMusic(value: !s.music),
             ),
             _ToggleTile(
+              label: LocaleKeys.settings_vibration_label.tr(),
               icon: Assets.icons.icToggleHaptics,
               on: s.vibration,
               onTap: () => repo.setVibration(value: !s.vibration),
@@ -81,11 +84,13 @@ class _SettingsToggles extends StatelessWidget {
 
 class _ToggleTile extends StatelessWidget {
   const _ToggleTile({
+    required this.label,
     required this.icon,
     required this.on,
     required this.onTap,
   });
 
+  final String label;
   final SvgGenImage icon;
   final bool on;
   final VoidCallback onTap;
@@ -93,6 +98,7 @@ class _ToggleTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
+      label: label,
       toggled: on,
       button: true,
       child: AppPressable(
@@ -103,20 +109,35 @@ class _ToggleTile extends StatelessWidget {
           height: 54,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: on ? const Color(0xFF2F7BEA) : const Color(0xFFE9E9EE),
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: on ? const Color(0xFF1B55B5) : const Color(0xFFC4CEE2),
-                offset: const Offset(0, 4),
-              ),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: on
+                  ? const [
+                      Color(0xFFB5FBFF),
+                      Color(0xFF20C6FF),
+                      Color(0xFF1464F5),
+                    ]
+                  : const [
+                      Color(0xFFCDD8ED),
+                      Color(0xFF8390B9),
+                      Color(0xFF505D88),
+                    ],
+            ),
+            border: Border.all(
+              color: on ? const Color(0xFF84EDFF) : const Color(0xFFA7B6D4),
+              width: 2,
+            ),
+            borderRadius: BorderRadius.circular(17),
+            boxShadow: const [
+              BoxShadow(color: Color(0xFF192574), offset: Offset(0, 4)),
             ],
           ),
           child: icon.svg(
             width: 24,
             height: 24,
             colorFilter: ColorFilter.mode(
-              on ? Colors.white : const Color(0xFF8E8E93),
+              on ? Colors.white : const Color(0xFFDBE2F4),
               BlendMode.srcIn,
             ),
           ),

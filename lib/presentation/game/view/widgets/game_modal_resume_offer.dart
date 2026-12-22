@@ -11,7 +11,7 @@ class _ResumeOfferModal extends StatelessWidget {
     final bloc = context.read<GameBloc>();
     final snap = state.snapshot;
     return _ModalBody(
-      header: AppPopupHeader(
+      header: CandyHeader(
         art: Assets.images.imgPopPause.image(fit: BoxFit.contain),
         title: LocaleKeys.game_resume_title.tr(),
         body: LocaleKeys.game_resume_body.tr(
@@ -23,17 +23,18 @@ class _ResumeOfferModal extends StatelessWidget {
         ),
       ),
       buttons: [
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_resume_continue.tr(),
           style: AppPopupButtonStyle.game,
           onTap: () => bloc.add(const GameResumeSavedTapped()),
         ),
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_resume_restart.tr(),
           onTap: () => bloc.add(const GameRestarted()),
         ),
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_cta_return_city.tr(),
+          symbol: Icons.home_rounded,
           style: AppPopupButtonStyle.secondary,
           onTap: () => bloc.add(const GameCityTapped()),
         ),

@@ -10,7 +10,7 @@ class _ResetConfirmModal extends StatelessWidget {
   Widget build(BuildContext context) {
     final bloc = context.read<GameBloc>();
     return _ModalBody(
-      header: AppPopupHeader(
+      header: CandyHeader(
         art: Assets.images.imgPopExit.image(fit: BoxFit.contain),
         title: LocaleKeys.game_reset_title.tr(),
         body: LocaleKeys.game_reset_body.tr(
@@ -18,12 +18,13 @@ class _ResetConfirmModal extends StatelessWidget {
         ),
       ),
       buttons: [
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_reset_confirm.tr(),
+          symbol: Icons.refresh_rounded,
           style: AppPopupButtonStyle.danger,
           onTap: () => bloc.add(const GameRestarted()),
         ),
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_reset_cancel.tr(),
           style: AppPopupButtonStyle.secondary,
           onTap: () => bloc.add(const GameCardClosed()),

@@ -14,6 +14,9 @@ import 'package:traffic_tangle/domain/game/game_config.dart';
 import 'package:traffic_tangle/domain/game/game_session.dart';
 import 'package:traffic_tangle/domain/game/level_generator.dart';
 
+import 'package:traffic_tangle/domain/store/store_catalog.dart';
+import 'package:traffic_tangle/domain/progress/lives.dart';
+
 void main() {
   late ProgressRepository repo;
   late LevelRepository levels;
@@ -26,6 +29,48 @@ void main() {
       SharedPrefManager.instance,
       levels,
       LocalProgressRemote(),
+    );
+  });
+
+  test('Karo altınları sonuca ve bakiyeye bir kez eklenir', () async {
+    final start = repo.current.coins;
+    final result = await repo.completeLevel(5, movesUsed: 12, goldTiles: 2);
+    expect(result.coinsEarned, GameConfig.levelReward + 2);
+    expect(repo.current.coins, start + result.coinsEarned);
+    expect(result.coinBalance, repo.current.coins);
+  });
+  test('Boost paketi üç güçlendiriciden ikişer adet verir', () async {
+    final pack = StoreCatalog.bundles.singleWhere((p) => p.id == 'tt_boost_v1');
+    final before = repo.current;
+    await repo.grantProduct(pack);
+    final after = repo.current;
+    expect(after.coins - before.coins, 6600);
+    expect(pack.unlimitedHours, 1);
+    expect(after.freezeTimeCount - before.freezeTimeCount, 2);
+    expect(after.magicWandCount - before.magicWandCount, 2);
+    expect(after.colorBoxCount - before.colorBoxCount, 2);
+  });
+
+  test('Mega paket bonus, stok, süre ve kayıt', () async {
+    final p = StoreCatalog.bundles.firstWhere((p) => p.unlimitedHours == 3);
+    final old = repo.current;
+    await repo.grantProduct(p);
+    final after = repo.current;
+    expect(after.coins, old.coins + 11000);
+    expect(after.magicWandCount, old.magicWandCount + 3);
+    expect(after.freezeTimeCount, old.freezeTimeCount + 3);
+    expect(after.colorBoxCount, old.colorBoxCount + 3);
+    expect(PlayerProgress.fromJson(after.toJson()), after);
+    final end = DateTime.fromMillisecondsSinceEpoch(after.unlimitedUntil);
+    expect(
+      Lives.lose(after, end.subtract(const Duration(seconds: 1))).lives,
+      5,
+    );
+    expect(Lives.lose(after, end).lives, 4);
+    await repo.grantProduct(p);
+    expect(
+      repo.current.unlimitedUntil - after.unlimitedUntil,
+      const Duration(hours: 3).inMilliseconds,
     );
   });
 

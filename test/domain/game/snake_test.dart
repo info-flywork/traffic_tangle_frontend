@@ -25,6 +25,32 @@ void main() {
     ],
   );
 
+  test('Yanlış kapı kontrolü iki uçta dış rengi kullanır, duvarı ayırır', () {
+    final s = GameSession(
+      LevelDefinition(
+        number: 99,
+        timeLimitSeconds: 60,
+        rows: 3,
+        cols: 3,
+        cars: [
+          CarSpec.snake(
+            id: 0,
+            color: CarColor.red,
+            shell: CarColor.blue,
+            body: const [(1, 0), (1, 1), (1, 2)],
+          ),
+        ],
+        gates: const [
+          Gate(id: 0, side: GateSide.left, index: 1, color: CarColor.blue),
+          Gate(id: 1, side: GateSide.right, index: 1, color: CarColor.red),
+        ],
+      ),
+    );
+    expect(s.isWrongSnakeGate(0, (0, -1), fromTail: false), isFalse);
+    expect(s.isWrongSnakeGate(0, (0, 1), fromTail: true), isTrue);
+    expect(s.isWrongSnakeGate(0, (1, 0), fromTail: true), isFalse);
+  });
+
   test('yolu kapalı yılan reddedilir, yol açılınca kıvrılarak çıkar', () {
     final s = GameSession(level());
     // Kuyruk ucu da (5,3) kırmızının arkasından dolaşamaz: (3,0) dolu.

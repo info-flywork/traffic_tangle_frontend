@@ -120,7 +120,9 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     MoveOutcome Function() action,
     Emitter<GameState> emit,
   ) async {
+    final before = s.session.collectedGold.length;
     final events = action().events;
+    if (s.session.collectedGold.length > before) feedback.onCoins();
     feedback.onEvents(events);
     final moved = events.any(
       (e) =>

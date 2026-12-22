@@ -8,12 +8,13 @@ sealed class StoreResult extends Equatable {
 }
 
 final class StoreCoinsAdded extends StoreResult {
-  const StoreCoinsAdded(this.coins);
+  const StoreCoinsAdded(this.coins, [this.contents]);
+  final String? contents;
 
   final int coins;
 
   @override
-  List<Object?> get props => [coins];
+  List<Object?> get props => [coins, contents];
 }
 
 final class StoreBoosterAdded extends StoreResult {

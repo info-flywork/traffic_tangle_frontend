@@ -20,15 +20,14 @@ class _FreezeTool extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final image = Assets.images.imgBoostFreeze;
+    const image = 'assets/images/candy_freeze.png';
     final label = LocaleKeys.game_tool_freeze_label.tr();
     final bloc = context.read<GameBloc>();
-    return _BoosterTile(
+    return CandyBooster(
       key: const Key('game_tool_freeze'),
       image: image,
       label: label,
-      pill: _StockPill(state.freezeCount),
-      dimmed: state.freezeCount == 0,
+      count: state.freezeCount,
       onTap: !_toolsActive(state)
           ? null
           : state.freezeCount > 0
@@ -45,14 +44,13 @@ class _WandTool extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final image = Assets.images.imgBoostWand;
+    const image = 'assets/images/candy_wand.png';
     final label = LocaleKeys.game_tool_magic_label.tr();
     final bloc = context.read<GameBloc>();
-    return _BoosterTile(
+    return CandyBooster(
       image: image,
       label: label,
-      pill: _StockPill(state.wandCount),
-      dimmed: state.wandCount == 0,
+      count: state.wandCount,
       highlighted: state.phase == GamePhase.wandPicking,
       onTap: !_toolsActive(state)
           ? null
@@ -70,13 +68,14 @@ class _ColorBoxTool extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final image = Assets.images.imgBoostColorbox;
+    const image = 'assets/images/candy_colorbox.png';
     final label = LocaleKeys.game_tool_color_label.tr();
     final bloc = context.read<GameBloc>();
-    return _BoosterTile(
+    return CandyBooster(
       image: image,
       label: label,
-      pill: _StockPill(state.colorBoxCount),
+      key: const Key('game_tool_colorbox'),
+      count: state.colorBoxCount,
       highlighted: state.phase == GamePhase.colorPicking,
       onTap: !_toolsActive(state)
           ? null
@@ -95,10 +94,11 @@ class _HintTool extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bloc = context.read<GameBloc>();
-    return _BoosterTile(
-      image: Assets.images.imgBoostHint,
+    return CandyBooster(
+      image: 'assets/images/candy_hint.png',
+      free: state.hintPrice == 0,
       label: LocaleKeys.game_tool_hint_label.tr(),
-      pill: _StockPill(state.hintCount),
+      count: state.hintCount,
       onTap: !_toolsActive(state)
           ? null
           // İlk bölümlerde ipucu ücretsiz (fiyat 0).

@@ -1,8 +1,25 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:traffic_tangle/domain/game/board.dart';
 import 'package:traffic_tangle/domain/game/game_snapshot.dart';
 import 'package:traffic_tangle/domain/game/level.dart';
+
+import 'package:vector_math/vector_math_64.dart' show Matrix4;
+
+/// Sahne ve düzlemsel çizimler aynı kamera merkezini kullanır.
+abstract final class BoardCamera {
+  static const double tilt = 14 * math.pi / 180;
+  static const double fov = 22 * math.pi / 180;
+  static const padding = 64.0;
+  static double distance(double height) =>
+      (height + 2 * padding) / (2 * math.tan(fov / 2));
+
+  /// Merkeze göre y ekseni kameraya yaklaşır, uzak kenar daralır.
+  static Matrix4 ground(double height) => Matrix4.identity()
+    ..setEntry(1, 1, math.cos(tilt))
+    ..setEntry(3, 1, -math.sin(tilt) / distance(height));
+}
 
 /// Tahtanın ekrandaki ölçüleri ve sürüklemenin hücreye çevrilmesi.
 /// Ekran (board widget'ı) çizimi ve dokunuşu bununla yapar; kurallar motorda.

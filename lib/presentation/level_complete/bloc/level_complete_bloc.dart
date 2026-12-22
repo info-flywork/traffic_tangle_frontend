@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:traffic_tangle/core/sound/sound_manager.dart';
 import 'package:traffic_tangle/data/model/progress/result_kind.dart';
 import 'package:traffic_tangle/data/repository/progress_repository.dart';
 import 'package:traffic_tangle/presentation/level_complete/bloc/level_complete_event.dart';
@@ -7,13 +8,19 @@ import 'package:traffic_tangle/presentation/level_complete/bloc/level_complete_s
 /// Ödül repository'de `completeLevel` ile zaten kaydedildi; burada yalnızca
 /// sayaç animasyonu → butonların açılması ve çıkış yönü yönetilir.
 class LevelCompleteBloc extends Bloc<LevelCompleteEvent, LevelCompleteState> {
-  LevelCompleteBloc(this._progress) : super(const LevelCompleteInitial()) {
+  LevelCompleteBloc(this._progress, {this.sound})
+    : super(const LevelCompleteInitial()) {
     on<LevelCompleteStarted>(_onStarted);
     on<LevelCompleteAnimationFinished>(_onAnimationFinished);
     on<LevelCompleteNextRequested>(_onNextTapped);
     on<LevelCompleteReplayRequested>(_onReplayTapped);
   }
 
+  final SoundManager? sound;
+  void coinArrived(bool last) => sound?.play(
+    last ? GameSound.goldFinish : GameSound.goldTick,
+    volume: last ? 0.72 : 0.54,
+  );
   final ProgressRepository _progress;
 
   Future<void> _onStarted(

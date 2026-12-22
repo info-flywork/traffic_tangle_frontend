@@ -22,7 +22,7 @@ void main() {
     expect(progress.current.colorBoxCount, 0);
     final coins = progress.current.coins;
 
-    await tester.tap(find.text('Renk\nKutusu'));
+    await tester.tap(find.byKey(const Key('game_tool_colorbox')));
     for (var i = 0; i < 30; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -30,18 +30,31 @@ void main() {
 
     final tile = find.descendant(
       of: find.byType(StoreView),
-      matching: find.byWidgetPredicate(
-        (w) =>
-            w is Image &&
-            w.image is AssetImage &&
-            (w.image as AssetImage).assetName.contains('colorbox'),
-      ),
+      matching: find.text('Renk Kutusu'),
     );
-    await tester.ensureVisible(tile.first);
-    await tester.tap(tile.first);
+    await tester.scrollUntilVisible(
+      tile,
+      140,
+      scrollable: find
+          .descendant(
+            of: find.byType(StoreView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(tile);
+    await tester.pumpAndSettle();
+    await tester.tap(tile);
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
+    await tester.tap(find.text('Vazgeç'));
+    await tester.pumpAndSettle();
+    expect(progress.current.colorBoxCount, 0);
+    expect(progress.current.coins, coins);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Satın Al').last);
     for (var i = 0; i < 20; i++) {
       await tester.pump(const Duration(milliseconds: 100));

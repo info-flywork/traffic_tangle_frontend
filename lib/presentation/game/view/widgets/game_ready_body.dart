@@ -17,12 +17,18 @@ class GameReadyBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = state;
     return ColoredBox(
-      color: const Color(0xFF3A3FD8),
+      color: const Color(0xFF548CF8),
       child: Stack(
         children: [
-          // Figma Redesign – Clean: mor→mavi desenli arka plan.
-          Positioned.fill(
-            child: worldBackground(s.level.number).image(fit: BoxFit.cover),
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage('assets/images/puzzle_sky.png'),
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
           ),
           Positioned.fill(
             // Kaydırmasız gövde: tahta kalan alana sığacak kadar küçülür,

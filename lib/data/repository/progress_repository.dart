@@ -88,6 +88,7 @@ class ProgressRepository {
     int levelNumber, {
     required int movesUsed,
     int durationMs = 0,
+    int goldTiles = 0,
   }) async {
     final p = current;
     final first = !p.completedLevels.contains(levelNumber);
@@ -101,7 +102,8 @@ class ProgressRepository {
     final finaleBonus = finale ? GameConfig.finaleReward : 0;
     final stars = first ? GameConfig.starsPerLevel : 0;
     final boosters = first && worldEnd ? GameConfig.boosterPerWorld : 0;
-    final earned = GameConfig.levelReward + worldBonus + finaleBonus;
+    final bonus = levelNumber % 5 == 0 ? goldTiles.clamp(0, 3) : 0;
+    final earned = GameConfig.levelReward + bonus + worldBonus + finaleBonus;
     final next = (levelNumber + 1).clamp(1, GameConfig.levelCount);
     final updated = p.copyWith(
       coins: p.coins + earned,
@@ -122,6 +124,7 @@ class ProgressRepository {
         levelNumber,
         movesUsed: movesUsed,
         durationMs: durationMs,
+        goldTiles: bonus,
       ),
     );
     await clearSavedGame();
@@ -137,6 +140,7 @@ class ProgressRepository {
       levelNumber: levelNumber,
       movesUsed: movesUsed,
       starsEarned: stars,
+      coinsEarned: GameConfig.levelReward + bonus,
       worldBonus: worldBonus,
       finaleBonus: finaleBonus,
       coinBalance: updated.coins,
@@ -220,10 +224,18 @@ class ProgressRepository {
     bool starter = false,
   }) async {
     final p = current;
-    await _addStoreCoinDelta(product.coins);
+    final now = AppClock.now().millisecondsSinceEpoch;
+    final start = p.unlimitedUntil > now ? p.unlimitedUntil : now;
+    await _addStoreCoinDelta(product.totalCoins);
     await _write(
       p.copyWith(
-        coins: p.coins + product.coins,
+        coins: p.coins + product.totalCoins,
+        colorBoxCount: p.colorBoxCount + product.colorBox,
+        unlimitedUntil: product.unlimitedHours == 0
+            ? null
+            : start + Duration(hours: product.unlimitedHours).inMilliseconds,
+        lives: product.unlimitedHours > 0 ? GameConfig.maxLives : null,
+        livesUpdatedAtMs: product.unlimitedHours > 0 ? 0 : null,
         freezeTimeCount: p.freezeTimeCount + product.freezeTime,
         magicWandCount: p.magicWandCount + product.magicWand,
         starterPackBought: starter || p.starterPackBought,
@@ -355,6 +367,7 @@ class ProgressRepository {
       magicWandCount: local.magicWandCount,
       colorBoxCount: local.colorBoxCount,
       hintCount: local.hintCount,
+      unlimitedUntil: local.unlimitedUntil,
       lives: local.lives,
       livesUpdatedAtMs: local.livesUpdatedAtMs,
       starterPackBought: server.starterPackBought || local.starterPackBought,

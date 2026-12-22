@@ -62,7 +62,9 @@ class TrafficBoard {
         for (final b in o.bodies) b == null ? null : [...b],
       ],
       shells = [...o.shells],
-      _grid = [...o._grid];
+      _grid = [...o._grid] {
+    collected.addAll(o.collected);
+  }
 
   final LevelDefinition level;
   final List<int> pos;
@@ -106,7 +108,27 @@ class TrafficBoard {
 
   CarSpec spec(int car) => level.cars[car];
 
-  bool isFrozen(int car) => thaw[car] > 0;
+  final Set<Cell> collected = {};
+  int get departures => exitedByColor.values.fold(0, (a, b) => a + b);
+  int get countdown =>
+      ((level.rule?.count ?? 0) - departures).clamp(0, carCount);
+  bool concealed(int car) {
+    final rule = level.rule;
+    return rule != null &&
+        (rule.car == car || rule.secondCar == car) &&
+        (rule.kind == PuzzleKind.garage || rule.kind == PuzzleKind.mystery) &&
+        countdown > 0;
+  }
+
+  bool isFrozen(int car) => thaw[car] > 0 || concealed(car);
+  bool get barrierActive =>
+      level.rule?.kind == PuzzleKind.barrier && countdown > 0;
+  void collect(Cell cell) {
+    final rule = level.rule;
+    if (rule?.kind == PuzzleKind.gold && rule!.cells.contains(cell)) {
+      collected.add(cell);
+    }
+  }
 
   /// Tahtada kalan araç sayısı.
   int get remaining => exited.where((e) => !e).length;
@@ -132,8 +154,28 @@ class TrafficBoard {
   /// Hücredeki araç; boşsa -1, gri blok [block].
   int carAt(int row, int col) => _grid[row * cols + col];
 
-  bool isGateOpen(Gate gate) =>
-      gate.lock == null || openedGates.contains(gate.id);
+  bool isGateOpen(Gate gate) {
+    if (gate.lock != null && !openedGates.contains(gate.id)) return false;
+    final rule = level.rule;
+    if (rule == null || gate.id != rule.gate) return true;
+    if (rule.kind == PuzzleKind.key) return exited[rule.car!];
+    if (rule.kind == PuzzleKind.signal && departures.isEven) {
+      // Son kullanılabilir renk kırmızıda kalmasın.
+      for (var i = 0; i < carCount; i++) {
+        if (!exited[i] &&
+            !isFrozen(i) &&
+            colorOf(i) != gate.color &&
+            level.gates.any(
+              (g) =>
+                  g.color == colorOf(i) &&
+                  (g.lock == null || openedGates.contains(g.id)),
+            )) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
 
   /// Kilit koşulunun ilerlemesi (çıkan / gereken).
   int lockProgress(Gate gate) =>
@@ -235,6 +277,7 @@ class TrafficBoard {
   /// Yılanın ucu ([fromTail]) [cell]'e girer; gövde arkasından gelir.
   /// (Yol kontrolü çağıranda: komşu ve boş olmalı.)
   void moveSnake(int car, Cell cell, {required bool fromTail}) {
+    collect(cell);
     _paint(car, -1);
     final body = bodies[car]!;
     if (fromTail) {
@@ -288,7 +331,23 @@ class TrafficBoard {
     exited[car] = true;
     final color = level.cars[car].color;
     exitedByColor[color] = exitedByColor[color]! + 1;
+    if (level.rule case PuzzleRule(
+      kind: PuzzleKind.barrier,
+      :final count,
+      :final cells,
+    ) when departures == count) {
+      for (final (r, c) in cells) {
+        if (carAt(r, c) == block) _grid[r * cols + c] = -1;
+      }
+    }
     final opened = <Gate>[];
+    if (level.rule case PuzzleRule(
+      kind: PuzzleKind.key,
+      car: final id,
+      :final gate,
+    ) when car == id) {
+      opened.add(level.gates.firstWhere((g) => g.id == gate));
+    }
     for (final g in level.gates) {
       final lock = g.lock;
       if (lock == null || openedGates.contains(g.id)) continue;
@@ -330,7 +389,11 @@ class TrafficBoard {
 
   void _rebuildGrid() {
     _grid.fillRange(0, _grid.length, -1);
-    for (final (r, c) in [...level.blocks, ...level.holes]) {
+    for (final (r, c) in [
+      ...level.blocks,
+      ...level.holes,
+      if (barrierActive) ...level.rule!.cells,
+    ]) {
       _grid[r * cols + c] = block;
     }
     for (var i = 0; i < carCount; i++) {
@@ -341,6 +404,8 @@ class TrafficBoard {
   /// Kayıt (SavedGame.board içinde).
   Map<String, dynamic> toJson() => {
     'pos': pos,
+    if (collected.isNotEmpty)
+      'gold': [for (final (r, c) in collected) r * cols + c],
     'exited': [
       for (var i = 0; i < carCount; i++)
         if (exited[i]) i,
@@ -362,6 +427,10 @@ class TrafficBoard {
 
   /// Kayıttan geri yükler.
   void restore(Map<String, dynamic> json) {
+    collected.clear();
+    for (final id in (json['gold'] as List<dynamic>? ?? const []).cast<int>()) {
+      collect((id ~/ cols, id % cols));
+    }
     final p = (json['pos'] as List<dynamic>).cast<int>();
     final t = (json['thaw'] as List<dynamic>).cast<int>();
     for (var i = 0; i < carCount; i++) {

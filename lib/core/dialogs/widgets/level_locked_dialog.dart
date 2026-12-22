@@ -1,10 +1,7 @@
+import 'package:traffic_tangle/core/widgets/app_popup.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:traffic_tangle/core/utils/tr_suffix.dart';
-import 'package:traffic_tangle/core/widgets/app_cream_card.dart';
-import 'package:traffic_tangle/core/widgets/app_game_button.dart';
-import 'package:traffic_tangle/core/widgets/app_icon_circle_button.dart';
-import 'package:traffic_tangle/generated/assets.gen.dart';
 import 'package:traffic_tangle/generated/locale_keys.g.dart';
 
 /// Kilitli bölüm modalı (section_locked): kilit rozeti, başlık, gövde,
@@ -28,41 +25,53 @@ class LevelLockedDialog extends StatelessWidget {
       'required': '$requiredLevel',
       'required_acc': trAccusative(requiredLevel),
     };
+    final title = LocaleKeys.dialogs_level_locked_title.tr(namedArgs: args);
+    final message = LocaleKeys.dialogs_level_locked_body.tr(namedArgs: args);
+    final confirmText = LocaleKeys.dialogs_level_locked_play.tr(
+      namedArgs: args,
+    );
+    final cancelText = LocaleKeys.dialogs_level_locked_ok.tr();
+    final onConfirm = onPlay;
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      // Figma: modal ekran ortasının 10 px üstünde (alt pay 20 px fazla).
-      insetPadding: const EdgeInsets.fromLTRB(40, 24, 40, 44),
-      child: AppCreamCard(
-        width: 350,
-        closeButton: AppIconCircleButton(
-          icon: Assets.icons.icClose,
-          semanticLabel: LocaleKeys.common_close.tr(),
-          onTap: () => Navigator.of(context).pop(),
-        ),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16),
+      child: CandyCard(
+        theme: CandyTheme.pause,
+        onClose: () => Navigator.pop(context),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          spacing: 16,
           children: [
-            AppCardHeader(
-              badge: AppCardBadge(child: Assets.icons.icLock.svg(width: 48)),
-              title: LocaleKeys.dialogs_level_locked_title.tr(namedArgs: args),
-              body: LocaleKeys.dialogs_level_locked_body.tr(namedArgs: args),
+            CandyHeader(
+              title: title,
+              body: message,
+              art: const Icon(
+                Icons.lock_rounded,
+                size: 85,
+                color: Color(0xFFFFDE4F),
+                shadows: [
+                  Shadow(offset: Offset(0, 5), color: Color(0xFFAE5105)),
+                  Shadow(
+                    color: Color(0x991B1246),
+                    offset: Offset(0, 9),
+                    blurRadius: 7,
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 16),
-            AppGameButton(
-              label: LocaleKeys.dialogs_level_locked_play.tr(namedArgs: args),
-              icon: Assets.icons.icAsset3,
-              onPressed: () {
-                Navigator.of(context).pop();
-                onPlay();
+            CandyButton(
+              label: confirmText,
+              style: AppPopupButtonStyle.game,
+              onTap: () {
+                Navigator.pop(context);
+                onConfirm();
               },
             ),
-            const SizedBox(height: 16),
-            AppGameButton(
-              label: LocaleKeys.dialogs_level_locked_ok.tr(),
-              variant: AppGameButtonVariant.cream,
-              size: AppGameButtonSize.medium,
-              onPressed: () => Navigator.of(context).pop(),
+            CandyButton(
+              label: cancelText,
+              style: AppPopupButtonStyle.secondary,
+              onTap: () => Navigator.pop(context),
             ),
           ],
         ),

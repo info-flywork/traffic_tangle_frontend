@@ -71,10 +71,11 @@ class _ExitFxLayerState extends State<_ExitFxLayer> {
         serial: _serial++,
       );
       _active.add(d);
-      final life = snake != null
-          ? _DepartingSnake.durationOf(snake, car.length) +
-                _ExitFxLayer.duration
-          : _ExitFxLayer.duration + _arrival(d);
+      final burstEnd = _arrival(d) + _ExitFxLayer.duration;
+      final travel = snake == null
+          ? _ExitFxLayer.duration
+          : _DepartingSnake.durationOf(snake, car.length);
+      final life = travel > burstEnd ? travel : burstEnd;
       final end = DateTime.now().add(life);
       if (end.isAfter(_ExitFxLayer.busyUntil)) _ExitFxLayer.busyUntil = end;
       Future<void>.delayed(life, () {
@@ -85,7 +86,7 @@ class _ExitFxLayerState extends State<_ExitFxLayer> {
 
   /// Yılanın çıkmadan önceki tahtadaki yolu (diğer araçlar engel).
   SnakeRoute? _snakeRoute(CarView car, _ExitFxLayer old) {
-    final taken = <(int, int)>{...widget.blocks, ...widget.holes};
+    final taken = <(int, int)>{...old.blocks, ...old.holes};
     for (final c in old.cars) {
       if (c.id == car.id) continue;
       final body = c.body;
@@ -248,7 +249,7 @@ class _ExitFxLayerState extends State<_ExitFxLayer> {
   /// easeInCubic: yol = travel·v³ → v = ∛(mesafe / travel).
   Duration _arrival(_Departure d) {
     final snake = d.snake;
-    if (snake != null) return _DepartingSnake.arrivalOf(snake);
+    if (snake != null) return _DepartingSnake.arrivalOf(snake, d.car.length);
     final g = d.gate;
     if (g == null) return Duration.zero;
     final geo = widget.geo;
@@ -377,8 +378,7 @@ class _ExitBurst extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Kapılı çıkış: süpürge gibi kapı ağzına hava / toz çekilir; araç
-    // kapıya varınca ağızda kısa bir "fırt" parlaması.
+    // Kapıdan dışarı renkli parçacıklar, içeride kısa hız izleri.
     if (dir != Offset.zero) {
       const vs = 260.0;
       final total = delay + _ExitFxLayer.duration;
@@ -391,7 +391,7 @@ class _ExitBurst extends StatelessWidget {
           tween: Tween(begin: 0, end: 1),
           duration: total,
           builder: (context, v, _) => CustomPaint(
-            painter: _VacuumPainter(
+            painter: _GateTrailPainter(
               progress: v,
               arrive: delay.inMicroseconds / total.inMicroseconds,
               color: color,
@@ -429,11 +429,8 @@ class _ExitBurst extends StatelessWidget {
   }
 }
 
-/// Süpürge emişi: kapının önünde yay biçiminde dağılmış toz ve hava
-/// çizgileri dönerek, hızlanarak ve küçülerek kapı ağzına çekilir; ağızda
-/// dönen emiş halkası. Araç kapıya vardığında ([arrive]) ağız parlar.
-class _VacuumPainter extends CustomPainter {
-  _VacuumPainter({
+class _GateTrailPainter extends CustomPainter {
+  const _GateTrailPainter({
     required this.progress,
     required this.arrive,
     required this.color,
@@ -445,110 +442,60 @@ class _VacuumPainter extends CustomPainter {
   final Color color;
   final Offset dir;
 
-  static const int _count = 40;
-
   @override
   void paint(Canvas canvas, Size size) {
+    final t = (progress - arrive) / (1 - arrive);
+    if (t <= 0 || t >= 1) return;
     final c = size.center(Offset.zero);
-    final reach = size.shortestSide / 2;
     final side = Offset(-dir.dy, dir.dx);
-    final light = Color.lerp(color, Colors.white, 0.55)!;
-    // Emiş gücü: başta artar, araç girdikten sonra söner.
-    final power = progress < arrive
-        ? Curves.easeIn.transform(
-            (progress / math.max(arrive, 0.01)).clamp(0, 1),
-          )
-        : 1 -
-              Curves.easeOut.transform(
-                ((progress - arrive) / (1 - arrive)).clamp(0.0, 1.0),
-              );
-
-    // Toz / hava parçacıkları: her biri kendi turunda içeri çekilir.
-    for (var i = 0; i < _count; i++) {
+    final light = Color.lerp(color, Colors.white, 0.68)!;
+    final paint = Paint()..strokeCap = StrokeCap.round;
+    final flash = (1 - t * 3).clamp(0.0, 1.0);
+    if (flash > 0) {
+      final rect = Rect.fromCircle(center: c, radius: 26);
+      paint.shader = RadialGradient(
+        colors: [
+          Colors.white.withValues(alpha: 0.85 * flash),
+          color.withValues(alpha: 0.0),
+        ],
+      ).createShader(rect);
+      canvas.drawOval(rect, paint);
+      paint.shader = null;
+    }
+    for (var i = 0; i < 9; i++) {
+      final u = (t - i * 0.027) / 0.48;
+      if (u <= 0 || u >= 1) continue;
+      final tip =
+          c -
+          dir * (11 + 60 * (1 - u) * (1 - u)) +
+          side * (((i * 7) % 9) - 4).toDouble() * 3.1;
+      paint
+        ..color = light.withValues(alpha: 0.8 * math.sin(math.pi * u))
+        ..strokeWidth = 1.6 - u;
+      canvas.drawLine(tip - dir * (8 + 17 * (1 - u)), tip, paint);
+    }
+    for (var i = 0; i < 24; i++) {
       final seed = (i * 0.618034) % 1;
-      final cycle = 0.45 + 0.25 * seed;
-      final t = ((progress + seed) % cycle) / cycle; // 0 → 1: dıştan ağza
-      final k = Curves.easeInCubic.transform(t);
-      final spread = (seed - 0.5) * 2.4; // yay boyunca açı
-      final swirl = (1 - k) * 0.9 * (i.isEven ? 1 : -1);
-      final ang = spread * (1 - k) + swirl;
-      final dist = reach * (1 - k) * (0.75 + 0.25 * seed);
-      // Tahta tarafı (-dir) yönünde, yay üzerinde.
-      final radial = -dir * math.cos(ang) + side * math.sin(ang);
-      final pos = c + radial * dist;
-      final alpha = (power * (t < 0.15 ? t / 0.15 : 1) * (1 - k * 0.6)).clamp(
-        0.0,
-        1.0,
-      );
-      if (alpha <= 0.01) continue;
-      if (i % 3 == 0) {
-        // Hava çizgisi: ağza doğru uzanan kısa iz.
-        final tail = pos + radial * (16 + 34 * k);
-        canvas.drawLine(
-          pos,
-          tail,
-          Paint()
-            ..color = Colors.white.withValues(alpha: 0.75 * alpha)
-            ..strokeWidth = 4.0 * (1 - k * 0.5)
-            ..strokeCap = StrokeCap.round,
-        );
-      } else {
-        canvas.drawCircle(
-          pos,
-          (4.0 + 5.0 * seed) * (1 - k * 0.6),
-          Paint()
-            ..color = (i.isEven ? light : Colors.white).withValues(
-              alpha: 0.85 * alpha,
-            ),
-        );
-      }
-    }
-
-    // Ağızdaki dönen emiş halkası + emiş parıltısı.
-    if (power > 0.02) {
-      canvas.drawCircle(
-        c,
-        reach * 0.45,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [
-              light.withValues(alpha: 0.7 * power),
-              light.withValues(alpha: 0),
-            ],
-          ).createShader(Rect.fromCircle(center: c, radius: reach * 0.45)),
-      );
-      final ring = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 4
-        ..strokeCap = StrokeCap.round
-        ..color = Colors.white.withValues(alpha: 0.85 * power);
-      final rot = progress * math.pi * 10;
-      for (var j = 0; j < 3; j++) {
-        final rr = 14.0 + j * 10 + 4 * math.sin(progress * 30 + j);
-        canvas.drawArc(
-          Rect.fromCircle(center: c, radius: rr),
-          rot + j * 2.1,
-          1.6,
-          false,
-          ring,
-        );
-      }
-    }
-
-    // Araç girince ağızda kısa parlama.
-    final pop = (progress - arrive) / 0.18;
-    if (pop > 0 && pop < 1) {
-      final e = Curves.easeOut.transform(pop);
-      canvas.drawCircle(
-        c,
-        12 + 40 * e,
-        Paint()..color = light.withValues(alpha: 0.6 * (1 - e)),
-      );
+      final u = (t - (i % 6) * 0.047) / (0.53 + seed * 0.23);
+      if (u <= 0 || u >= 1) continue;
+      final k = 1 - (1 - u) * (1 - u);
+      final angle = (seed - 0.5) * 2.2;
+      final ray = dir * math.cos(angle) + side * math.sin(angle);
+      final pos = c + ray * (3 + k * (21 + i % 5 * 5)) + Offset(0, 13 * u * u);
+      final r = (2.3 + i % 4 * 0.65) * (1 - u);
+      paint.color = light.withValues(alpha: 1 - u);
+      canvas.drawCircle(pos, r + 0.6, paint);
+      paint.color = (i % 4 == 0 ? light : color).withValues(alpha: 1 - u);
+      canvas.drawCircle(pos, r, paint);
     }
   }
 
   @override
-  bool shouldRepaint(_VacuumPainter old) => old.progress != progress;
+  bool shouldRepaint(_GateTrailPainter old) =>
+      progress != old.progress ||
+      color != old.color ||
+      dir != old.dir ||
+      arrive != old.arrive;
 }
 
 class _PuffPainter extends CustomPainter {

@@ -25,6 +25,7 @@ class LevelCompleteAnimatingBody extends StatelessWidget {
       result: ready?.result ?? animating!.result,
       previousBalance: ready?.previousBalance ?? animating!.previousBalance,
       actionsEnabled: ready != null,
+      onCoin: context.read<LevelCompleteBloc>().coinArrived,
       onEntranceEnd: ready != null
           ? null
           : () => context.read<LevelCompleteBloc>().add(

@@ -70,7 +70,9 @@ void configureDependencies() {
     )
     ..registerLazySingleton<GameFeedback>(() => GameFeedback(getIt(), getIt()))
     ..registerFactory<GameBloc>(() => GameBloc(getIt(), getIt(), getIt()))
-    ..registerFactory<LevelCompleteBloc>(() => LevelCompleteBloc(getIt()))
+    ..registerFactory<LevelCompleteBloc>(
+      () => LevelCompleteBloc(getIt(), sound: getIt()),
+    )
     ..registerFactory<SectionSelectBloc>(
       () => SectionSelectBloc(getIt(), getIt()),
     )

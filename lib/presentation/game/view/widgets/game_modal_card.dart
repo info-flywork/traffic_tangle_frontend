@@ -37,7 +37,25 @@ class GameModalCard extends StatelessWidget {
       child: Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: AppPopupCard(onClose: onClose, child: body),
+          child: switch (state.phase) {
+            GamePhase.paused => CandyCard(
+              theme: CandyTheme.pause,
+              onClose: onClose,
+              child: body,
+            ),
+            GamePhase.outOfTime => CandyCard(
+              theme: CandyTheme.timeout,
+              onClose: onClose,
+              child: body,
+            ),
+            _ => CandyCard(
+              theme: state.phase == GamePhase.resumeOffer
+                  ? CandyTheme.pause
+                  : CandyTheme.timeout,
+              onClose: onClose,
+              child: body,
+            ),
+          },
         ),
       ),
     );

@@ -13,7 +13,7 @@ class _OutOfModal extends StatelessWidget {
     final level = '${s.snapshot.levelNumber}';
     final carsLeft = '${s.snapshot.carsLeft}';
     return _ModalBody(
-      header: AppPopupHeader(
+      header: CandyHeader(
         art: Assets.images.imgTimerClock.image(fit: BoxFit.contain),
         title: s.outOfMoves
             ? LocaleKeys.game_moves_out_title.tr()
@@ -23,7 +23,7 @@ class _OutOfModal extends StatelessWidget {
             : LocaleKeys.game_timeout_body.tr(),
       ),
       buttons: [
-        AppPopupButton(
+        CandyButton(
           label: s.outOfMoves
               ? LocaleKeys.game_add_moves.tr()
               : LocaleKeys.game_add_time.tr(),
@@ -33,7 +33,7 @@ class _OutOfModal extends StatelessWidget {
               : GameConfig.extraTimePrice,
           onTap: () => bloc.add(const GameExtraBought()),
         ),
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_retry.tr(),
           onTap: () => bloc.add(const GameRestarted()),
         ),

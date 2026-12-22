@@ -8,7 +8,6 @@ class _GateTile extends StatelessWidget {
     required this.origin,
     required this.boardHeight,
     required this.highlighted,
-    this.warned = false,
   });
 
   final GateView view;
@@ -16,7 +15,6 @@ class _GateTile extends StatelessWidget {
   final Offset origin;
   final double boardHeight;
   final bool highlighted;
-  final bool warned;
 
   /// Kapının tahta yığınındaki dikdörtgeni (2D ve 3D aynı yeri kullanır).
   static Rect rectOf(
@@ -66,7 +64,6 @@ class _GateTile extends StatelessWidget {
           width: w,
           height: h,
           highlighted: highlighted,
-          warned: warned,
         ),
       ),
     );
@@ -80,14 +77,12 @@ class _GateSprite extends StatelessWidget {
     required this.width,
     required this.height,
     required this.highlighted,
-    required this.warned,
   });
 
   final GateView view;
   final double width;
   final double height;
   final bool highlighted;
-  final bool warned;
 
   /// Rengin yerel yönü ve SVG'si.
   static (GateSide, SvgGenImage) _nativeOf(CarColor color) => switch (color) {
@@ -120,11 +115,10 @@ class _GateSprite extends StatelessWidget {
                   painter: _GatePainter(
                     color: gate.color,
                     side: gate.side,
-                    locked: view.isLocked,
+                    locked: view.isLocked && gate.lock != null,
                   ),
                 ),
         ),
-        if (warned) const _GateWarnBadge(),
       ],
     );
   }
@@ -180,7 +174,13 @@ class _GatePainter extends CustomPainter {
           ..shader = LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color.lerp(base, light, 0.35)!, base],
+            stops: const [0, 0.14, 0.58, 1],
+            colors: [
+              Color.lerp(light, Colors.white, 0.48)!,
+              light,
+              base,
+              Color.lerp(base, dark, 0.28)!,
+            ],
           ).createShader(face.outerRect),
       );
     // Lucide ikonları (24×24, 2 px çizgi): ok = chevron-*, kilit = lock.
@@ -246,28 +246,4 @@ class _GatePainter extends CustomPainter {
   @override
   bool shouldRepaint(_GatePainter old) =>
       old.color != color || old.side != side || old.locked != locked;
-}
-
-/// Yanlış kapı uyarısı: kapının köşesinde küçük kilit rozeti.
-class _GateWarnBadge extends StatelessWidget {
-  const _GateWarnBadge();
-
-  @override
-  Widget build(BuildContext context) {
-    return Positioned(
-      left: -8,
-      top: -2,
-      child: Container(
-        width: 22,
-        height: 18,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: ColorName.colorYellow4005,
-          borderRadius: BorderRadius.circular(9),
-          border: Border.all(color: ColorName.colorWhite, width: 2),
-        ),
-        child: Assets.icons.icLock.svg(width: 14, height: 14),
-      ),
-    );
-  }
 }

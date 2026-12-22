@@ -48,7 +48,8 @@ class GameActions {
             _ => args?.levelNumber ?? _progress.current.highestUnlockedLevel,
           };
     // DEV_LEVEL: yalnız test derlemesinde (--dart-define) belirli bölümü açar.
-    final level = await _levels.getLevel(number);
+    final base = await _levels.getLevel(number);
+    final level = base.copyWith(timeLimitSeconds: base.timeLimitSeconds * 2);
     final resume = args?.mode == GameLaunchMode.resume && saved != null;
     final session = resume
         ? GameSession.fromJson(level, saved.board)
@@ -226,6 +227,7 @@ class GameActions {
     return _progress.completeLevel(
       s.level.number,
       movesUsed: movesUsed,
+      goldTiles: s.session.collectedGold.length,
       durationMs: clockMs > wallMs ? clockMs : wallMs,
     );
   }

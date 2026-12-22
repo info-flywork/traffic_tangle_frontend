@@ -77,10 +77,12 @@ class _BusRig {
   final List<fs.Node> tops = [];
   final List<fs.Node> joints = [];
   final List<fs.Node> topJoints = [];
+  late final fs.Node smile;
   late final fs.Node windshield;
   late final fs.Node rear;
   late final List<fs.Node> eyes;
   late final List<fs.Node> pupils;
+  late final List<fs.Node> glints;
 
   /// Uç kapakları (köşeleri yuvarlatılmış kare burun): her uçta 2 kutu +
   /// 2 köşe silindiri.
@@ -127,10 +129,10 @@ class _Bus3DLayer extends StatefulWidget {
 
   /// Görünüm tahtadan her yönde bu kadar taşar: perspektifte yakın kenar
   /// kırpılmaz (ölçek ve hizalama aynı kalır).
-  static const double pad = 64;
+  static const double pad = BoardCamera.padding;
 
   /// Dış tepsinin kuyu kenarından taşma payı (px): 20 kenar + 9 dolgu + 2 çizgi.
-  static const double tray = 31;
+  static const double tray = 24;
 
   /// Hücre dikdörtgenleri (çerçeve koordinatları): sahnede çukur karolar.
   final List<Rect> cells;
@@ -157,8 +159,6 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
 
   static const double _hh = 0.32; // gövde yarı yüksekliği
   static const double _width = 0.88; // gövde genişliği (hücre)
-  static const double _tilt = 20 * math.pi / 180;
-  static const double _fov = 22 * math.pi / 180;
 
   @override
   void initState() {
@@ -261,8 +261,12 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
     required bool frozen,
     int tone = 0,
   }) => _mats.putIfAbsent((c, frozen, tone), () {
-    final (_, base, light) = _SnakePainter._palette(c, frozen: frozen);
-    return _mat(tone == 0 ? base : light, roughness: tone == 0 ? 0.28 : 0.2);
+    final (dark, base, light) = _SnakePainter._palette(c, frozen: frozen);
+    return _mat(switch (tone) {
+      1 => light,
+      2 => dark,
+      _ => base,
+    }, roughness: 0.22);
   });
 
   /// Otobüs yan dokusu (OpenAI ile üretildi): beyaz zemin, camlar, panel
@@ -275,7 +279,7 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
     required bool frozen,
   }) => _busMats.putIfAbsent((c, frozen), () {
     final (_, base, _) = _SnakePainter._palette(c, frozen: frozen);
-    final m = _mat(base, roughness: 0.3);
+    final m = _mat(base, roughness: 0.23);
     final tex = _sideTex;
     if (tex != null) m.baseColorTexture = tex;
     return m;
@@ -289,7 +293,8 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
     ..baseColorFactor.w = 0.85
     ..alphaMode = fs.AlphaMode.blend;
 
-  static final _glass = _mat(const Color(0xFF1A2236), roughness: 0.1);
+  static final _rail = _mat(const Color(0xFF40E4FF), roughness: .19);
+  static final _glass = _mat(const Color(0xFF132856), roughness: 0.1);
   static final _white = _mat(Colors.white);
   static final _black = _mat(const Color(0xFF0A0A10), roughness: 0.2);
   static final _lamp = _mat(const Color(0xFFFFE27A), roughness: 0.15);
@@ -303,6 +308,18 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
     topRadius: 0.5,
     bottomRadius: 0.5,
     height: 1,
+  );
+  static final _smile = _sweep(
+    [
+      for (var i = -5; i <= 5; i++)
+        vm.Vector3(.04 * (1 - i * i / 25), 0, i * .022),
+    ],
+    halfW: .015,
+    y0: -.012,
+    y1: .012,
+    rTop: .009,
+    rBottom: .004,
+    capR: .012,
   );
   static final _sphere = fs.SphereGeometry(radius: 0.5);
 
@@ -334,8 +351,8 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
   /// açık) — otobüslerle aynı kamera, aynı perspektif.
   void _addCells() {
     _addWell();
-    final top = _mat(const Color(0xFF454B98), roughness: 0.75);
-    final rim = _mat(const Color(0xFF2B2F68), roughness: 0.8);
+    final top = _mat(const Color(0xFF223769), roughness: 0.51);
+    final rim = _mat(const Color(0xFF4366A0), roughness: 0.49);
     for (final r in widget.cells) {
       final c = _world(r.center);
       final w = r.width / widget.cell;
@@ -343,16 +360,19 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
       _scene
         ..add(
           fs.Node(
-            localTransform: vm.Matrix4.translation(c + vm.Vector3(0, -0.06, 0))
-              ..scaleByVector3(vm.Vector3(w, 0.1, h)),
-            mesh: fs.Mesh(_cube, rim),
+            localTransform: vm.Matrix4.translation(
+              c + vm.Vector3(0, -0.066, 0),
+            ),
+            mesh: fs.Mesh(_roundBox(w * .975, .089, h * .975, .215), rim),
           ),
         )
         ..add(
           fs.Node(
             // Yuvarlak köşeli, hafif kabarık karo.
-            localTransform: vm.Matrix4.translation(c + vm.Vector3(0, -0.01, 0)),
-            mesh: fs.Mesh(_roundBox(w * 0.88, 0.05, h * 0.88, 0.12), top),
+            localTransform: vm.Matrix4.translation(
+              c + vm.Vector3(0, -0.041, 0),
+            ),
+            mesh: fs.Mesh(_roundBox(w * 0.926, 0.10, h * 0.926, 0.194), top),
           ),
         );
     }
@@ -446,12 +466,12 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
   void _addWell() {
     final w = widget.width / widget.cell;
     final h = widget.height / widget.cell;
-    final floor = _mat(const Color(0xFF2E3270), roughness: 0.85);
-    final rim = _mat(Colors.white, roughness: 0.4);
-    const t = 0.18; // kenar kalınlığı
-    const top = 0.16; // kenarın üst yüzü
+    final floor = _mat(const Color(0xFF061640), roughness: 0.85);
+    final rim = _rail;
+    const t = 0.065; // kenar kalınlığı
+    const top = 0.035; // kenarın üst yüzü
     const bottom = -0.12;
-    const r = 0.22; // köşe yarıçapı
+    const r = 0.075; // köşe yarıçapı
     void box(vm.Vector3 c, vm.Vector3 size, fs.Material m) => _scene.add(
       fs.Node(
         localTransform: vm.Matrix4.translation(c)..scaleByVector3(size),
@@ -484,9 +504,9 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
   /// Dikdörtgen olmayan tahta: kuyu tabanı, beyaz kenar ve tepsi hücrelerin
   /// şeklini izler (girinti yerinde arka plan görünür).
   void _addShapedWell(double t, double top, double bottom) {
-    final floor = _mat(const Color(0xFF2E3270), roughness: 0.85);
-    final trayTop = _mat(const Color(0xFFF4F0E8), roughness: 0.5);
-    final trayBase = _mat(const Color(0xFF8C7354), roughness: 0.8);
+    final floor = _mat(const Color(0xFF061640), roughness: 0.85);
+    final trayTop = _mat(const Color(0xFFF4F7FF), roughness: 0.27);
+    final trayBase = _mat(const Color(0xFF929ED8), roughness: 0.8);
     final cell = widget.cell;
     final cells = widget.cells;
     if (cells.isEmpty) return;
@@ -603,7 +623,7 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
       if (corners.length < 4) continue;
       // Köşeleri kavisle: yoğun nokta dizisi.
       final dense = <Offset>[];
-      final rad = halfPx * 0.45;
+      final rad = halfPx * 1.36;
       for (var k = 0; k < corners.length; k++) {
         final a = corners[(k - 1 + corners.length) % corners.length];
         final b = corners[k];
@@ -708,8 +728,33 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
       final closed = !flags.contains(true);
       for (final run in runs) {
         final path = [for (final p in run) _world(p)];
+        // İç kenar, boş hücrelere bakan tarafta duvarı izler.
+        final rail = <vm.Vector3>[];
+        for (var i = 0; i < path.length; i++) {
+          final tangent =
+              (path[math.min(path.length - 1, i + 1)] -
+                    path[math.max(0, i - 1)])
+                ..normalize();
+          rail.add(path[i] + vm.Vector3(tangent.z, 0, -tangent.x) * hw);
+        }
+        _scene.add(
+          fs.Node(
+            mesh: fs.Mesh(
+              _sweep(
+                rail,
+                halfW: .037,
+                y0: -.09,
+                y1: .055,
+                rTop: .032,
+                rBottom: .01,
+                capR: .012,
+              ),
+              _rail,
+            ),
+          ),
+        );
         for (final (y0, y1, m, rT) in [
-          (-0.45, 0.14, top, hw * 0.35),
+          (-0.45, 0.14, top, hw * 0.64),
           (-0.75, -0.45, base, 0.0),
         ]) {
           _scene.add(
@@ -733,7 +778,7 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
     }
   }
 
-  /// Dış tepsi: yuvarlak köşeli beyaz levha + altında kahverengi kaide.
+  /// Dış tepsi: yuvarlak köşeli beyaz levha + altında gri mavi kaide.
   /// Kuyuyla aynı perspektifte olduğu için kenarlar her yönde eşit görünür.
   void _addTray(double w, double h) {
     final m = 2 * _Bus3DLayer.tray / widget.cell;
@@ -766,8 +811,8 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
       }
     }
 
-    slab(-0.75, -0.45, 0.12, _mat(const Color(0xFF8C7354), roughness: 0.8));
-    slab(-0.45, -0.17, 0, _mat(const Color(0xFFF4F0E8), roughness: 0.5));
+    slab(-0.75, -0.45, 0.12, _mat(const Color(0xFF929ED8), roughness: 0.8));
+    slab(-0.45, -0.17, 0, _mat(const Color(0xFFF4F7FF), roughness: 0.27));
   }
 
   final List<fs.Node> _gateNodes = [];
@@ -815,15 +860,23 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
       final h =
           (shaped && !across ? _Bus3DLayer.tray : g.rect.height) / widget.cell;
       final body = _carMat(g.color, frozen: false);
-      add(
-        fs.Node(
-          // Yuvarlak kenarlı kapı bloğu.
-          localTransform: vm.Matrix4.translation(
-            vm.Vector3(c.x, (top + bottom) / 2, c.z),
+      final edge = _carMat(g.color, frozen: false, tone: 2);
+      for (final (lo, hi, scale, material) in [
+        (bottom, top - 0.085, 1.0, edge),
+        (bottom + 0.115, top, 0.96, body),
+      ]) {
+        add(
+          fs.Node(
+            localTransform: vm.Matrix4.translation(
+              vm.Vector3(c.x, (lo + hi) / 2, c.z),
+            ),
+            mesh: fs.Mesh(
+              _roundBox(w * scale, hi - lo, h * scale, 0.15),
+              material,
+            ),
           ),
-          mesh: fs.Mesh(_roundBox(w, top - bottom, h, 0.1), body),
-        ),
-      );
+        );
+      }
       final d = (_world(g.rect.center + out) - _world(g.rect.center))
         ..y = 0
         ..normalize();
@@ -867,16 +920,21 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
       final tip = vm.Vector3(c.x, y, c.z) + d * 0.1;
       for (final k in const [-1.0, 1.0]) {
         final dir = (d + sd * k)..normalize();
-        add(
-          fs.Node(
-            localTransform: _xf(
-              tip - dir * 0.13,
-              dir,
-              vm.Vector3(0.3, 0.02, 0.08),
+        for (final (height, length, width, material) in [
+          (0.0, 0.35, 0.14, edge),
+          (0.026, 0.31, 0.095, _white),
+        ]) {
+          add(
+            fs.Node(
+              localTransform: _xf(
+                tip - dir * 0.123 + vm.Vector3(0, height, 0),
+                dir,
+                vm.Vector3.all(1),
+              ),
+              mesh: fs.Mesh(_roundBox(length, 0.038, width, 0.045), material),
             ),
-            mesh: fs.Mesh(_cube, _white),
-          ),
-        );
+          );
+        }
       }
     }
   }
@@ -907,9 +965,11 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
       ..add(rig.body)
       ..add(rig.stripe);
     rig
-      ..windshield = part(_cube, _glass)
-      ..rear = part(_cube, _glass)
+      ..smile = part(_smile, _glass)
+      ..windshield = part(_roundBox(.365, .078, .63, .166), _glass)
+      ..rear = part(_roundBox(.184, .071, .49, .088), _glass)
       ..eyes = [part(_sphere, _white), part(_sphere, _white)]
+      ..glints = [part(_sphere, _white), part(_sphere, _white)]
       ..pupils = [part(_sphere, _black), part(_sphere, _black)]
       ..headlights = [part(_sphere, _lamp), part(_sphere, _lamp)]
       ..taillights = [part(_sphere, _brake), part(_sphere, _brake)]
@@ -978,7 +1038,7 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
           for (final p in pts)
             '${p.x.toStringAsFixed(3)},${p.z.toStringAsFixed(3)}',
         ].join(';') +
-        '|${lift.toStringAsFixed(3)}';
+        '|${lift.toStringAsFixed(3)}|${rig.shell != null}';
     if (rig.shapeKey == key) return;
     rig.shapeKey = key;
     final ground = [for (final p in pts) vm.Vector3(p.x, lift, p.z)];
@@ -988,20 +1048,33 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
       halfW: _width / 2,
       y0: lift + 0.03,
       y1: lift + 2 * _hh,
-      rTop: 0.16,
-      rBottom: 0.07,
+      rTop: 0.195,
+      rBottom: 0.105,
       capR: _capR,
     );
-    final inner = _spine(ground, fwd, back, 0.3);
-    rig.stripeGeo = _sweep(
-      inner,
-      halfW: 0.13,
-      y0: lift + 2 * _hh - 0.01,
-      y1: lift + 2 * _hh + 0.008,
-      rTop: 0.006,
-      rBottom: 0.003,
-      capR: 0.12,
-    );
+    // Çift renkli araçlarda iç rengi görünür tut.
+    if (rig.shell == null) {
+      rig.stripe.visible = pts.length > 1;
+      rig.stripeGeo = _roundBox(.194, .074, .354, .075);
+      rig.stripe.localTransform = _xf(
+        ground.last - back * .28 + vm.Vector3(0, 2 * _hh + .018, 0),
+        back,
+        vm.Vector3.all(1),
+      );
+    } else {
+      rig.stripe.visible = true;
+      rig.stripe.localTransform = vm.Matrix4.identity();
+      final inner = _spine(ground, fwd, back, 0.3);
+      rig.stripeGeo = _sweep(
+        inner,
+        halfW: 0.16,
+        y0: lift + 2 * _hh - 0.05,
+        y1: lift + 2 * _hh + 0.008,
+        rTop: 0.048,
+        rBottom: 0.003,
+        capR: 0.12,
+      );
+    }
     rig.body.mesh = fs.Mesh(rig.bodyGeo!, _toneMat(rig, 0));
     rig.stripe.mesh = fs.Mesh(rig.stripeGeo!, _toneMat(rig, 1));
   }
@@ -1025,7 +1098,7 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
       if ((p - clean.last).length > 1e-4) clean.add(p);
     }
     // İç köşelere yay (fillet).
-    const rc = 0.32;
+    const rc = 0.47;
     final filleted = <vm.Vector3>[clean.first];
     for (var i = 1; i < clean.length - 1; i++) {
       final p = clean[i];
@@ -1053,18 +1126,26 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
       }
     }
     filleted.add(clean.last);
-    // Düzgün örnekleme.
+    // Yay uzunluğuna göre eşit aralıklı kesitler. Kısa Bézier
+    // parçalarında örnekleme yoğunluğu aniden değişmez.
     final out = <vm.Vector3>[filleted.first];
-    const step = 0.05;
+    const spacing = 0.05;
+    var remaining = spacing;
     for (var i = 1; i < filleted.length; i++) {
       final a = filleted[i - 1];
-      final b = filleted[i];
-      final l = (b - a).length;
-      final n = math.max(1, (l / step).ceil());
-      for (var k = 1; k <= n; k++) {
-        out.add(a + (b - a) * (k / n));
+      final delta = filleted[i] - a;
+      final length = delta.length;
+      if (length < 1e-7) continue;
+      while (remaining < length) {
+        out.add(a + delta * (remaining / length));
+        remaining += spacing;
       }
+      remaining -= length;
     }
+    if (out.length > 1 && (out.last - filleted.last).length < 0.015) {
+      out.removeLast();
+    }
+    out.add(filleted.last);
     return out;
   }
 
@@ -1171,10 +1252,10 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
         normal.normalize();
         pos.addAll([p.x, p.y, p.z]);
         nor.addAll([normal.x, normal.y, normal.z]);
-        // Doku: x = yol boyunca (her 0.7 birimde bir tekrar), y = yanda
+        // Doku: x = yol boyunca (her 0.53 birimde bir tekrar), y = yanda
         // yukarıdan aşağı; tavan dokunun düz üst bandından okunur.
         final ty = ny > 0.7 ? 0.03 : 1 - ((y - y0) / (y1 - y0)).clamp(0.0, 1.0);
-        uv.addAll([s / 0.7, ty]);
+        uv.addAll([s / 0.53, ty]);
       }
       rings.add(ring);
     }
@@ -1224,6 +1305,25 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
     );
   }
 
+  static vm.Vector3 _endDirection(List<vm.Vector3> pts, int end, int step) {
+    var remaining = 0.5;
+    var sample = pts[end];
+    for (var i = end + step; i >= 0 && i < pts.length; i += step) {
+      final delta = pts[i] - sample;
+      final length = delta.length;
+      if (length >= remaining) {
+        sample = sample + delta * (remaining / length);
+        break;
+      }
+      remaining -= length;
+      sample = pts[i];
+    }
+    final direction = pts[end] - sample;
+    return direction.length > 1e-6
+        ? direction.normalized()
+        : vm.Vector3(0, 0, -step.toDouble());
+  }
+
   void _pose(_BusRig rig, _Bus3DFrame f, double lift, int seed) {
     final pts = [for (final p in f.points) _world(p, _hh + lift)];
     if (pts.isEmpty) {
@@ -1232,13 +1332,11 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
     }
     rig.root.visible = true;
     final head = pts.first;
-    final fwd = pts.length > 1
-        ? (pts[0] - pts[1]).normalized()
-        : vm.Vector3(0, 0, -1);
     final tail = pts.last;
-    final back = pts.length > 1
-        ? (pts.last - pts[pts.length - 2]).normalized()
-        : -fwd;
+    // Kısa uç parçası köşeye girerken yönü aniden 90° çevirmesin.
+    // Yarım hücre boyunca gövdeyi izleyerek iki uçta da teğeti yaklaştır.
+    final fwd = _endDirection(pts, 0, 1);
+    final back = _endDirection(pts, pts.length - 1, -1);
     final multi = pts.length > 1;
     _shape(rig, pts, fwd, back, lift);
 
@@ -1258,45 +1356,59 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
     final blink = bt < 0.22 ? 0.08 + 0.92 * ((bt - 0.11).abs() / 0.11) : 1.0;
     // Ön cam: burnun üstünde geniş koyu şerit; gözler camın içinde.
     rig.windshield.localTransform = _xf(
-      head + fwd * 0.2 + up + vm.Vector3(0, 0.006, 0),
+      head + fwd * 0.056 + up + vm.Vector3(0, 0.006, 0),
       fwd,
-      vm.Vector3(0.24, 0.012, 0.5),
+      vm.Vector3.all(1),
+    );
+    rig.smile.localTransform = _xf(
+      head + fwd * .286 + up + vm.Vector3(0, .008, 0),
+      fwd,
+      vm.Vector3.all(1),
     );
     for (var s = 0; s < 2; s++) {
       final k = s == 0 ? -1.0 : 1.0;
       final eye =
-          head + fwd * 0.19 + side * (0.14 * k) + up + vm.Vector3(0, 0.03, 0);
+          head +
+          fwd * 0.059 +
+          side * (0.137 * k) +
+          up +
+          vm.Vector3(0, 0.049, 0);
       // Kırpma ileri eksende: tepeden bakan kamerada göz yukarıdan aşağı
       // kapanıyormuş gibi görünür.
       rig.eyes[s].localTransform = _xf(
         eye,
         fwd,
-        vm.Vector3(0.21 * blink, 0.12, 0.21),
+        vm.Vector3(0.24 * blink, 0.135, 0.25),
       );
-      rig.pupils[s].visible = blink > 0.35;
+      final pupil =
+          eye +
+          fwd * ((0.025 + 0.016 * lookY) * blink) +
+          side * (0.035 * lookX) +
+          vm.Vector3(0, 0.057, 0);
+      rig.pupils[s].visible = rig.glints[s].visible = blink > 0.35;
       rig.pupils[s].localTransform = _xf(
-        eye +
-            fwd * ((0.035 + 0.02 * lookY) * blink) +
-            side * (0.045 * lookX) +
-            vm.Vector3(0, 0.035, 0),
+        pupil,
         fwd,
-        vm.Vector3(0.11 * blink, 0.07, 0.11),
+        vm.Vector3(0.135 * blink, 0.083, 0.137),
       );
+      rig.glints[s].localTransform = vm.Matrix4.translation(
+        pupil + vm.Vector3(-0.019, 0.038, -0.015),
+      )..scaleByVector3(vm.Vector3.all(0.039));
       // Farlar: ön köşelerde sarı; arkada kırmızı stop lambaları.
       rig.headlights[s].localTransform = vm.Matrix4.translation(
-        head + fwd * 0.38 + side * (0.24 * k) + up * 0.45,
-      )..scaleByVector3(vm.Vector3.all(0.11));
+        head + fwd * 0.325 + side * (0.248 * k) + up * 0.93,
+      )..scaleByVector3(vm.Vector3.all(0.135));
       final bs = vm.Vector3(-back.z, 0, back.x);
       rig.taillights[s].visible = multi;
       rig.taillights[s].localTransform = vm.Matrix4.translation(
-        tail + back * 0.38 + bs * (0.24 * k) + up * 0.45,
-      )..scaleByVector3(vm.Vector3.all(0.1));
+        tail + back * 0.34 + bs * (0.25 * k) + up * 0.92,
+      )..scaleByVector3(vm.Vector3.all(0.132));
     }
     rig.rear.visible = multi;
     rig.rear.localTransform = _xf(
       tail + back * 0.24 + up + vm.Vector3(0, 0.006, 0),
       back,
-      vm.Vector3(0.12, 0.012, 0.46),
+      vm.Vector3.all(1),
     );
     // Tekerlekler: ön ve arka uçta iki yanda (eğik kamerada yandan görünür).
     for (var w = 0; w < 4; w++) {
@@ -1395,18 +1507,17 @@ class _Bus3DLayerState extends State<_Bus3DLayer> {
   @override
   Widget build(BuildContext context) {
     if (!_ready) return const SizedBox.shrink();
-    final viewH = (widget.height + 2 * _Bus3DLayer.pad) / widget.cell;
-    final dist = viewH / 2 / math.tan(_fov / 2) * 1.0;
+    final dist = BoardCamera.distance(widget.height) / widget.cell;
     return IgnorePointer(
       child: fs.SceneView(
         _scene,
         onTick: (elapsed, _) => _tick(elapsed),
         camera: fs.PerspectiveCamera(
-          fovRadiansY: _fov,
+          fovRadiansY: BoardCamera.fov,
           position: vm.Vector3(
             0,
-            dist * math.cos(_tilt),
-            dist * math.sin(_tilt),
+            dist * math.cos(BoardCamera.tilt),
+            dist * math.sin(BoardCamera.tilt),
           ),
           target: vm.Vector3.zero(),
           up: vm.Vector3(0, 0, -1),

@@ -5,7 +5,7 @@ import 'package:traffic_tangle/core/widgets/app_pressable.dart';
 import 'package:traffic_tangle/generated/assets.gen.dart';
 import 'package:traffic_tangle/generated/locale_keys.g.dart';
 
-// Figma Redesign – Clean · 06 Popups ortak kiti.
+part 'candy_popup.dart';
 
 /// Figma Card: 366 px beyaz, 28 px köşe, alt gölge + taban çizgisi.
 class AppPopupCard extends StatelessWidget {

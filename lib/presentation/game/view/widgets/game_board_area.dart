@@ -18,15 +18,15 @@ class GameBoardArea extends StatelessWidget {
     gradient: const LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
-      colors: [Colors.white, Color(0xFFE9E2D6)],
+      colors: [Colors.white, Color(0xFFE4EDFC)],
     ),
     boxShadow: const [
       BoxShadow(
-        color: Color(0x40331F0D),
+        color: Color(0x40283B63),
         offset: Offset(0, 16),
         blurRadius: 24,
       ),
-      BoxShadow(color: Color(0xFF8C7354), offset: Offset(0, 8)),
+      BoxShadow(color: Color(0xFF9BAFD1), offset: Offset(0, 8)),
     ],
   );
 
@@ -66,7 +66,7 @@ class GameBoardArea extends StatelessWidget {
     );
     final boardHeight = geo.size.height + 2 * _inset;
     // Figma BoardFrame: BoardArea çevresinde 9 px + 2 px beyaz kenarlı,
-    // beyaz→bej degrade, 44 px köşeli tepsi.
+    // beyaz→buz mavisi degrade, 44 px köşeli tepsi.
     // 3D etkinken tepsi de sahnede çizilir (perspektifle uyumlu kenarlar).
     // 3D yüklenirken (pending) eski 2D tasarım bir an bile görünmesin.
     // Kenarda tamamen boş sütun/satır varsa dolu kısmın dış sınırı ekranın
@@ -160,7 +160,7 @@ class GameBoardArea extends StatelessWidget {
                       ).shift(const Offset(-_margin, -_topMargin)),
                       color: g.gate.color,
                       side: g.gate.side,
-                      locked: g.isLocked,
+                      locked: g.isLocked && g.gate.lock != null,
                     ),
                 ],
                 blocks: [
@@ -216,7 +216,6 @@ class GameBoardArea extends StatelessWidget {
           origin: origin,
           boardHeight: boardHeight,
           highlighted: highlight?.gate?.id == g.gate.id,
-          warned: warnGate?.id == g.gate.id,
         ),
       // Araçlar tahta çerçevesine kırpılır: çıkışta kapının üstüne taşmaz,
       // tünele giriyormuş gibi kenarda kaybolur.
@@ -242,22 +241,29 @@ class GameBoardArea extends StatelessWidget {
                   ),
                 ),
               for (final car in snap.cars)
-                _BoardCar(
-                  key: ValueKey(car.id),
-                  car: car,
-                  geo: geo,
-                  origin: const Offset(_inset, _inset),
-                  state: state,
-                  hint: highlight,
-                  shakeToken: car.id == wrongCarId ? notice : null,
-                ),
+                if (!state.session.concealed(car.id) ||
+                    state.level.rule?.kind != PuzzleKind.garage)
+                  _BoardCar(
+                    key: ValueKey(car.id),
+                    car: car,
+                    geo: geo,
+                    origin: const Offset(_inset, _inset),
+                    state: state,
+                    hint: highlight,
+                    shakeToken: car.id == wrongCarId ? notice : null,
+                  ),
             ],
           ),
         ),
       ),
       Positioned.fill(
         child: _ExitFxLayer(
-          blocks: state.level.blocks,
+          blocks: [
+            ...state.level.blocks,
+            if (state.level.rule?.kind == PuzzleKind.barrier &&
+                state.session.countdown > 0)
+              ...state.level.rule!.cells,
+          ],
           holes: state.level.holes,
           cars: snap.cars,
           gates: snap.gates,
@@ -265,6 +271,18 @@ class GameBoardArea extends StatelessWidget {
           boardHeight: boardHeight,
         ),
       ),
+      if (state.level.rule case final rule?)
+        Positioned.fill(
+          child: IgnorePointer(
+            child: _PuzzleLayer(
+              rule: rule,
+              state: state,
+              geo: geo,
+              origin: origin,
+              boardHeight: boardHeight,
+            ),
+          ),
+        ),
       if (state.tutorialHint != null)
         _TutorialArrow(
           hint: state.tutorialHint!,
@@ -307,7 +325,7 @@ class _BoardFrame extends StatelessWidget {
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: Colors.white, width: 4),
+            border: Border.all(color: const Color(0xFF50EBFF), width: 2),
           ),
           child: DecoratedBox(
             decoration: BoxDecoration(
@@ -315,11 +333,11 @@ class _BoardFrame extends StatelessWidget {
               gradient: const LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFF2A2D63), Color(0xFF3A3F86)],
+                colors: [Color(0xFF061640), Color(0xFF081D48)],
               ),
               boxShadow: const [
                 BoxShadow(
-                  color: Color(0x404A2C17),
+                  color: Color(0x40283B63),
                   offset: Offset(0, 8),
                   blurRadius: 8,
                 ),
@@ -339,16 +357,16 @@ class _BoardFrame extends StatelessWidget {
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
-                            // Çukur hücre: üstte koyu iç kenar, altta ışık.
+                            // Kabartmalı karonun üst kenarı ışık alır.
                             gradient: const LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
-                              stops: [0, 0.08, 0.92, 1],
+                              stops: [0, 0.08, 0.8, 1],
                               colors: [
-                                Color(0xFF2B2F68),
-                                Color(0xFF3F4590),
-                                Color(0xFF4D53A3),
-                                Color(0xFF6268BC),
+                                Color(0xFF526FA4),
+                                Color(0xFF233667),
+                                Color(0xFF2A447D),
+                                Color(0xFF5284AC),
                               ],
                             ),
                           ),
@@ -434,13 +452,6 @@ class _GameCarTileState extends State<_GameCarTile>
     with TickerProviderStateMixin {
   double _drag = 0;
 
-  /// Yolu kapalı araca dokununca: öne atılır, çarpar, geri seker.
-  late final AnimationController _bump = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 520),
-  );
-  double _bumpReach = 0;
-  bool _bumpHit = false;
   bool _dragging = false;
   double _finger = 0;
 
@@ -461,7 +472,6 @@ class _GameCarTileState extends State<_GameCarTile>
 
   @override
   void dispose() {
-    _bump.dispose();
     _settle.dispose();
     super.dispose();
   }
@@ -526,27 +536,7 @@ class _GameCarTileState extends State<_GameCarTile>
       widget.onDrop(best);
       return;
     }
-    // Kapıya yol yok: boş yönde (eşitse ileri) öndeki araca kadar atıl.
-    final back = s.limitOf(id, -1).free;
-    final fwd = s.limitOf(id, 1).free;
-    final dir = back > fwd ? -1 : 1;
-    final free = dir < 0 ? back : fwd;
-    _bumpReach = dir * (free * widget.geo.pitch + 5);
-    _bumpHit = false;
-    _bump.forward(from: 0);
-  }
-
-  /// İlk %40 hızlanarak öne, sonra yaylanarak geri.
-  double get _bumpOffset {
-    final t = _bump.value;
-    if (t == 0 || t == 1) return 0;
-    if (t < 0.4) return _bumpReach * Curves.easeIn.transform(t / 0.4);
-    if (!_bumpHit) {
-      _bumpHit = true;
-      widget.onBump();
-    }
-    final k = (t - 0.4) / 0.6;
-    return _bumpReach * (1 - Curves.elasticOut.transform(k));
+    widget.onBump();
   }
 
   @override
@@ -565,31 +555,21 @@ class _GameCarTileState extends State<_GameCarTile>
       top: rect.top + dy,
       width: rect.width,
       height: rect.height,
-      child: AnimatedBuilder(
-        animation: _bump,
-        builder: (context, child) {
-          final o = _bumpOffset;
-          return Transform.translate(
-            offset: _horizontal ? Offset(o, 0) : Offset(0, o),
-            child: child,
-          );
-        },
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.wandMode
-              ? widget.onWand
-              : widget.enabled
-              ? _tapExit
-              : null,
-          onPanStart: widget.enabled ? _start : null,
-          onPanUpdate: widget.enabled ? _update : null,
-          onPanEnd: widget.enabled ? _end : null,
-          child: _CarOverlay(
-            car: car,
-            highlighted: widget.highlighted,
-            wandMode: widget.wandMode,
-            image: image,
-          ),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.wandMode
+            ? widget.onWand
+            : widget.enabled
+            ? _tapExit
+            : null,
+        onPanStart: widget.enabled ? _start : null,
+        onPanUpdate: widget.enabled ? _update : null,
+        onPanEnd: widget.enabled ? _end : null,
+        child: _CarOverlay(
+          car: car,
+          highlighted: widget.highlighted,
+          wandMode: widget.wandMode,
+          image: image,
         ),
       ),
     );

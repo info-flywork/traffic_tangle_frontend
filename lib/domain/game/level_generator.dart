@@ -235,8 +235,7 @@ class LevelGenerator {
       features.add(LevelFeature.newLayout);
     }
     // Hamle sınırı kuralı kaldırıldı; bölümler yalnız süreyle sınırlı.
-    const int? moveLimit = null;
-    return LevelDefinition(
+    final base = LevelDefinition(
       number: n,
       rows: level.rows,
       cols: level.cols,
@@ -253,6 +252,119 @@ class LevelGenerator {
       blocks: level.blocks,
       holes: level.holes,
     );
+    return decorate(base, solution);
+  }
+
+  LevelDefinition decorate(LevelDefinition base, Solution solution) {
+    for (final rule in _rules(base, solution)) {
+      final data = base.toJson()..['rule'] = rule.toJson();
+      final candidate = LevelDefinition.fromJson(data);
+      final solved = solver.solve(TrafficBoard(candidate));
+      if (solved != null &&
+          (base.number > GameConfig.easyUntilLevel || solved.phases <= 2)) {
+        data['solution'] = solved.moves;
+        return LevelDefinition.fromJson(data);
+      }
+    }
+    return base;
+  }
+
+  Iterable<PuzzleRule> _rules(LevelDefinition l, Solution solution) sync* {
+    final n = l.number;
+    if (n < 5) return;
+    final board = TrafficBoard(l);
+    final exits = solution.steps
+        .whereType<ExitStep>()
+        .where((s) => !s.peel)
+        .toList();
+    final gates = l.gates.where((g) => g.lock == null);
+    final free = [
+      for (var r = 0; r < l.rows; r++)
+        for (var c = 0; c < l.cols; c++)
+          if (board.carAt(r, c) == -1) (r, c),
+    ];
+    final path = <(int, int)>{
+      for (final step in solution.steps)
+        if (step is SnakeStep)
+          step.cell
+        else if (step is ExitStep)
+          ...?board.snakeRoute(step.car)?.path,
+    };
+    final ordered = [
+      ...path.where(free.contains),
+      ...free.where((c) => !path.contains(c)),
+    ];
+    if (n % 5 == 0) {
+      yield PuzzleRule(PuzzleKind.gold, cells: ordered.take(3).toList());
+      return;
+    }
+    switch (n % 10) {
+      case 6:
+        for (final key in exits.take(3)) {
+          for (final gate in gates) {
+            if (gate.color != l.cars[key.car].color &&
+                exits.any((e) => e.gate.id == gate.id)) {
+              yield PuzzleRule(PuzzleKind.key, car: key.car, gate: gate.id);
+            }
+          }
+        }
+      case 7:
+        for (final count in [if (n > 10) 2, 1]) {
+          for (final cell in ordered) {
+            yield PuzzleRule(PuzzleKind.barrier, cells: [cell], count: count);
+          }
+        }
+      case 8:
+      case 1:
+        final garage = n % 10 == 1;
+        final candidates = exits.reversed.where(
+          (e) => l.cars[e.car].frozenFor == 0 && l.cars[e.car].shell == null,
+        );
+        final cars = candidates.toList()
+          ..sort(
+            (a, b) => l.cars[a.car].body!.length.compareTo(
+              l.cars[b.car].body!.length,
+            ),
+          );
+        if (garage && n >= 31) {
+          // Yan yana iki kısa otobüsü ortak kepengin arkasına al.
+          for (final a in cars) {
+            final body = l.cars[a.car].body!;
+            for (final b in cars) {
+              if (a.car >= b.car) continue;
+              final other = l.cars[b.car].body!;
+              if (body.length + other.length > 8) continue;
+              if (body.any(
+                (x) => other.any(
+                  (y) => (x.$1 - y.$1).abs() + (x.$2 - y.$2).abs() == 1,
+                ),
+              )) {
+                yield PuzzleRule(
+                  PuzzleKind.garage,
+                  car: a.car,
+                  secondCar: b.car,
+                  count: n >= 101 ? 4 : 3,
+                );
+              }
+            }
+          }
+        }
+        for (final count in [if (garage) n > 50 ? 3 : 2, 1]) {
+          for (final e in cars) {
+            yield PuzzleRule(
+              garage ? PuzzleKind.garage : PuzzleKind.mystery,
+              car: e.car,
+              count: count,
+            );
+          }
+        }
+      case 9:
+        for (final g in gates) {
+          if (exits.any((e) => e.gate.id == g.id)) {
+            yield PuzzleRule(PuzzleKind.signal, gate: g.id);
+          }
+        }
+    }
   }
 
   /// Öğretici bölümler düz (kare) tahtada.

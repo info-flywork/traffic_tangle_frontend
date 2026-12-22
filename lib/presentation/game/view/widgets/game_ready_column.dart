@@ -18,6 +18,7 @@ class _ReadyColumn extends StatelessWidget {
       children: [
         if (!timeout) ...[
           GameGoalPanel(
+            coins: s.coins,
             clock: clock,
             levelNumber: s.snapshot.levelNumber,
             onPause: () => bloc.add(const GamePauseTapped()),
@@ -33,7 +34,9 @@ class _ReadyColumn extends StatelessWidget {
               child: Center(child: _Instruction(state: s)),
             ),
             const SizedBox(height: 12),
-          ] else
+          ] else if (s.level.rule case final rule?)
+            _PuzzleTip(state: s, rule: rule)
+          else
             const SizedBox(height: 20),
           Expanded(
             child: FittedBox(

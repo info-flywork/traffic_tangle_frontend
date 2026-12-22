@@ -6,7 +6,7 @@ import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
-import 'package:flutter/gestures.dart' show kPanSlop;
+import 'package:flutter/gestures.dart' show DragStartBehavior, kPanSlop;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_scene/physics.dart' as fsp;
@@ -16,6 +16,8 @@ import 'package:go_router/go_router.dart';
 import 'package:traffic_tangle/core/di/injection.dart';
 import 'package:traffic_tangle/core/game/board_geometry.dart';
 import 'package:traffic_tangle/core/game/bus_sprites.dart';
+import 'package:traffic_tangle/core/game/drag_motion.dart';
+import 'package:traffic_tangle/core/game/drag_path.dart';
 import 'package:traffic_tangle/core/game/level_clock_controller.dart';
 import 'package:traffic_tangle/core/router/route_paths.dart';
 import 'package:traffic_tangle/core/snackbar/app_snackbar.dart';
@@ -28,7 +30,6 @@ import 'package:traffic_tangle/core/widgets/app_popup.dart';
 import 'package:traffic_tangle/core/widgets/app_pressable.dart';
 import 'package:traffic_tangle/core/widgets/app_skeleton.dart';
 import 'package:traffic_tangle/core/widgets/app_state_switcher.dart';
-import 'package:traffic_tangle/core/widgets/world_background.dart';
 import 'package:traffic_tangle/data/model/settings/game_settings.dart';
 import 'package:traffic_tangle/data/repository/settings_repository.dart';
 import 'package:traffic_tangle/domain/game/game_config.dart';
@@ -46,8 +47,11 @@ import 'package:traffic_tangle/presentation/game/bloc/game_state.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 import 'package:traffic_tangle/presentation/game/game_args.dart';
 
+import 'widgets/candy_booster.dart';
+
 part 'mixin/game_view_mixin.dart';
 part 'widgets/game_board_area.dart';
+part 'widgets/game_puzzle.dart';
 part 'widgets/game_bus3d.dart';
 part 'widgets/game_board_car.dart';
 part 'widgets/game_board_hand.dart';

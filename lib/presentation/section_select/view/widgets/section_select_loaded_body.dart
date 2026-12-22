@@ -1,6 +1,6 @@
 part of '../section_select_view.dart';
 
-/// Figma Redesign – Clean · 02 Home: başlık + coin hapı, altıgen bölüm yolu,
+/// Ana sayfa: başlık, can, altın ve bölüm yolu,
 /// Oyna butonu, alt sekme çubuğu (Mağaza · Başla · Ayarlar).
 class SectionSelectLoadedBody extends StatelessWidget {
   const SectionSelectLoadedBody({
@@ -27,19 +27,41 @@ class SectionSelectLoadedBody extends StatelessWidget {
           spacing: 4,
           children: [
             Row(
-              spacing: 8,
               children: [
                 Expanded(
-                  child: Text(
-                    LocaleKeys.game_level_title.tr(args: ['$current']),
-                    maxLines: 1,
-                    style: AppCleanText.title,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        LocaleKeys.game_level_title.tr(args: ['$current']),
+                        style: AppCleanText.heavy(
+                          27,
+                        ).copyWith(shadows: _outline(const Color(0xFF202174))),
+                      ),
+                    ),
                   ),
                 ),
-                const AppLivesPill(),
-                AppCoinStatPill(
-                  coins: s.coins,
-                  onPlus: () => context.go(RoutePaths.store.path),
+                const SizedBox(width: 6),
+                Flexible(
+                  flex: 2,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 9,
+                        children: [
+                          const AppLivesPill(),
+                          AppCoinStatPill(
+                            coins: s.coins,
+                            onPlus: () => context.go(RoutePaths.store.path),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -54,7 +76,7 @@ class SectionSelectLoadedBody extends StatelessWidget {
   }
 }
 
-/// Aşağıdan yukarı altıgen bölüm yolu; açılışta oynanacak bölüm görünür.
+/// Aşağıdan yukarı kıvrımlı bölüm yolu; açılışta oynanacak bölüm görünür.
 class _LevelPath extends StatefulWidget {
   const _LevelPath({required this.state, required this.onLevelTap});
 
@@ -67,7 +89,7 @@ class _LevelPath extends StatefulWidget {
 
 class _LevelPathState extends State<_LevelPath> {
   static const double _node = 95;
-  static const double _gap = 42;
+  static const double _gap = 23;
   static const double _extent = _node + _gap;
 
   late final ScrollController _controller = ScrollController(
@@ -102,29 +124,47 @@ class _LevelPathState extends State<_LevelPath> {
         itemCount: s.totalLevels + 1,
         itemBuilder: (context, i) {
           final level = i + 1;
-          if (level > s.totalLevels) return const _MysteryNode();
-          final status = level == current ? null : s.statusOf(level);
+          final mystery = level > s.totalLevels;
+          final status = mystery
+              ? LevelTileStatus.locked
+              : level == current
+              ? null
+              : s.statusOf(level);
+          final dx = math.min(70.0, MediaQuery.sizeOf(context).width * 0.18);
+          double x(int n) => [0.0, dx, 0.0, -dx][(n - 1) % 4];
           return Stack(
             alignment: Alignment.topCenter,
-            // Parıltı ve bağlantı öğe sınırında kesilmesin.
             clipBehavior: Clip.none,
             children: [
-              // Bu düğümden yukarıdakine giden bağlantı; üstteki düğüm sonra
-              // boyandığından ucu onun altında kalır (kesik görünmez).
-              Positioned(
-                top: -_gap - 12,
-                height: _gap + 12 + _node / 2,
-                child: Container(
-                  width: 14,
-                  color: level < current
-                      ? Colors.white
-                      : const Color(0x8C29146B),
+              if (!mystery)
+                Positioned(
+                  top: -_extent + _node / 2,
+                  height: _extent,
+                  width: 2 * dx + 8,
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _Road(x(level), x(level + 1), level < current),
+                    ),
+                  ),
                 ),
-              ),
-              _LevelNode(
-                level: level,
-                status: status,
-                onTap: () => widget.onLevelTap(level),
+              Transform.translate(
+                offset: Offset(x(level), 0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _LevelNode(
+                      level: level,
+                      status: status,
+                      mystery: mystery,
+                      onTap: mystery ? null : () => widget.onLevelTap(level),
+                    ),
+                    if (mystery)
+                      Text(
+                        LocaleKeys.store_coming_soon.tr(),
+                        style: AppCleanText.heavy(13),
+                      ),
+                  ],
+                ),
               ),
             ],
           );
@@ -134,154 +174,306 @@ class _LevelPathState extends State<_LevelPath> {
   }
 }
 
-/// Figma LevelNode (Done / Current / Locked): 80×95 altıgen + numara.
+List<Shadow> _outline(Color color) => [
+  for (final x in [-1.3, 1.3])
+    for (final y in [-1.3, 1.3]) Shadow(color: color, offset: Offset(x, y)),
+  Shadow(color: color, offset: const Offset(0, 3), blurRadius: 1),
+];
+
+class _Road extends CustomPainter {
+  const _Road(this.start, this.end, this.done);
+  final double start;
+  final double end;
+  final bool done;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final a = size.width / 2 + start, b = size.width / 2 + end, h = size.height;
+    final path = Path()
+      ..moveTo(a, h)
+      ..cubicTo(a, h * .51, b, h * .49, b, 0);
+    final paint = Paint()..style = PaintingStyle.stroke;
+    void line(double width, Color color) {
+      paint
+        ..strokeWidth = width
+        ..color = color;
+      canvas.drawPath(path, paint);
+    }
+
+    line(25, const Color(0x5520106D));
+    line(21, done ? const Color(0xFFFFDC89) : const Color(0xFFAAA4EF));
+    line(16, done ? const Color(0xFFDA8423) : const Color(0xFF49489D));
+    final m = path.computeMetrics().first;
+    paint
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round
+      ..color = Colors.white;
+    for (double d = 7; d < m.length; d += 15) {
+      canvas.drawPath(m.extractPath(d, d + 5), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Road old) =>
+      start != old.start || end != old.end || done != old.done;
+}
+
 class _LevelNode extends StatelessWidget {
   const _LevelNode({
     required this.level,
     required this.status,
     required this.onTap,
+    required this.mystery,
   });
-
   final int level;
-
-  /// null: oynanacak (current).
   final LevelTileStatus? status;
-  final VoidCallback onTap;
-
+  final VoidCallback? onTap;
+  final bool mystery;
   @override
   Widget build(BuildContext context) {
+    final current = status == null;
     final locked = status == LevelTileStatus.locked;
-    final hex = switch (status) {
-      null => Assets.icons.icLevelCurrent,
-      LevelTileStatus.locked => Assets.icons.icLevelLocked,
-      _ => Assets.icons.icLevelDone,
-    };
+    final done = status == LevelTileStatus.completed;
+    final colors = locked
+        ? const [
+            Color(0xFFDCE4FF),
+            Color(0xFF98A6D5),
+            Color(0xFF6577AF),
+            Color(0xFF394988),
+          ]
+        : current
+        ? const [
+            Color(0xFFFFF57A),
+            Color(0xFFFFC01D),
+            Color(0xFFFF8310),
+            Color(0xFFBD420B),
+          ]
+        : const [
+            Color(0xFF83FFFF),
+            Color(0xFF1CCAFB),
+            Color(0xFF1881EC),
+            Color(0xFF174CA7),
+          ];
     return Semantics(
-      button: true,
-      label: LocaleKeys.game_level_title.tr(args: ['$level']),
+      button: !mystery,
+      enabled: !locked,
+      label: mystery ? '?' : LocaleKeys.game_level_title.tr(args: ['$level']),
       child: AppPressable(
         onTap: onTap,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            boxShadow: status == null
-                ? const [BoxShadow(color: Color(0xE659D9FF), blurRadius: 22)]
-                : const [
-                    BoxShadow(
-                      color: Color(0x400D0D4D),
-                      offset: Offset(0, 6),
-                      blurRadius: 10,
+        scale: 0.91,
+        child: SizedBox(
+          width: 116,
+          height: 95,
+          child: Stack(
+            alignment: Alignment.center,
+            clipBehavior: Clip.none,
+            children: [
+              SizedBox(
+                width: current ? 101 : 82,
+                height: current ? 81 : 68,
+                child: _Jelly(
+                  colors: colors,
+                  radius: 35,
+                  child: Text(
+                    mystery ? '?' : '$level',
+                    style: AppCleanText.heavy(
+                      level >= 100 ? 26 : 32,
+                    ).copyWith(shadows: _outline(colors.last)),
+                  ),
+                ),
+              ),
+              if (current) ...[
+                Positioned(
+                  top: -6,
+                  child: Assets.images.imgStar.image(width: 33, height: 33),
+                ),
+                const Positioned(
+                  left: -5,
+                  child: Icon(
+                    Icons.auto_awesome_rounded,
+                    size: 20,
+                    color: Colors.white,
+                  ),
+                ),
+                const Positioned(
+                  right: 1,
+                  top: 14,
+                  child: Icon(
+                    Icons.auto_awesome_rounded,
+                    size: 15,
+                    color: Colors.white,
+                  ),
+                ),
+              ] else if (!mystery)
+                Positioned(
+                  right: 13,
+                  bottom: 8,
+                  child: Container(
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: 1.7),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: done
+                            ? const [Color(0xFF96ED39), Color(0xFF099B59)]
+                            : const [Color(0xFF8488C6), Color(0xFF394581)],
+                      ),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x770E175D),
+                          offset: Offset(0, 2),
+                          blurRadius: 2,
+                        ),
+                      ],
                     ),
-                  ],
-          ),
-          child: SizedBox(
-            width: 80,
-            height: 95,
-            child: Stack(
-              children: [
-                Positioned.fill(child: hex.svg(fit: BoxFit.fill)),
-                Positioned.fill(
-                  bottom: 7,
-                  child: Center(
-                    child: Text(
-                      '$level',
-                      style: AppCleanText.heavy(level >= 100 ? 26 : 30)
-                          .copyWith(
-                            color: locked
-                                ? const Color(0xFF5C616B)
-                                : Colors.white,
-                          ),
+                    child: Icon(
+                      done
+                          ? Icons.check_rounded
+                          : locked
+                          ? Icons.lock_rounded
+                          : Icons.play_arrow_rounded,
+                      size: done ? 21 : 15,
+                      color: Colors.white,
                     ),
                   ),
                 ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// 200. bölümün ardındaki gizem: soru işaretli kilitli altıgen + "Yakında".
-class _MysteryNode extends StatelessWidget {
-  const _MysteryNode();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 6,
-      children: [
-        Opacity(
-          opacity: 0.85,
-          child: SizedBox(
-            width: 80,
-            height: 95,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: Assets.icons.icLevelLocked.svg(fit: BoxFit.fill),
-                ),
-                Positioned.fill(
-                  bottom: 7,
-                  child: Center(
-                    child: Text(
-                      '?',
-                      style: AppCleanText.heavy(
-                        40,
-                      ).copyWith(color: const Color(0xFF5C616B)),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        Text(
-          LocaleKeys.store_coming_soon.tr(),
-          style: AppCleanText.heavy(14),
-        ),
-      ],
-    );
-  }
-}
-
-/// Figma Button/Game: 150×64 sarı "Oyna".
-class _PlayButton extends StatelessWidget {
-  const _PlayButton({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppPressable(
-      onTap: onTap,
-      child: Container(
-        width: 150,
-        height: 64,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: const Color(0xFFFFC531),
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x33000000),
-              offset: Offset(0, 10),
-              blurRadius: 16,
-            ),
-            BoxShadow(color: Color(0xFFD98C0D), offset: Offset(0, 5)),
-          ],
-        ),
-        child: Text(
-          LocaleKeys.section_select_play.tr(),
-          style: AppCleanText.heavy(24).copyWith(
-            shadows: const [
-              Shadow(color: Color(0x40000000), offset: Offset(0, 1)),
             ],
           ),
         ),
       ),
     );
   }
+}
+
+class _Jelly extends StatelessWidget {
+  const _Jelly({
+    required this.colors,
+    required this.radius,
+    required this.child,
+  });
+  final List<Color> colors;
+  final double radius;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.fromLTRB(4, 4, 4, 7),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(radius),
+      gradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Colors.white, colors.first, colors[2], colors.last],
+      ),
+      border: Border.all(color: colors.last, width: 2),
+      boxShadow: [
+        BoxShadow(color: colors.last, offset: const Offset(0, 4)),
+        const BoxShadow(
+          color: Color(0x660E1053),
+          blurRadius: 10,
+          offset: Offset(0, 9),
+        ),
+      ],
+    ),
+    child: Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius - 5),
+        border: Border.all(color: Colors.white38, width: 1.5),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [...colors],
+          stops: const [0, 0.38, 0.85, 1],
+        ),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned(
+            top: 3,
+            left: 10,
+            right: 10,
+            height: 13,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(30),
+                gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.white54, Colors.transparent],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 9,
+            top: 7,
+            child: Transform.rotate(
+              angle: -0.48,
+              child: Container(
+                width: 11,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: Colors.white70,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+              ),
+            ),
+          ),
+          child,
+        ],
+      ),
+    ),
+  );
+}
+
+class _PlayButton extends StatelessWidget {
+  const _PlayButton({required this.onTap});
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => AppPressable(
+    onTap: onTap,
+    scale: 0.94,
+    child: SizedBox(
+      width: 220,
+      height: 70,
+      child: _Jelly(
+        radius: 26,
+        colors: const [
+          Color(0xFFE0FF61),
+          Color(0xFF9CEC0B),
+          Color(0xFF50BF04),
+          Color(0xFF167417),
+        ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.play_arrow_rounded,
+                  color: Colors.white,
+                  size: 39,
+                  shadows: [
+                    Shadow(color: Color(0xFF287906), offset: Offset(0, 3)),
+                  ],
+                ),
+                Text(
+                  LocaleKeys.section_select_play.tr(),
+                  style: AppCleanText.heavy(28).copyWith(
+                    fontWeight: FontWeight.w900,
+                    shadows: _outline(const Color(0xFF267006)),
+                  ),
+                ),
+                const SizedBox(width: 9),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }

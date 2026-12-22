@@ -235,8 +235,50 @@ class CarSpec extends Equatable {
   ];
 }
 
-/// Bir bölümün verisi (assets/levels/levels.json). Ekran sabit kodlanmaz;
-/// boyut, araçlar, kapılar, süre ve hamle sınırı buradan okunur.
+enum PuzzleKind { key, barrier, signal, mystery, garage, gold }
+
+class PuzzleRule extends Equatable {
+  const PuzzleRule(
+    this.kind, {
+    this.car,
+    this.secondCar,
+    this.gate,
+    this.count = 1,
+    this.cells = const [],
+  });
+  factory PuzzleRule.fromJson(Map<String, dynamic> j) => PuzzleRule(
+    PuzzleKind.values.byName(j['kind'] as String),
+    car: j['car'] as int?,
+    secondCar: j['secondCar'] as int?,
+    gate: j['gate'] as int?,
+    count: j['count'] as int? ?? 1,
+    cells: [
+      for (final c in j['cells'] as List<dynamic>? ?? const [])
+        ((c as List<dynamic>)[0] as int, c[1] as int),
+    ],
+  );
+  final PuzzleKind kind;
+  final int? car;
+  final int? secondCar;
+  final int? gate;
+  final int count;
+  final List<(int, int)> cells;
+  Map<String, dynamic> toJson() => {
+    'kind': kind.name,
+    if (car != null) 'car': car,
+    if (secondCar != null) 'secondCar': secondCar,
+    if (gate != null) 'gate': gate,
+    if (count != 1) 'count': count,
+    if (cells.isNotEmpty)
+      'cells': [
+        for (final (r, c) in cells) [r, c],
+      ],
+  };
+  @override
+  List<Object?> get props => [kind, car, secondCar, gate, count, cells];
+}
+
+/// Bölüm kataloğundaki tahta, süre ve özel kural.
 class LevelDefinition extends Equatable {
   const LevelDefinition({
     required this.number,
@@ -250,11 +292,15 @@ class LevelDefinition extends Equatable {
     this.solutionMoves = 0,
     this.blocks = const [],
     this.holes = const [],
+    this.rule,
   });
 
   factory LevelDefinition.fromJson(Map<String, dynamic> json) =>
       LevelDefinition(
         number: json['number'] as int,
+        rule: json['rule'] == null
+            ? null
+            : PuzzleRule.fromJson(json['rule'] as Map<String, dynamic>),
         rows: json['rows'] as int,
         cols: json['cols'] as int,
         cars: [
@@ -371,6 +417,7 @@ class LevelDefinition extends Equatable {
     );
   }
 
+  final PuzzleRule? rule;
   final int number;
   final int rows;
   final int cols;
@@ -427,10 +474,12 @@ class LevelDefinition extends Equatable {
     solutionMoves: solutionMoves ?? this.solutionMoves,
     blocks: blocks,
     holes: holes ?? this.holes,
+    rule: rule,
   );
 
   Map<String, dynamic> toJson() => {
     'number': number,
+    if (rule != null) 'rule': rule!.toJson(),
     'rows': rows,
     'cols': cols,
     'time': timeLimitSeconds,
@@ -460,6 +509,7 @@ class LevelDefinition extends Equatable {
   @override
   List<Object?> get props => [
     number,
+    rule,
     rows,
     cols,
     cars,

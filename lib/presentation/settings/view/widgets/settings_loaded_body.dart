@@ -1,7 +1,5 @@
 part of '../settings_view.dart';
 
-/// Figma Redesign – Clean · 05 Settings: OYUN / GENEL / DESTEK grupları,
-/// sürüm satırı, alt sekme çubuğu.
 class SettingsLoadedBody extends StatelessWidget {
   const SettingsLoadedBody({
     required this.state,
@@ -31,9 +29,35 @@ class SettingsLoadedBody extends StatelessWidget {
       child: ListView(
         padding: EdgeInsets.fromLTRB(16, top + 8, 16, 24),
         children: [
-          Text(LocaleKeys.settings_title.tr(), style: AppCleanText.title),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Assets.images.imgTabSettings.image(width: 54, height: 54),
+              const SizedBox(width: 6),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    LocaleKeys.settings_title.tr(),
+                    style: AppCleanText.heavy(34).copyWith(
+                      color: const Color(0xFFFFE052),
+                      fontWeight: FontWeight.w900,
+                      shadows: const [
+                        Shadow(color: Color(0xFF894017), offset: Offset(0, 3)),
+                        Shadow(
+                          color: Color(0x990F134C),
+                          blurRadius: 7,
+                          offset: Offset(0, 5),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 8),
-          AppSectionHeader(LocaleKeys.settings_section_game.tr()),
+          _GroupHeading(LocaleKeys.settings_section_game.tr()),
           _SettingsGroup(
             rows: [
               _SettingsRow(
@@ -44,14 +68,14 @@ class SettingsLoadedBody extends StatelessWidget {
                 onTap: onSoundToggle,
               ),
               _SettingsRow(
-                color: const Color(0xFFFF3B30),
+                color: const Color(0xFF9850ED),
                 icon: Assets.icons.icSetMusic,
                 label: LocaleKeys.settings_music_label.tr(),
                 toggle: s.music,
                 onTap: onMusicToggle,
               ),
               _SettingsRow(
-                color: const Color(0xFFAF52DE),
+                color: const Color(0xFFFF8723),
                 icon: Assets.icons.icSetHaptics,
                 label: LocaleKeys.settings_vibration_label.tr(),
                 toggle: s.vibration,
@@ -60,7 +84,7 @@ class SettingsLoadedBody extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          AppSectionHeader(LocaleKeys.settings_section_general.tr()),
+          _GroupHeading(LocaleKeys.settings_section_general.tr()),
           _SettingsGroup(
             rows: [
               _SettingsRow(
@@ -70,13 +94,6 @@ class SettingsLoadedBody extends StatelessWidget {
                 value: LocaleKeys.settings_language_value.tr(),
                 onTap: onLanguageTap,
               ),
-              // Reklam şimdilik yok; reklam gelince geri açılacak.
-              // _SettingsRow(
-              //   color: const Color(0xFFFF3B30),
-              //   icon: Assets.icons.icSetNoads,
-              //   label: LocaleKeys.settings_remove_ads_label.tr(),
-              //   onTap: onComingSoon,
-              // ),
               _SettingsRow(
                 color: const Color(0xFF34C759),
                 icon: Assets.icons.icSetRestore,
@@ -86,17 +103,17 @@ class SettingsLoadedBody extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          AppSectionHeader(LocaleKeys.settings_section_support.tr()),
+          _GroupHeading(LocaleKeys.settings_section_support.tr()),
           _SettingsGroup(
             rows: [
               _SettingsRow(
-                color: const Color(0xFF5AC8FA),
+                color: const Color(0xFF039BCB),
                 icon: Assets.icons.icSetHelp,
                 label: LocaleKeys.settings_help_label.tr(),
                 onTap: onPrivacyTap,
               ),
               _SettingsRow(
-                color: const Color(0xFF8E8E93),
+                color: const Color(0xFF5366C6),
                 icon: Assets.icons.icSetPrivacy,
                 label: LocaleKeys.settings_privacy_label.tr(),
                 onTap: onPrivacyTap,
@@ -104,7 +121,7 @@ class SettingsLoadedBody extends StatelessWidget {
             ],
           ),
           if (state.version.isNotEmpty) ...[
-            const SizedBox(height: 32),
+            const SizedBox(height: 22),
             Opacity(
               opacity: 0.7,
               child: Text(
@@ -124,38 +141,67 @@ class SettingsLoadedBody extends StatelessWidget {
   }
 }
 
-/// Figma Group: beyaz kart, satırlar arasında ayraç.
-class _SettingsGroup extends StatelessWidget {
-  const _SettingsGroup({required this.rows});
-
-  final List<Widget> rows;
-
+class _GroupHeading extends StatelessWidget {
+  const _GroupHeading(this.title);
+  final String title;
   @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: appCleanCardDecoration,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: Column(
-          children: [
-            for (final (i, r) in rows.indexed) ...[
-              if (i > 0)
-                const Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: Color(0xFFE5E5EA),
-                ),
-              r,
-            ],
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(12, 9, 12, 7),
+    child: Text(
+      title,
+      style: AppCleanText.heavy(
+        15,
+      ).copyWith(letterSpacing: 1.1, shadows: AppCleanText.shadow),
+    ),
+  );
 }
 
-/// Figma SettingsRow: 32 px renkli ikon karosu, etiket, sağda anahtar /
-/// değer + ok.
+class _SettingsGroup extends StatelessWidget {
+  const _SettingsGroup({required this.rows});
+  final List<Widget> rows;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(4),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(23),
+      border: Border.all(color: const Color(0xFF20388A), width: 1.5),
+      gradient: const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0xFFBAF6FF), Color(0xFF53C9FF), Color(0xFF3987F7)],
+        stops: [0, .17, 1],
+      ),
+      boxShadow: const [
+        BoxShadow(color: Color(0xFF1D4099), offset: Offset(0, 4)),
+        BoxShadow(
+          color: Color(0x550F1457),
+          offset: Offset(0, 7),
+          blurRadius: 9,
+        ),
+      ],
+    ),
+    child: Material(
+      color: const Color(0xFFF8FAFF),
+      borderRadius: BorderRadius.circular(18),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          for (final (i, row) in rows.indexed) ...[
+            if (i > 0)
+              const Divider(
+                height: 1,
+                indent: 64,
+                endIndent: 14,
+                color: Color(0xFFD2DDF4),
+              ),
+            row,
+          ],
+        ],
+      ),
+    ),
+  );
+}
+
 class _SettingsRow extends StatelessWidget {
   const _SettingsRow({
     required this.color,
@@ -175,59 +221,112 @@ class _SettingsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
+    final dark = Color.lerp(color, const Color(0xFF191864), 0.42)!;
+    return MergeSemantics(
       child: InkWell(
         onTap: onTap,
-        child: SizedBox(
-          height: 52,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              spacing: 12,
-              children: [
-                Container(
-                  width: 32,
-                  height: 32,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: color,
-                    borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+          child: Row(
+            spacing: 10,
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: dark, width: 1.3),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color.lerp(color, Colors.white, 0.62)!,
+                      color,
+                      dark,
+                    ],
+                    stops: const [0, .43, 1],
                   ),
-                  child: icon.svg(width: 18, height: 18),
-                ),
-                Expanded(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.body15Bold.copyWith(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
-                      color: const Color(0xFF1C1C1E),
+                  boxShadow: [
+                    BoxShadow(color: dark, offset: const Offset(0, 2)),
+                    const BoxShadow(
+                      color: Color(0x3024386D),
+                      offset: Offset(0, 4),
+                      blurRadius: 4,
                     ),
-                  ),
+                  ],
                 ),
-                if (toggle != null)
-                  CupertinoSwitch(
-                    value: toggle!,
-                    activeTrackColor: const Color(0xFF34C759),
-                    onChanged: (_) => onTap(),
-                  )
-                else ...[
-                  if (value != null)
-                    Text(
-                      value!,
-                      style: AppTextStyles.body15Bold.copyWith(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w500,
-                        color: const Color(0xFF8E8E93),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Positioned(
+                      top: 2,
+                      left: 6,
+                      right: 6,
+                      height: 8,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Colors.white54, Colors.transparent],
+                          ),
+                        ),
                       ),
                     ),
-                  Assets.icons.icSetChevron.svg(width: 7, height: 12),
-                ],
+                    Center(child: icon.svg(width: 22, height: 22)),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  label,
+                  style: AppCleanText.heavy(
+                    16,
+                  ).copyWith(color: const Color(0xFF273965), height: 1.2),
+                ),
+              ),
+              if (toggle != null)
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24),
+                    boxShadow: [
+                      BoxShadow(
+                        color: toggle!
+                            ? const Color(0xFF358E0D)
+                            : const Color(0xFF707FA5),
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: CupertinoSwitch(
+                    value: toggle!,
+                    activeTrackColor: const Color(0xFF70CE10),
+                    inactiveTrackColor: const Color(0xFFA3B0CD),
+                    onChanged: (_) => onTap(),
+                  ),
+                )
+              else ...[
+                if (value != null)
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        value!,
+                        style: AppCleanText.heavy(
+                          15,
+                        ).copyWith(color: const Color(0xFF5371AC)),
+                      ),
+                    ),
+                  ),
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  color: Color(0xFF5278C1),
+                  size: 26,
+                ),
               ],
-            ),
+            ],
           ),
         ),
       ),

@@ -10,8 +10,8 @@ class _HintNoCoinModal extends StatelessWidget {
   Widget build(BuildContext context) {
     final bloc = context.read<GameBloc>();
     return _ModalBody(
-      header: AppPopupHeader(
-        art: Assets.images.imgStoreCoinsS.image(fit: BoxFit.contain),
+      header: CandyHeader(
+        art: Image.asset('assets/images/shop_stack.png', fit: BoxFit.contain),
         title: LocaleKeys.game_no_coin_title.tr(),
         body: LocaleKeys.game_no_coin_body.tr(
           args: ['${state.cardPrice}', '${state.coins}'],
@@ -19,7 +19,7 @@ class _HintNoCoinModal extends StatelessWidget {
       ),
       middle: _BalancePill(have: state.coins, need: state.cardPrice),
       buttons: [
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_cta_continue.tr(),
           style: AppPopupButtonStyle.secondary,
           onTap: () => bloc.add(const GameCardClosed()),
@@ -40,28 +40,31 @@ class _BalancePill extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = AppTextStyles.body15Bold.copyWith(
       fontWeight: FontWeight.w800,
-      color: const Color(0xFF1C1C1E),
+      color: const Color(0xFFFFE352),
     );
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 5, 12, 5),
       decoration: BoxDecoration(
-        color: const Color(0xFFF2F2F7),
+        color: const Color(0xFF221965),
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 6,
-        children: [
-          Text(
-            LocaleKeys.game_balance.tr(),
-            style: text.copyWith(
-              fontSize: 12,
-              color: const Color(0xFF8E8E93),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 6,
+          children: [
+            Text(
+              LocaleKeys.game_balance.tr(),
+              style: text.copyWith(
+                fontSize: 12,
+                color: const Color(0xFFE3E8FF),
+              ),
             ),
-          ),
-          Assets.images.imgCoin.image(width: 18, height: 18),
-          Text('$have / $need', style: text),
-        ],
+            Image.asset('assets/images/shop_coin.png', width: 18, height: 18),
+            Text('$have / $need', style: text),
+          ],
+        ),
       ),
     );
   }
@@ -75,17 +78,17 @@ class _HintNoneModal extends StatelessWidget {
   Widget build(BuildContext context) {
     final bloc = context.read<GameBloc>();
     return _ModalBody(
-      header: AppPopupHeader(
-        art: Assets.images.imgBoostHint.image(fit: BoxFit.contain),
+      header: CandyHeader(
+        art: Image.asset('assets/images/candy_hint.png', fit: BoxFit.contain),
         title: LocaleKeys.game_none_title.tr(),
         body: LocaleKeys.game_none_body.tr(),
       ),
       buttons: [
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_none_restart.tr(),
           onTap: () => bloc.add(const GameRestarted()),
         ),
-        AppPopupButton(
+        CandyButton(
           label: LocaleKeys.game_cta_continue.tr(),
           style: AppPopupButtonStyle.secondary,
           onTap: () => bloc.add(const GameCardClosed()),

@@ -46,7 +46,7 @@ class _BoardCar extends StatelessWidget {
         origin: origin,
         session: state.session,
         enabled: interactive && state.session.canDrag(car.id),
-        wandMode: picking,
+        wandMode: picking && !state.session.concealed(car.id),
         highlighted: hint?.car == car.id,
         onDragStart: () => bloc.add(const GameIntroDismissed()),
         onStep: (row, col, {required fromTail}) =>

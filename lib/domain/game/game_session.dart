@@ -88,6 +88,9 @@ class GameSession {
 
   bool get isPlaying => _status == SessionStatus.playing;
 
+  Set<Cell> get collectedGold => Set.unmodifiable(_board.collected);
+  int get countdown => _board.countdown;
+  bool concealed(int car) => _board.concealed(car);
   int get carsLeft => _board.remaining;
 
   int get carsExited => level.cars.length - _board.remaining;
@@ -159,6 +162,7 @@ class GameSession {
       _board.walkRoute(car, route);
       if (route.path.isNotEmpty) events.add(CarMoved(car, route.path.length));
     }
+    route.path.forEach(_board.collect);
     _passGate(car, route.gate, events);
     final spent = route.path.length + 1;
     _spend(spent, events);
@@ -231,6 +235,11 @@ class GameSession {
   List<Cell> snakeStepsOf(int car, {required bool fromTail}) =>
       _board.snakeSteps(car, fromTail: fromTail);
 
+  bool isWrongSnakeGate(int car, Cell outward, {required bool fromTail}) {
+    final gate = _board.snakeGateAt(car, outward, fromTail: fromTail);
+    return gate != null && _board.statusFor(car, gate) == GateStatus.wrongColor;
+  }
+
   /// Yılan otobüsün şu anki çıkış yolu (görünüm çarpma yönü için).
   SnakeRoute? snakeRouteOf(int car) => _board.snakeRoute(car);
 
@@ -252,7 +261,7 @@ class GameSession {
     if (!isPlaying) {
       return MoveOutcome([MoveRejected(car, RejectReason.notPlaying)]);
     }
-    if (!_valid(car)) {
+    if (!_valid(car) || concealed(car)) {
       return MoveOutcome([MoveRejected(car, RejectReason.unknownCar)]);
     }
     final events = <GameEvent>[];
@@ -443,7 +452,7 @@ class GameSession {
       axis: spec.axis,
       row: row,
       col: col,
-      thawIn: _board.thaw[i],
+      thawIn: concealed(i) ? countdown : _board.thaw[i],
       body: _board.bodies[i] == null ? null : [..._board.bodies[i]!],
       shell: _board.shells[i],
     );

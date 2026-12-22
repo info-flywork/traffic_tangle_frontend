@@ -18,6 +18,8 @@ enum GameSound {
   colorBox('color_box.wav'),
   hint('hint.wav'),
   coin('coin.wav'),
+  goldTick('gold_tick.wav'),
+  goldFinish('gold_finish.wav'),
   lowTime('low_time.wav'),
   tick('tick.wav'),
   tock('tock.wav'),

@@ -33,6 +33,7 @@ class GameFeedback {
           sound.play(GameSound.gateOpen);
           haptics.medium();
         case WrongGate():
+          break;
         case GateLockedHit():
           sound.play(GameSound.wrongGate);
           haptics.heavy();
@@ -74,7 +75,6 @@ class GameFeedback {
   /// Buton dokunuşu.
   /// Dokunulan araç öndeki araca çarptı.
   void onBump() {
-    sound.play(GameSound.carBump);
     haptics.medium();
   }
 

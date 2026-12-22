@@ -43,6 +43,7 @@ abstract class ProgressRemote {
     int levelNumber, {
     required int movesUsed,
     required int durationMs,
+    int goldTiles = 0,
   });
 
   /// `POST /wallet/spend` — fiyat sunucuda.
@@ -98,6 +99,7 @@ class LocalProgressRemote implements ProgressRemote {
     int levelNumber, {
     required int movesUsed,
     required int durationMs,
+    int goldTiles = 0,
   }) async {}
 
   @override
@@ -174,10 +176,15 @@ class ApiProgressRemote implements ProgressRemote {
     int levelNumber, {
     required int movesUsed,
     required int durationMs,
+    int goldTiles = 0,
   }) => _queue.send(
     method: RequestType.post,
-    path: '/levels/$levelNumber/complete',
-    body: {'moves_used': movesUsed, 'duration_ms': durationMs},
+    path:
+        '/levels/$levelNumber/complete${goldTiles > 0 ? '?gold_tiles=$goldTiles' : ''}',
+    body: {
+      'moves_used': movesUsed,
+      'duration_ms': durationMs,
+    },
     onDone: _applyProgress(),
   );
 

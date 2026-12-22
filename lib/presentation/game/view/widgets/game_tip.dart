@@ -49,7 +49,8 @@ GameBand? _noticeBand(GameNotice n) {
         true,
       );
     case GameNoticeKind.gateLocked:
-      final lock = gate!.lock!;
+      final lock = gate!.lock;
+      if (lock == null) return null;
       return _band(
         LocaleKeys.game_locked_title.tr(),
         LocaleKeys.game_locked_message.tr(

@@ -4,7 +4,8 @@ import 'package:traffic_tangle/domain/game/game_config.dart';
 /// Canın o anki durumu: sayı ve bir sonraki canın gelmesine kalan süre
 /// (dolu iken null).
 class LivesStatus {
-  const LivesStatus(this.count, this.nextIn);
+  const LivesStatus(this.count, this.nextIn, [this.unlimited]);
+  final Duration? unlimited;
 
   final int count;
   final Duration? nextIn;
@@ -37,6 +38,13 @@ abstract final class Lives {
   }
 
   static LivesStatus status(PlayerProgress p, DateTime now) {
+    final left = p.unlimitedUntil - now.millisecondsSinceEpoch;
+    if (left > 0)
+      return LivesStatus(
+        GameConfig.maxLives,
+        null,
+        Duration(milliseconds: left),
+      );
     final r = refill(p, now);
     if (r.lives >= GameConfig.maxLives) return LivesStatus(r.lives, null);
     final next =
@@ -49,6 +57,7 @@ abstract final class Lives {
   /// Bir can düşer (yenilenme saati doluysa şimdi başlar).
   static PlayerProgress lose(PlayerProgress p, DateTime now) {
     final r = refill(p, now);
+    if (p.unlimitedUntil > now.millisecondsSinceEpoch) return p;
     if (r.lives <= 0) return r;
     return r.copyWith(
       lives: r.lives - 1,

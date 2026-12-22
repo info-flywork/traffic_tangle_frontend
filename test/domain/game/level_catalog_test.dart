@@ -48,6 +48,68 @@ GameSession _playSolution(LevelDefinition level, Solution solution) {
 void main() {
   final levels = _catalog();
 
+  test('Özel kurallar, kayıt ve yeniden başlatma', () {
+    TrafficBoard board(int n) => TrafficBoard(levels[n - 1]);
+    TrafficBoard resume(TrafficBoard b) =>
+        TrafficBoard(b.level)..restore(b.toJson());
+    final key = board(6);
+    final gate = key.level.gates.firstWhere(
+      (g) => g.id == key.level.rule!.gate,
+    );
+    expect(key.isGateOpen(gate), isFalse);
+    key.remove(key.level.rule!.car!);
+    expect(resume(key).isGateOpen(gate), isTrue);
+    final barrier = board(7);
+    final (r, c) = barrier.level.rule!.cells.single;
+    expect(barrier.carAt(r, c), TrafficBoard.block);
+    barrier.remove(0);
+    expect(barrier.carAt(r, c), -1);
+    expect(resume(barrier).carAt(r, c), -1);
+    final lights = board(9);
+    final signal = lights.level.gates.firstWhere(
+      (g) => g.id == lights.level.rule!.gate,
+    );
+    expect(lights.isGateOpen(signal), isFalse);
+    lights.remove(0);
+    expect(resume(lights).isGateOpen(signal), isTrue);
+    lights.remove(1);
+    expect(lights.isGateOpen(signal), isFalse);
+    for (final n in [8, 11, 31]) {
+      final session = GameSession(levels[n - 1]);
+      final rule = session.level.rule!;
+      final ids = [rule.car!, if (rule.secondCar case final other?) other];
+      for (final id in ids) {
+        expect(session.canDrag(id), isFalse);
+        expect(session.useMagicWand(id).rejected, isTrue);
+      }
+      for (var i = 0; i < rule.count; i++) {
+        session.useMagicWand(
+          session.snapshot.cars.firstWhere((c) => !ids.contains(c.id)).id,
+        );
+      }
+      final saved = GameSession.fromJson(session.level, session.toJson());
+      for (final id in ids) {
+        expect(saved.canDrag(id), isTrue);
+      }
+    }
+  });
+  test('B5 çözümündeki gerçek geçişler altın toplar', () {
+    final level = levels[4];
+    final solved = const Solver().solve(TrafficBoard(level))!;
+    final session = _playSolution(level, solved);
+    expect(session.collectedGold, isNotEmpty);
+    expect(level.rule!.cells, containsAll(session.collectedGold));
+  });
+  test('Aynı altın iki kez toplanmaz ve kayıtla korunur', () {
+    final b = TrafficBoard(levels[4]);
+    final target = b.level.rule!.cells.first;
+    b.collect(target);
+    b.collect(target);
+    expect(b.collected, {target});
+    final restored = TrafficBoard(b.level)..restore(b.toJson());
+    expect(restored.collected, {target});
+    expect(TrafficBoard(b.level).collected, isEmpty);
+  });
   test('SeededRandom: aynı tohum aynı dizi (mulberry32)', () {
     final a = SeededRandom(1);
     expect(a.nextUint32(), 2693262067);

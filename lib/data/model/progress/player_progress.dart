@@ -22,6 +22,7 @@ class PlayerProgress extends Equatable implements BaseModel<PlayerProgress> {
     this.tutorialSeen = false,
     this.finaleShown = false,
     this.renewedBuildingIds = const [],
+    this.unlimitedUntil = 0,
     this.lives = 5,
     this.livesUpdatedAtMs = 0,
   });
@@ -66,6 +67,7 @@ class PlayerProgress extends Equatable implements BaseModel<PlayerProgress> {
 
   /// Can sayısı (en fazla 5); yenilenme [livesUpdatedAtMs]'den hesaplanır.
   final int lives;
+  final int unlimitedUntil;
 
   /// Can yenilenme saatinin başladığı an (epoch ms); 0 = dolu.
   final int livesUpdatedAtMs;
@@ -84,6 +86,7 @@ class PlayerProgress extends Equatable implements BaseModel<PlayerProgress> {
     bool? tutorialSeen,
     bool? finaleShown,
     List<String>? renewedBuildingIds,
+    int? unlimitedUntil,
     int? lives,
     int? livesUpdatedAtMs,
   }) => PlayerProgress(
@@ -100,6 +103,7 @@ class PlayerProgress extends Equatable implements BaseModel<PlayerProgress> {
     tutorialSeen: tutorialSeen ?? this.tutorialSeen,
     finaleShown: finaleShown ?? this.finaleShown,
     renewedBuildingIds: renewedBuildingIds ?? this.renewedBuildingIds,
+    unlimitedUntil: unlimitedUntil ?? this.unlimitedUntil,
     lives: lives ?? this.lives,
     livesUpdatedAtMs: livesUpdatedAtMs ?? this.livesUpdatedAtMs,
   );
@@ -127,6 +131,7 @@ class PlayerProgress extends Equatable implements BaseModel<PlayerProgress> {
     finaleShown,
     renewedBuildingIds,
     lives,
+    unlimitedUntil,
     livesUpdatedAtMs,
   ];
 }
