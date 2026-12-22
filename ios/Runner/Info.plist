@@ -36,7 +36,7 @@
 		<true/>
 	</dict>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>İzin verirsen sana daha ilgili reklamlar gösterilir. İzin vermesen de oyun aynı şekilde çalışır ve reklam sayısı değişmez.</string>
+	<string>İzin verirsen sana daha ilgili reklamlar gösterilir. İzin vermesen de oyun aynı şekilde çalışır; oyun izne göre daha fazla reklam göstermez.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict><key>SKAdNetworkIdentifier</key><string>cstr6suwn9.skadnetwork</string></dict>

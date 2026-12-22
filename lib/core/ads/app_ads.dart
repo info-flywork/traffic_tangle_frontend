@@ -7,6 +7,13 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:traffic_tangle/core/ads/interstitial_pacing.dart';
 import 'package:traffic_tangle/core/utils/constants/string_constants.dart';
 
+/// Reklam yükleme: başarılıysa [onLoaded], değilse hata mesajıyla [onFailed].
+typedef AdLoad<T> =
+    void Function(
+      void Function(T ad) onLoaded,
+      void Function(String message) onFailed,
+    );
+
 /// AdMob: ödüllü ve geçiş reklamları (Block Knock'taki AppAds örnek alındı).
 ///
 /// Açılış sırası: UMP rıza formu (AB / İngiltere / İsviçre) → iOS takip izni
@@ -14,7 +21,39 @@ import 'package:traffic_tangle/core/utils/constants/string_constants.dart';
 /// derlemede Google test kimlikleri, yalnız release derlemede gerçek
 /// kimlikler kullanılır. Mock modunda ve testlerde reklam yoktur.
 class AppAds {
-  AppAds._();
+  AppAds._({
+    Future<bool> Function()? canRequestAds,
+    Future<Object?> Function()? initializeSdk,
+    AdLoad<RewardedAd>? loadRewarded,
+    AdLoad<InterstitialAd>? loadInterstitial,
+    InterstitialPacing? pacing,
+    bool Function()? adFree,
+  }) : _adFree = adFree ?? (() => false),
+       // SDK tekil nesnelerine yalnız çağrı anında dokunulur (testlerde yok)
+       _canRequestAds =
+           canRequestAds ?? (() => ConsentInformation.instance.canRequestAds()),
+       _initializeSdk =
+           initializeSdk ?? (() => MobileAds.instance.initialize()),
+       _loadRewardedAd = loadRewarded ?? _sdkLoadRewarded,
+       _loadInterstitialAd = loadInterstitial ?? _sdkLoadInterstitial,
+       pacing = pacing ?? InterstitialPacing();
+
+  /// Testler için: SDK çağrıları sahte fonksiyonlarla değiştirilir.
+  @visibleForTesting
+  AppAds.forTesting({
+    required Future<bool> Function() canRequestAds,
+    required AdLoad<RewardedAd> loadRewarded,
+    required AdLoad<InterstitialAd> loadInterstitial,
+    InterstitialPacing? pacing,
+    bool Function()? adFree,
+  }) : this._(
+         canRequestAds: canRequestAds,
+         initializeSdk: () async => null,
+         loadRewarded: loadRewarded,
+         loadInterstitial: loadInterstitial,
+         pacing: pacing,
+         adFree: adFree,
+       );
 
   static final AppAds instance = AppAds._();
 
@@ -48,14 +87,59 @@ class AppAds {
             ? 'ca-app-pub-4582165392746789/9647998411'
             : 'ca-app-pub-3940256099942544/1033173712');
 
+  static void _sdkLoadRewarded(
+    void Function(RewardedAd ad) onLoaded,
+    void Function(String message) onFailed,
+  ) {
+    unawaited(
+      RewardedAd.load(
+        adUnitId: _rewardedId,
+        request: const AdRequest(),
+        rewardedAdLoadCallback: RewardedAdLoadCallback(
+          onAdLoaded: onLoaded,
+          onAdFailedToLoad: (error) => onFailed(error.message),
+        ),
+      ),
+    );
+  }
+
+  static void _sdkLoadInterstitial(
+    void Function(InterstitialAd ad) onLoaded,
+    void Function(String message) onFailed,
+  ) {
+    unawaited(
+      InterstitialAd.load(
+        adUnitId: _interstitialId,
+        request: const AdRequest(),
+        adLoadCallback: InterstitialAdLoadCallback(
+          onAdLoaded: onLoaded,
+          onAdFailedToLoad: (error) => onFailed(error.message),
+        ),
+      ),
+    );
+  }
+
+  final Future<bool> Function() _canRequestAds;
+  final Future<Object?> Function() _initializeSdk;
+  final AdLoad<RewardedAd> _loadRewardedAd;
+  final AdLoad<InterstitialAd> _loadInterstitialAd;
+
   /// Geçiş reklamı sıklık kuralı (6. bölümden itibaren, 3 bölüm + 3 dk).
-  final InterstitialPacing pacing = InterstitialPacing();
+  final InterstitialPacing pacing;
 
   /// Reklamsız paket alındı mı (main'de NoAdsStore'a bağlanır).
-  bool Function() _adFree = () => false;
+  bool Function() _adFree;
 
   bool _started = false;
-  bool _ready = false;
+  bool _initialized = false;
+
+  /// Rıza reklam istemeye izin veriyor mu ([applyConsent] ile yenilenir).
+  bool _allowed = false;
+
+  /// Rıza geri alınınca artar; eski isteklerden sonradan gelen reklam atılır.
+  int _generation = 0;
+
+  bool get _ready => _initialized && _allowed;
   RewardedAd? _rewarded;
   InterstitialAd? _interstitial;
   bool _loadingRewarded = false;
@@ -75,18 +159,39 @@ class AppAds {
     try {
       await _gatherConsent();
       if (Platform.isIOS) await _requestTracking();
-      if (!await ConsentInformation.instance.canRequestAds()) return;
-      await _initialize();
+      await applyConsent();
     } on Object catch (e) {
       debugPrint('reklam başlatılamadı: $e');
     }
   }
 
-  Future<void> _initialize() async {
-    await MobileAds.instance.initialize();
-    _ready = true;
+  /// Rızayı yeniden okur (açılışta ve gizlilik formu kapanınca). İzin varsa
+  /// SDK başlar ve reklamlar yüklenir; yoksa yüklü reklamlar atılır, yeni
+  /// yükleme yapılmaz ve "Reklam izle" düğmesi gizlenir.
+  Future<void> applyConsent() async {
+    if (!await _canRequestAds()) {
+      _revoke();
+      return;
+    }
+    _allowed = true;
+    if (!_initialized) {
+      await _initializeSdk();
+      _initialized = true;
+    }
     _loadRewarded();
     _loadInterstitial();
+  }
+
+  void _revoke() {
+    _allowed = false;
+    _generation++;
+    _loadingRewarded = false;
+    _loadingInterstitial = false;
+    unawaited(_rewarded?.dispose());
+    unawaited(_interstitial?.dispose());
+    _rewarded = null;
+    _interstitial = null;
+    rewardedReady.value = false;
   }
 
   Future<void> _gatherConsent() async {
@@ -138,10 +243,8 @@ class AppAds {
     });
     await done.future;
     await _refreshPrivacyOptions();
-    // rıza yeni verildiyse reklamlar şimdi başlar
-    if (!_ready && await ConsentInformation.instance.canRequestAds()) {
-      await _initialize();
-    }
+    // rıza verildiyse reklamlar başlar, geri alındıysa durur
+    await applyConsent();
   }
 
   // --- ödüllü ---
@@ -149,24 +252,25 @@ class AppAds {
   void _loadRewarded() {
     if (!_ready || _rewarded != null || _loadingRewarded) return;
     _loadingRewarded = true;
-    unawaited(
-      RewardedAd.load(
-        adUnitId: _rewardedId,
-        request: const AdRequest(),
-        rewardedAdLoadCallback: RewardedAdLoadCallback(
-          onAdLoaded: (ad) {
-            _loadingRewarded = false;
-            _rewarded = ad;
-            rewardedReady.value = true;
-          },
-          onAdFailedToLoad: (error) {
-            _loadingRewarded = false;
-            debugPrint('ödüllü reklam yüklenemedi: ${error.message}');
-            // bir süre sonra yeniden dene
-            Timer(const Duration(seconds: 30), _loadRewarded);
-          },
-        ),
-      ),
+    final generation = _generation;
+    _loadRewardedAd(
+      (ad) {
+        if (generation != _generation) {
+          // rıza bu arada geri alındı
+          unawaited(ad.dispose());
+          return;
+        }
+        _loadingRewarded = false;
+        _rewarded = ad;
+        rewardedReady.value = true;
+      },
+      (message) {
+        if (generation != _generation) return;
+        _loadingRewarded = false;
+        debugPrint('ödüllü reklam yüklenemedi: $message');
+        // bir süre sonra yeniden dene
+        Timer(const Duration(seconds: 30), _loadRewarded);
+      },
     );
   }
 
@@ -202,22 +306,22 @@ class AppAds {
   void _loadInterstitial() {
     if (!_ready || _interstitial != null || _loadingInterstitial) return;
     _loadingInterstitial = true;
-    unawaited(
-      InterstitialAd.load(
-        adUnitId: _interstitialId,
-        request: const AdRequest(),
-        adLoadCallback: InterstitialAdLoadCallback(
-          onAdLoaded: (ad) {
-            _loadingInterstitial = false;
-            _interstitial = ad;
-          },
-          onAdFailedToLoad: (error) {
-            _loadingInterstitial = false;
-            debugPrint('geçiş reklamı yüklenemedi: ${error.message}');
-            Timer(const Duration(seconds: 60), _loadInterstitial);
-          },
-        ),
-      ),
+    final generation = _generation;
+    _loadInterstitialAd(
+      (ad) {
+        if (generation != _generation) {
+          unawaited(ad.dispose());
+          return;
+        }
+        _loadingInterstitial = false;
+        _interstitial = ad;
+      },
+      (message) {
+        if (generation != _generation) return;
+        _loadingInterstitial = false;
+        debugPrint('geçiş reklamı yüklenemedi: $message');
+        Timer(const Duration(seconds: 60), _loadInterstitial);
+      },
     );
   }
 
@@ -238,16 +342,18 @@ class AppAds {
     _interstitial = null;
     final closed = Completer<void>();
     ad.fullScreenContentCallback = FullScreenContentCallback(
+      // sayaç yalnız reklam gerçekten ekrana gelince sıfırlanır
+      onAdShowedFullScreenContent: (_) => pacing.markShown(),
       onAdDismissedFullScreenContent: (ad) {
         unawaited(ad.dispose());
         if (!closed.isCompleted) closed.complete();
       },
       onAdFailedToShowFullScreenContent: (ad, error) {
+        debugPrint('geçiş reklamı gösterilemedi: ${error.message}');
         unawaited(ad.dispose());
         if (!closed.isCompleted) closed.complete();
       },
     );
-    pacing.markShown();
     await ad.show();
     await closed.future;
     _loadInterstitial();
