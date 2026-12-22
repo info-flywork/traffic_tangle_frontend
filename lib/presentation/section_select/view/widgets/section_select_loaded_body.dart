@@ -119,7 +119,7 @@ class _LevelPathState extends State<_LevelPath> {
         controller: _controller,
         reverse: true,
         itemExtent: _extent,
-        padding: const EdgeInsets.only(top: 60),
+        padding: const EdgeInsets.only(top: 90),
         // Son bölümün üstünde "devamı gelecek" gizemli düğüm.
         itemCount: s.totalLevels + 1,
         itemBuilder: (context, i) {
@@ -149,8 +149,9 @@ class _LevelPathState extends State<_LevelPath> {
                 ),
               Transform.translate(
                 offset: Offset(x(level), 0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
+                child: Stack(
+                  alignment: Alignment.topCenter,
+                  clipBehavior: Clip.none,
                   children: [
                     _LevelNode(
                       level: level,
@@ -158,10 +159,14 @@ class _LevelPathState extends State<_LevelPath> {
                       mystery: mystery,
                       onTap: mystery ? null : () => widget.onLevelTap(level),
                     ),
+                    // Yol düğüme alttan bağlanır; yazı üstte durur.
                     if (mystery)
-                      Text(
-                        LocaleKeys.store_coming_soon.tr(),
-                        style: AppCleanText.heavy(13),
+                      Positioned(
+                        top: -8,
+                        child: Text(
+                          LocaleKeys.store_coming_soon.tr(),
+                          style: AppCleanText.heavy(13),
+                        ),
                       ),
                   ],
                 ),

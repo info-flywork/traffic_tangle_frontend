@@ -28,18 +28,24 @@ void main() {
     const result = LevelResult(
       levelNumber: 200,
       movesUsed: 20,
-      coinBalance: 400,
+      coinBalance: 1405,
       kind: ResultKind.finale,
       finaleBonus: 1000,
     );
     final state = LevelCompleteReady(
       result: result,
-      previousBalance: result.coinBalance,
+      previousBalance: result.coinBalance - 1005,
     );
     whenListen(
       bloc,
       Stream<LevelCompleteState>.value(state),
       initialState: state,
+    );
+    // Altınlar uçarken değil, sayım bittiğindeki hal çekilir.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(
+      tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
     );
     await pumpGolden(
       tester,

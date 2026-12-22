@@ -309,9 +309,10 @@ class _SettingsRow extends StatelessWidget {
                 )
               else ...[
                 if (value != null)
-                  Flexible(
+                  Expanded(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
                       child: Text(
                         value!,
                         style: AppCleanText.heavy(

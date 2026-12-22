@@ -35,12 +35,18 @@ void main() {
     );
     final state = LevelCompleteReady(
       result: result,
-      previousBalance: result.coinBalance,
+      previousBalance: result.coinBalance - 505,
     );
     whenListen(
       bloc,
       Stream<LevelCompleteState>.value(state),
       initialState: state,
+    );
+    // Altınlar uçarken değil, sayım bittiğindeki hal çekilir.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(
+      tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
     );
     await pumpGolden(
       tester,
