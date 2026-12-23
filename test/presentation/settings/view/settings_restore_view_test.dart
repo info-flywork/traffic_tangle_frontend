@@ -36,8 +36,8 @@ class _MockRepo extends Mock implements SettingsRepository {}
 class _MockPurchases extends Mock implements PurchaseService {}
 
 /// Ekranda görünen mesajı uçtan uca dener: satıra dokun → mağaza cevabı →
-/// bildirim yazısı. Çeviri yüklenmediği için yazı anahtar olarak görünür
-/// (örn. `settings.restore_success`); anahtarların karşılığı en.json'dadır.
+/// bildirim yazısı. Türkçe çeviriler en.json dosyasından yüklenir ve ekrandaki
+/// gerçek cümleler doğrulanır.
 void main() {
   late _MockRepo repo;
   late _MockPurchases purchases;
@@ -106,20 +106,25 @@ void main() {
 
   Future<void> drain(WidgetTester t) => t.pump(const Duration(seconds: 6));
 
-  testWidgets('başarı: "geri yüklendi" yazısı çıkar, "yakında" çıkmaz', (
-    t,
-  ) async {
-    when(
-      () => purchases.restoreProducts(),
-    ).thenAnswer((_) async => {'tt_no_ads_v1'});
-    await pumpAndTapRestore(t);
-    expect(find.text(okMsg), findsOneWidget);
-    expect(find.text(noneMsg), findsNothing);
-    expect(find.text(failMsg), findsNothing);
-    expect(find.text('Yakında'), findsNothing);
-    expect(noAds.isActive, isTrue);
-    await drain(t);
-  });
+  for (final id in ['tt_no_ads_v1', 'tt_no_ads_plus_v1']) {
+    testWidgets(
+      'başarı ($id): "geri yüklendi" yazısı çıkar, "yakında" çıkmaz',
+      (
+        t,
+      ) async {
+        when(
+          () => purchases.restoreProducts(),
+        ).thenAnswer((_) async => {id});
+        await pumpAndTapRestore(t);
+        expect(find.text(okMsg), findsOneWidget);
+        expect(find.text(noneMsg), findsNothing);
+        expect(find.text(failMsg), findsNothing);
+        expect(find.text('Yakında'), findsNothing);
+        expect(noAds.isActive, isTrue);
+        await drain(t);
+      },
+    );
+  }
 
   testWidgets('boş: "bulunamadı" yazısı çıkar', (t) async {
     when(() => purchases.restoreProducts()).thenAnswer((_) async => <String>{});
