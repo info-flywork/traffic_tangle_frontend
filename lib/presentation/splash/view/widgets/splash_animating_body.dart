@@ -1,10 +1,14 @@
 part of '../splash_view.dart';
 
-/// 'flywork' daktilo animasyonu (~2 sn, harf harf). Dokunarak geçilmez.
+/// 'flywork' zıplama animasyonu (Figma `01-01-splash (bounce)`): harfler
+/// soldan sağa sırayla alttan zıplayarak gelir (1,1 sn), kalan sürede yazı
+/// durur. Dokunarak geçilmez.
 class SplashAnimatingBody extends StatefulWidget {
-  const SplashAnimatingBody({super.key, this.animate = true});
+  const SplashAnimatingBody({super.key}) : animate = true;
 
-  /// false ise yazı tam görünür (Ready durumu / durağan kare).
+  /// Yazı tam görünür (Ready durumu / durağan kare).
+  const SplashAnimatingBody.ready({super.key}) : animate = false;
+
   final bool animate;
 
   @override
@@ -13,12 +17,18 @@ class SplashAnimatingBody extends StatefulWidget {
 
 class _SplashAnimatingBodyState extends State<SplashAnimatingBody>
     with SingleTickerProviderStateMixin {
-  static const Duration _typingDuration = Duration(milliseconds: 2000);
+  /// Figma zaman çizelgesi: 2 sn.
+  static const Duration _duration = Duration(milliseconds: 2000);
+
+  /// Figma'daki yazı yerine oturtur: çerçeve ortanın 9 px altında, 8 px satır
+  /// boşluğu farkı; yatayda son harfin eksi harf aralığının yarısı.
+  static const Offset _textOffset = Offset(1.6, 17);
 
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: _typingDuration,
+    duration: _duration,
   );
+  _SplashLogo? _logo;
 
   @override
   void initState() {
@@ -36,53 +46,32 @@ class _SplashAnimatingBodyState extends State<SplashAnimatingBody>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final text = LocaleKeys.splash_brand_name.tr();
+    if (_logo?.text == text) return;
+    _logo?.dispose();
+    _logo = _SplashLogo(text);
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
+    _logo?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final text = LocaleKeys.splash_brand_name.tr();
-    final style = AppTextStyles.display64Regular.copyWith(
-      color: ColorName.colorTextPrimary,
-      letterSpacing: -3.2,
-    );
-    return ColoredBox(
-      color: ColorName.colorBgScreen,
-      child: SafeArea(
-        bottom: false,
-        child: AppFitBody(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 2, 16, 34),
-            child: Center(
-              child: AnimatedBuilder(
-                animation: _controller,
-                builder: (context, _) {
-                  final shown = (_controller.value * text.length).ceil().clamp(
-                    0,
-                    text.length,
-                  );
-                  // Tam metin yer ayırır; yazılmamış harfler saydam
-                  // (kayma yok).
-                  return Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(text: text.substring(0, shown)),
-                        TextSpan(
-                          text: text.substring(shown),
-                          style: TextStyle(
-                            color: ColorName.colorWhite.withValues(alpha: 0),
-                          ),
-                        ),
-                      ],
-                    ),
-                    style: style,
-                    maxLines: 1,
-                  );
-                },
-              ),
-            ),
+    final logo = _logo!;
+    return Center(
+      child: Transform.translate(
+        offset: _textOffset,
+        child: Semantics(
+          label: logo.text,
+          child: CustomPaint(
+            size: logo.size,
+            painter: _SplashLogoPainter(logo, _controller, _duration),
           ),
         ),
       ),

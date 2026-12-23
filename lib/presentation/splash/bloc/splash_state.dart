@@ -12,7 +12,7 @@ final class SplashInitial extends SplashState {
   const SplashInitial();
 }
 
-/// Daktilo animasyonu sürüyor; kayıt ve ayarlar arka planda yükleniyor.
+/// Yazı animasyonu sürüyor; kayıt ve ayarlar arka planda yükleniyor.
 final class SplashAnimating extends SplashState {
   const SplashAnimating();
 }
