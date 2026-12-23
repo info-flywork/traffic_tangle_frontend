@@ -43,7 +43,6 @@ class StoreBloc extends Bloc<StoreEvent, StoreState> {
       StoreCatalog.starterPack.id,
       for (final p in StoreCatalog.bundles) p.id,
       for (final p in StoreCatalog.goldPacks) p.id,
-      for (final p in StoreCatalog.coinPacks) p.id,
     ];
     final prices = await _purchases.productPrices(ids);
     if (!isClosed && prices.isNotEmpty) add(StorePricesLoaded(prices));

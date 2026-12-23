@@ -94,10 +94,10 @@ class _BundleTile extends StatelessWidget {
               7,
               const Color(0xFF106629),
             ),
-            child: _word(value, 12),
+            child: _word(value, 16),
           )
         else
-          _word(value, 15, edge: const Color(0xFF703A23)),
+          _word(value, 21, edge: const Color(0xFF703A23)),
       ],
     ),
   );
@@ -154,7 +154,7 @@ class _BundleTile extends StatelessWidget {
                         ),
                         _word(
                           _thousands(p.coins),
-                          18,
+                          24,
                           edge: const Color(0xFFAA5006),
                         ),
                         const SizedBox(height: 7),
@@ -190,12 +190,12 @@ class _BundleTile extends StatelessWidget {
                                         ),
                                         _word(
                                           _thousands(p.coins),
-                                          16,
+                                          22,
                                           edge: const Color(0xFF96470A),
                                         ),
                                         _word(
                                           '+${_thousands(p.bonus)}',
-                                          13,
+                                          18,
                                           ink: const Color(0xFFFFE757),
                                           edge: const Color(0xFF955010),
                                         ),
@@ -258,15 +258,24 @@ class _BundleTile extends StatelessWidget {
                         Row(
                           children: [
                             if (solo)
-                              Assets.images.imgStoreNoads.image(
-                                height: 47,
-                                width: 47,
+                              Padding(
+                                padding: const EdgeInsets.only(right: 8),
+                                child: Assets.images.imgStoreNoads.image(
+                                  height: 62,
+                                  width: 62,
+                                ),
                               ),
                             Expanded(
                               flex: 6,
                               child: Align(
                                 alignment: Alignment.centerLeft,
-                                child: _word(p.title, 22),
+                                // Tek satıra sığmayan ad iki satıra bölünür;
+                                // küçülmesin.
+                                child: _word(
+                                  p.title,
+                                  solo ? 27 : 29,
+                                  wrapWidth: solo ? 170 : null,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 6),

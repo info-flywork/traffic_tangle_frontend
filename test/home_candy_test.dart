@@ -31,6 +31,14 @@ void main() {
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
     expect(t.widget<AppTabBar>(find.byType(AppTabBar)).active, AppTab.home);
+    // Geçilmiş bölümler görünmez; yol oynanacak bölümden başlar.
+    for (final past in ['120', '121', '122']) {
+      expect(find.text(past), findsNothing);
+    }
+    expect(find.text('124'), findsOneWidget);
+    await t.drag(find.byType(ListView), const Offset(0, -600));
+    await t.pumpAndSettle();
+    expect(find.text('122'), findsNothing);
     await t.tap(find.text('123'));
     await t.pumpAndSettle();
     await t.tap(find.byIcon(Icons.play_arrow_rounded).last);

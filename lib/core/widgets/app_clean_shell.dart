@@ -37,11 +37,15 @@ class AppCleanShell extends StatelessWidget {
     required this.active,
     required this.child,
     this.onPlay,
+    this.scrim,
     super.key,
   });
 
   final AppTab active;
   final Widget child;
+
+  /// Arka planı karartan örtü (pencere gösteren ekranlar).
+  final Color? scrim;
 
   /// Ana sayfa sekmesi etkinken "BAŞLA" dokunuşu (sıradaki bölüm).
   final VoidCallback? onPlay;
@@ -59,6 +63,7 @@ class AppCleanShell extends StatelessWidget {
                   : 1,
             ).image(fit: BoxFit.cover),
           ),
+          if (scrim != null) Positioned.fill(child: ColoredBox(color: scrim!)),
           Column(
             children: [
               Expanded(child: child),

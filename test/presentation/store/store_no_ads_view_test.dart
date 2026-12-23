@@ -54,7 +54,6 @@ void main() {
     final all = [
       ...StoreCatalog.bundles,
       ...StoreCatalog.goldPacks,
-      ...StoreCatalog.coinPacks,
     ];
     when(() => purchases.productPrices(any())).thenAnswer(
       (_) async => {

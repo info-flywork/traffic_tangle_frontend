@@ -76,7 +76,8 @@ class SectionSelectLoadedBody extends StatelessWidget {
   }
 }
 
-/// Aşağıdan yukarı kıvrımlı bölüm yolu; açılışta oynanacak bölüm görünür.
+/// Aşağıdan yukarı kıvrımlı bölüm yolu. En altta oynanacak bölüm durur,
+/// üstünde sıradakiler; geçilmiş bölümler hiç gösterilmez.
 class _LevelPath extends StatefulWidget {
   const _LevelPath({required this.state, required this.onLevelTap});
 
@@ -92,9 +93,20 @@ class _LevelPathState extends State<_LevelPath> {
   static const double _gap = 23;
   static const double _extent = _node + _gap;
 
-  late final ScrollController _controller = ScrollController(
-    initialScrollOffset: math.max(0, (widget.state.currentLevel - 2) * _extent),
-  );
+  /// Oynanacak bölüm yolun başında, diğerlerinden büyük durur.
+  static const double _currentScale = 1.35;
+
+  final ScrollController _controller = ScrollController();
+
+  @override
+  void didUpdateWidget(_LevelPath old) {
+    super.didUpdateWidget(old);
+    // Bölüm geçilince yol yeni bölümden başlar.
+    if (old.state.currentLevel != widget.state.currentLevel &&
+        _controller.hasClients) {
+      _controller.jumpTo(0);
+    }
+  }
 
   @override
   void dispose() {
@@ -119,11 +131,11 @@ class _LevelPathState extends State<_LevelPath> {
         controller: _controller,
         reverse: true,
         itemExtent: _extent,
-        padding: const EdgeInsets.only(top: 90),
+        padding: const EdgeInsets.only(top: 90, bottom: 34),
         // Son bölümün üstünde "devamı gelecek" gizemli düğüm.
-        itemCount: s.totalLevels + 1,
+        itemCount: s.totalLevels - current + 2,
         itemBuilder: (context, i) {
-          final level = i + 1;
+          final level = current + i;
           final mystery = level > s.totalLevels;
           final status = mystery
               ? LevelTileStatus.locked
@@ -131,7 +143,8 @@ class _LevelPathState extends State<_LevelPath> {
               ? null
               : s.statusOf(level);
           final dx = math.min(70.0, MediaQuery.sizeOf(context).width * 0.18);
-          double x(int n) => [0.0, dx, 0.0, -dx][(n - 1) % 4];
+          // Yol her zaman ortadan (oynanacak bölümden) başlar.
+          double x(int n) => [0.0, dx, 0.0, -dx][(n - current) % 4];
           return Stack(
             alignment: Alignment.topCenter,
             clipBehavior: Clip.none,
@@ -143,7 +156,7 @@ class _LevelPathState extends State<_LevelPath> {
                   width: 2 * dx + 8,
                   child: IgnorePointer(
                     child: CustomPaint(
-                      painter: _Road(x(level), x(level + 1), level < current),
+                      painter: _Road(x(level), x(level + 1)),
                     ),
                   ),
                 ),
@@ -153,11 +166,14 @@ class _LevelPathState extends State<_LevelPath> {
                   alignment: Alignment.topCenter,
                   clipBehavior: Clip.none,
                   children: [
-                    _LevelNode(
-                      level: level,
-                      status: status,
-                      mystery: mystery,
-                      onTap: mystery ? null : () => widget.onLevelTap(level),
+                    Transform.scale(
+                      scale: status == null ? _currentScale : 1,
+                      child: _LevelNode(
+                        level: level,
+                        status: status,
+                        mystery: mystery,
+                        onTap: mystery ? null : () => widget.onLevelTap(level),
+                      ),
                     ),
                     // Yol düğüme alttan bağlanır; yazı üstte durur.
                     if (mystery)
@@ -186,10 +202,9 @@ List<Shadow> _outline(Color color) => [
 ];
 
 class _Road extends CustomPainter {
-  const _Road(this.start, this.end, this.done);
+  const _Road(this.start, this.end);
   final double start;
   final double end;
-  final bool done;
   @override
   void paint(Canvas canvas, Size size) {
     final a = size.width / 2 + start, b = size.width / 2 + end, h = size.height;
@@ -205,8 +220,8 @@ class _Road extends CustomPainter {
     }
 
     line(25, const Color(0x5520106D));
-    line(21, done ? const Color(0xFFFFDC89) : const Color(0xFFAAA4EF));
-    line(16, done ? const Color(0xFFDA8423) : const Color(0xFF49489D));
+    line(21, const Color(0xFFAAA4EF));
+    line(16, const Color(0xFF49489D));
     final m = path.computeMetrics().first;
     paint
       ..strokeWidth = 3
@@ -218,8 +233,7 @@ class _Road extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Road old) =>
-      start != old.start || end != old.end || done != old.done;
+  bool shouldRepaint(_Road old) => start != old.start || end != old.end;
 }
 
 class _LevelNode extends StatelessWidget {

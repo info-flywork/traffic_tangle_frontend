@@ -9,18 +9,10 @@ class SettingsSkeletonBody extends StatelessWidget {
     return const ColoredBox(
       color: Color(0xFF3A3FD8),
       child: AppSkeleton(
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(16, 54, 16, 34),
-          child: Column(
-            spacing: 16,
-            children: [
-              AppSkeletonBox(width: 150, height: 44, radius: 22),
-              Spacer(),
-              AppSkeletonBox(width: double.infinity, height: 224, radius: 24),
-              Spacer(),
-              AppSkeletonBox(width: double.infinity, height: 56, radius: 18),
-              AppSkeletonBox(width: double.infinity, height: 56, radius: 18),
-            ],
+        child: Center(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 14),
+            child: AppSkeletonBox(width: 380, height: 540, radius: 32),
           ),
         ),
       ),

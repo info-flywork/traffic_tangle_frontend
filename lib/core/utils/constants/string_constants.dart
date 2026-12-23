@@ -5,6 +5,9 @@ abstract final class StringConstants {
     defaultValue: 'https://fly-work.com/traffictangle/privacy-policy',
   );
 
+  /// Ayarlar > Destek: oyuncunun yazacağı adres.
+  static const String supportEmail = 'support@fly-work.com';
+
   /// API adresi. Varsayılan canlı URL; yerelde denemek için
   /// `--dart-define=BASE_URL=…` verilebilir.
   static String get baseUrl {

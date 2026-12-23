@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:traffic_tangle/core/ads/app_ads.dart';
 import 'package:traffic_tangle/presentation/game/bloc/game_bloc.dart';
 import 'package:traffic_tangle/presentation/game/bloc/game_event.dart';
 import 'package:traffic_tangle/presentation/game/bloc/game_state.dart';
@@ -33,6 +34,21 @@ void main() {
       BlocProvider<GameBloc>.value(value: bloc, child: const GameView()),
     );
     await expectGolden(find.byType(MaterialApp), 'goldens/out_of_moves.png');
+    expectFitsOnePage(tester);
+    expectNoInvisibleBoxes(tester);
+  });
+
+  testWidgets('süre bitti, reklam hazır golden', (tester) async {
+    AppAds.instance.rewardedReady.value = true;
+    addTearDown(() => AppAds.instance.rewardedReady.value = false);
+    final bloc = _MockGameBloc();
+    final state = gameFixture(figmaBoard(), phase: GamePhase.outOfTime);
+    whenListen(bloc, Stream<GameState>.value(state), initialState: state);
+    await pumpGolden(
+      tester,
+      BlocProvider<GameBloc>.value(value: bloc, child: const GameView()),
+    );
+    await expectGolden(find.byType(MaterialApp), 'goldens/out_of_time_ad.png');
     expectFitsOnePage(tester);
     expectNoInvisibleBoxes(tester);
   });

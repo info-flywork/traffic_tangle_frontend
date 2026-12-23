@@ -71,7 +71,7 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       b
         ..add(const SectionSelectLevelTapped(9))
-        ..add(const SectionSelectLevelTapped(2));
+        ..add(const SectionSelectLevelTapped(4));
     },
     skip: 1,
     expect: () => [
@@ -88,5 +88,20 @@ void main() {
       ),
       isA<SectionSelectLoaded>().having((s) => s.nav, 'cleared', isNull),
     ],
+  );
+
+  blocTest<SectionSelectBloc, SectionSelectState>(
+    'geçilmiş bölüm açılmaz',
+    setUp: () => when(
+      () => progress.watchProgress(),
+    ).thenAnswer((_) => Stream.value(_progress)),
+    build: () => SectionSelectBloc(levels, progress),
+    act: (b) async {
+      b.add(const SectionSelectStarted());
+      await Future<void>.delayed(Duration.zero);
+      b.add(const SectionSelectLevelTapped(3));
+    },
+    skip: 1,
+    expect: () => <SectionSelectState>[],
   );
 }

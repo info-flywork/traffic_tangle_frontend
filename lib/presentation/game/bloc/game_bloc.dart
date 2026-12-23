@@ -38,6 +38,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     on<GameMagicWandTapped>(_onWand);
     on<GameCarWanded>(_onCarWanded, transformer: droppable());
     on<GameExtraBought>(_onExtra, transformer: droppable());
+    on<GameExtraEarned>(_onExtraEarned);
     on<GameResumeSavedTapped>(
       (e, emit) =>
           _set(emit, (s) => s.copyWith(phase: GamePhase.playing, saved: null)),
@@ -269,6 +270,15 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     if (s != null && s.phase == GamePhase.outOfTime) {
       emit(_actions.fresh(await _actions.buyExtra(s)));
     }
+  }
+
+  /// Reklamla devam: her denemede bir kez.
+  void _onExtraEarned(GameExtraEarned e, Emitter<GameState> emit) {
+    final s = _ready;
+    if (s == null || s.phase != GamePhase.outOfTime) return;
+    if (s.session.adContinueUsed) return;
+    s.session.markAdContinueUsed();
+    emit(_actions.grantExtra(s));
   }
 
   Future<void> _onTutorialSkipped(

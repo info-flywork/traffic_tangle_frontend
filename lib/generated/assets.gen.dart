@@ -1366,8 +1366,8 @@ class $AssetsSoundsGen {
   /// File path: assets/sounds/low_time.wav
   String get lowTime => 'assets/sounds/low_time.wav';
 
-  /// File path: assets/sounds/music.mp3
-  String get music => 'assets/sounds/music.mp3';
+  /// File path: assets/sounds/music.m4a
+  String get music => 'assets/sounds/music.m4a';
 
   /// File path: assets/sounds/tap.wav
   String get tap => 'assets/sounds/tap.wav';

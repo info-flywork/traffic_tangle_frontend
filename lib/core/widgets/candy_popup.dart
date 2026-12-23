@@ -2,7 +2,8 @@ part of 'app_popup.dart';
 
 enum CandyTheme { pause, timeout, win }
 
-List<Shadow> _candyOutline(Color color) => [
+/// Yazının çevresine koyu kontur.
+List<Shadow> candyOutline(Color color) => [
   for (final x in [-1.2, 1.2])
     for (final y in [-1.1, 1.1]) Shadow(color: color, offset: Offset(x, y)),
   Shadow(color: color, offset: const Offset(0, 2.6), blurRadius: 1.2),
@@ -116,28 +117,7 @@ class CandyCard extends StatelessWidget {
                 Positioned(
                   top: 0,
                   right: 0,
-                  child: Semantics(
-                    button: true,
-                    label: LocaleKeys.common_close.tr(),
-                    child: AppPressable(
-                      onTap: onClose,
-                      scale: .91,
-                      child: Container(
-                        height: 46,
-                        width: 46,
-                        alignment: Alignment.center,
-                        decoration: _jelly(
-                          const Color(0xFFFF3352),
-                          const Color(0xFFA00D39),
-                          24,
-                        ),
-                        child: Assets.icons.icPopupClose.svg(
-                          width: 21,
-                          height: 21,
-                        ),
-                      ),
-                    ),
-                  ),
+                  child: CandyCloseButton(onTap: onClose!),
                 ),
             ],
           ),
@@ -147,30 +127,60 @@ class CandyCard extends StatelessWidget {
   }
 }
 
-BoxDecoration _jelly(Color color, Color base, double radius) => BoxDecoration(
-  borderRadius: BorderRadius.circular(radius),
-  border: Border.all(color: base, width: 1.8),
-  gradient: LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [
-      Color.lerp(color, Colors.white, .83)!,
-      Color.lerp(color, Colors.white, .29)!,
-      color,
-      Color.lerp(color, base, .36)!,
-      base,
-    ],
-    stops: const [0, .1, .47, .91, 1],
-  ),
-  boxShadow: [
-    BoxShadow(color: base, offset: const Offset(0, 3)),
-    const BoxShadow(
-      color: Color(0x470F084C),
-      offset: Offset(0, 6),
-      blurRadius: 5,
+/// Kırmızı yuvarlak kapatma düğmesi.
+class CandyCloseButton extends StatelessWidget {
+  const CandyCloseButton({required this.onTap, super.key});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: LocaleKeys.common_close.tr(),
+    child: AppPressable(
+      onTap: onTap,
+      scale: .91,
+      child: Container(
+        height: 46,
+        width: 46,
+        alignment: Alignment.center,
+        decoration: candyJelly(
+          const Color(0xFFFF3352),
+          const Color(0xFFA00D39),
+          24,
+        ),
+        child: Assets.icons.icPopupClose.svg(width: 21, height: 21),
+      ),
     ),
-  ],
-);
+  );
+}
+
+/// Parlak şeker görünümü (kart düğmeleri, ayarlar ekranı).
+BoxDecoration candyJelly(Color color, Color base, double radius) =>
+    BoxDecoration(
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(color: base, width: 1.8),
+      gradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          Color.lerp(color, Colors.white, .83)!,
+          Color.lerp(color, Colors.white, .29)!,
+          color,
+          Color.lerp(color, base, .36)!,
+          base,
+        ],
+        stops: const [0, .1, .47, .91, 1],
+      ),
+      boxShadow: [
+        BoxShadow(color: base, offset: const Offset(0, 3)),
+        const BoxShadow(
+          color: Color(0x470F084C),
+          offset: Offset(0, 6),
+          blurRadius: 5,
+        ),
+      ],
+    );
 
 class CandyHeader extends StatelessWidget {
   const CandyHeader({
@@ -231,7 +241,7 @@ class CandyHeader extends StatelessWidget {
           height: 1.14,
           fontWeight: FontWeight.w900,
           color: const Color(0xFFFFE352),
-          shadows: _candyOutline(const Color(0xFF8A390F)),
+          shadows: candyOutline(const Color(0xFF8A390F)),
         ),
       ),
       const SizedBox(height: 9),
@@ -298,7 +308,7 @@ class CandyButton extends StatelessWidget {
           height: 54,
           width: double.infinity,
           padding: const EdgeInsets.all(3),
-          decoration: _jelly(fill, base, 19),
+          decoration: candyJelly(fill, base, 19),
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
@@ -325,7 +335,7 @@ class CandyButton extends StatelessWidget {
                         fontSize: 21,
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
-                        shadows: _candyOutline(base),
+                        shadows: candyOutline(base),
                       ),
                     ),
                   ),

@@ -141,6 +141,11 @@ final class GameExtraBought extends GameEvent {
   const GameExtraBought();
 }
 
+/// Reklam sonuna kadar izlendi: aynı ek süre / hamle, altın düşmeden.
+final class GameExtraEarned extends GameEvent {
+  const GameExtraEarned();
+}
+
 final class GameResumeSavedTapped extends GameEvent {
   const GameResumeSavedTapped();
 }

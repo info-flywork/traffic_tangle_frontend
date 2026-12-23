@@ -54,7 +54,10 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
       ).wait;
       _destination = !progress.tutorialSeen
           ? const GameArgs.tutorial()
-          : (saved != null ? GameArgs.resume(saved) : null);
+          // Eski sürümden kalan, geçilmiş bir bölümün kaydı açılmaz.
+          : (saved != null && saved.levelNumber >= progress.highestUnlockedLevel
+                ? GameArgs.resume(saved)
+                : null);
     } on Object {
       // Kayıt okunamadı: takılma, şehre git (ilerleme varsayılanlarla açılır).
       _destination = null;

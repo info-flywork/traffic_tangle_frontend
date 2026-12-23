@@ -62,7 +62,8 @@ class SectionSelectBloc extends Bloc<SectionSelectEvent, SectionSelectState> {
     Emitter<SectionSelectState> emit,
   ) {
     final s = state;
-    if (s is! SectionSelectLoaded) return;
+    // Geçilmiş bölüme geri dönülmez.
+    if (s is! SectionSelectLoaded || event.level < s.currentLevel) return;
     final kind = s.statusOf(event.level) == LevelTileStatus.locked
         ? SectionSelectNavKind.locked
         : SectionSelectNavKind.play;

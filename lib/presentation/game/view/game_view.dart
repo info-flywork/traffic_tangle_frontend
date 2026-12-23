@@ -13,6 +13,7 @@ import 'package:flutter_scene/physics.dart' as fsp;
 import 'package:flutter_scene/scene.dart' as fs;
 import 'package:flutter_scene_rapier/flutter_scene_rapier.dart' as rp;
 import 'package:go_router/go_router.dart';
+import 'package:traffic_tangle/core/ads/app_ads.dart';
 import 'package:traffic_tangle/core/di/injection.dart';
 import 'package:traffic_tangle/core/game/board_geometry.dart';
 import 'package:traffic_tangle/core/game/bus_sprites.dart';

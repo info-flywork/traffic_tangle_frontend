@@ -44,8 +44,36 @@ mixin SettingsViewMixin on State<SettingsView> {
 
   void onVibrationToggle() => _bloc.add(const SettingsVibrationToggled());
 
-  // Uygulamanın tek dili var → cihazın uygulama dil ayarını açar.
-  void onLanguageTap() => AppSettings.openAppSettings().ignore();
+  /// Oyundan açıldıysa oyuna, alt menüden açıldıysa ana sayfaya döner.
+  void onClose() => context.canPop()
+      ? context.pop()
+      : context.go(RoutePaths.sectionSelect.path);
+
+  /// Reklamsız paketler mağazanın en üstünde. Oyundan gelindiyse mağaza üste
+  /// açılır ki oyuna dönüş yolu kaybolmasın.
+  void onRemoveAdsTap() => context.canPop()
+      ? context.push(RoutePaths.store.path).ignore()
+      : context.go(RoutePaths.store.path);
+
+  /// Destek adresine e-posta açar; e-posta uygulaması yoksa adresi gösterir.
+  Future<void> onSupportTap() async {
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        Uri(scheme: 'mailto', path: StringConstants.supportEmail),
+      );
+    } on Object {
+      opened = false;
+    }
+    if (opened || !mounted) return;
+    AppSnackbar.show(
+      context: context,
+      text: LocaleKeys.settings_support_mail_failed.tr(
+        args: [StringConstants.supportEmail],
+      ),
+      type: SnackBarType.info,
+    );
+  }
 
   void onPrivacyTap() => _bloc.add(const SettingsPrivacyTapped());
 

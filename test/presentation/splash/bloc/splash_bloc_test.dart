@@ -4,6 +4,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:traffic_tangle/core/session/player_session.dart';
 import 'package:traffic_tangle/core/sound/sound_manager.dart';
 import 'package:traffic_tangle/data/model/progress/player_progress.dart';
+import 'package:traffic_tangle/data/model/progress/saved_game.dart';
 import 'package:traffic_tangle/data/model/settings/game_settings.dart';
 import 'package:traffic_tangle/data/repository/progress_repository.dart';
 import 'package:traffic_tangle/data/repository/settings_repository.dart';
@@ -66,6 +67,36 @@ void main() {
       ..add(const SplashAnimationFinished()),
     expect: () => [const SplashAnimating(), const SplashReady()],
   );
+
+  for (final (level, opens) in [(6, false), (7, true)]) {
+    blocTest<SplashBloc, SplashState>(
+      'yarım kalan bölüm $level, sıradaki 7: ${opens ? 'açılır' : 'açılmaz'}',
+      build: () {
+        when(() => progress.watchProgress()).thenAnswer(
+          (_) => Stream.value(
+            const PlayerProgress(tutorialSeen: true, highestUnlockedLevel: 7),
+          ),
+        );
+        when(() => progress.getSavedGame()).thenAnswer(
+          (_) async => SavedGame(
+            levelNumber: level,
+            board: const <String, dynamic>{},
+            savedAt: DateTime(2026),
+          ),
+        );
+        return SplashBloc(progress, settings, sound, player);
+      },
+      act: (b) => b
+        ..add(const SplashStarted())
+        ..add(const SplashAnimationFinished()),
+      expect: () => [const SplashAnimating(), isA<SplashReady>()],
+      verify: (b) => expect(
+        (b.state as SplashReady).gameArgs?.levelNumber ??
+            (b.state as SplashReady).gameArgs?.savedGame?.levelNumber,
+        opens ? level : isNull,
+      ),
+    );
+  }
 
   blocTest<SplashBloc, SplashState>(
     'yükleme hatası: şehre düşer',

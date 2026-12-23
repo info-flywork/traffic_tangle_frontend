@@ -38,7 +38,13 @@ enum GameSound {
 class SoundManager {
   SoundManager();
 
-  static const _musicFile = 'music.mp3';
+  /// 6 kez dikişsiz tekrarlanan döngü. Dosya bir es'te başlar ve biter; es,
+  /// iOS oynatıcısının başa sarma beklemesi (~135 ms) kadar kısaltıldı ki
+  /// ritim kaymasın.
+  static const _musicFile = 'music.m4a';
+
+  /// Müzik efektlerin altında, arka planda kalır.
+  static const _musicVolume = 0.14;
 
   final Map<GameSound, AudioPool> _pools = {};
   AudioPlayer? _music;
@@ -124,7 +130,7 @@ class SoundManager {
     try {
       final music = _music = AudioPlayer();
       await music.setReleaseMode(ReleaseMode.loop);
-      await music.setVolume(0.35);
+      await music.setVolume(_musicVolume);
       await music.setSource(AssetSource('sounds/$_musicFile'));
       _musicReady = true;
       _syncMusic();

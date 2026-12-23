@@ -33,20 +33,27 @@ Widget _word(
   double size, {
   Color ink = Colors.white,
   Color edge = const Color(0xFF22205D),
+
+  /// Verilirse yazı bu genişlikte iki satıra bölünebilir.
+  double? wrapWidth,
 }) => FittedBox(
   fit: BoxFit.scaleDown,
-  child: Text(
-    value,
-    maxLines: 1,
-    style: AppCleanText.heavy(size).copyWith(
-      fontWeight: FontWeight.w900,
-      color: ink,
-      shadows: [
-        for (final x in [-0.9, 0.9])
-          for (final y in [-0.7, 1.0])
-            Shadow(color: edge, offset: Offset(x, y)),
-        Shadow(color: edge, offset: const Offset(0, 2.2), blurRadius: 1.2),
-      ],
+  child: ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: wrapWidth ?? double.infinity),
+    child: Text(
+      value,
+      maxLines: wrapWidth == null ? 1 : 2,
+      style: AppCleanText.heavy(size).copyWith(
+        height: wrapWidth == null ? null : 1,
+        fontWeight: FontWeight.w900,
+        color: ink,
+        shadows: [
+          for (final x in [-0.9, 0.9])
+            for (final y in [-0.7, 1.0])
+              Shadow(color: edge, offset: Offset(x, y)),
+          Shadow(color: edge, offset: const Offset(0, 2.2), blurRadius: 1.2),
+        ],
+      ),
     ),
   ),
 );
@@ -321,10 +328,10 @@ class _Price extends StatelessWidget {
               child: _word(
                 text,
                 large
-                    ? 19
+                    ? 24
                     : coin
-                    ? 14
-                    : 16,
+                    ? 17
+                    : 20,
                 edge: const Color(0xFF39720B),
               ),
             ),
@@ -356,7 +363,7 @@ class _BoosterOffer extends StatelessWidget {
           ),
           child: Column(
             children: [
-              _word(_boosterName(booster.type), 12),
+              _word(_boosterName(booster.type), 15),
               SizedBox(
                 height: 61,
                 child: Stack(
@@ -368,7 +375,7 @@ class _BoosterOffer extends StatelessWidget {
                     Positioned(
                       right: 0,
                       bottom: 1,
-                      child: _word('×${booster.quantity}', 15),
+                      child: _word('×${booster.quantity}', 20),
                     ),
                   ],
                 ),
@@ -377,53 +384,6 @@ class _BoosterOffer extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    ),
-  );
-}
-
-class _CoinPack extends StatelessWidget {
-  const _CoinPack({
-    required this.index,
-    required this.product,
-    required this.price,
-    required this.onTap,
-  });
-  final int index;
-  final StoreProduct product;
-  final String price;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) => AppPressable(
-    onTap: onTap,
-    child: Container(
-      padding: const EdgeInsets.fromLTRB(4, 6, 4, 5),
-      decoration: _gloss(
-        const [Color(0xFFFFFEF7), Color(0xFFE2D2BE)],
-        15,
-        const Color(0xFFBA9C81),
-      ),
-      child: Column(
-        children: [
-          SizedBox(
-            height: 18,
-            child: product.badge == null
-                ? null
-                : _word(
-                    (product.badge == StoreBadge.bonus20
-                            ? LocaleKeys.store_badge_bonus
-                            : LocaleKeys.store_badge_best_short)
-                        .tr(),
-                    12,
-                    ink: const Color(0xFFFFDD45),
-                    edge: const Color(0xFF97390C),
-                  ),
-          ),
-          _art(['shop_coin', 'shop_stack', 'shop_pile'][index], 68),
-          _word(_thousands(product.coins), 19, edge: const Color(0xFF9C4606)),
-          const SizedBox(height: 7),
-          _Price(price, coin: false),
-        ],
       ),
     ),
   );

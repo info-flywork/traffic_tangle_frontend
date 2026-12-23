@@ -172,7 +172,7 @@ class GameActions {
     return s.copyWith(snapshot: s.session.snapshot, phase: GamePhase.playing);
   }
 
-  /// +15 saniye ya da (hamle sınırı bittiyse) +5 hamle.
+  /// Altınla +30 saniye ya da (hamle sınırı bittiyse) +5 hamle.
   Future<GameReady> buyExtra(GameReady s) async {
     final moves = s.outOfMoves;
     final price = moves
@@ -189,7 +189,12 @@ class GameActions {
         cardPrice: price,
       );
     }
-    moves ? s.session.addMoves() : s.session.addTime();
+    return grantExtra(s);
+  }
+
+  /// Ek süre / hamleyi verir, aynı tahtada oyunu sürdürür.
+  GameReady grantExtra(GameReady s) {
+    s.outOfMoves ? s.session.addMoves() : s.session.addTime();
     return s.copyWith(
       snapshot: s.session.snapshot,
       phase: GamePhase.playing,

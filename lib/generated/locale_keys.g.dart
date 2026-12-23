@@ -157,6 +157,9 @@ abstract class LocaleKeys {
   static const game_retry = 'game.retry';
   static const game_add_time = 'game.add_time';
   static const game_add_moves = 'game.add_moves';
+  static const game_watch_ad_time = 'game.watch_ad_time';
+  static const game_watch_ad_moves = 'game.watch_ad_moves';
+  static const game_ad_not_finished = 'game.ad_not_finished';
   static const game_booster_locked = 'game.booster_locked';
   static const game = 'game';
   static const section_select_title = 'section_select.title';
@@ -221,6 +224,7 @@ abstract class LocaleKeys {
   static const settings_privacy_label = 'settings.privacy_label';
   static const settings_privacy_options_label =
       'settings.privacy_options_label';
+  static const settings_support_mail_failed = 'settings.support_mail_failed';
   static const settings_restore_success = 'settings.restore_success';
   static const settings_restore_nothing = 'settings.restore_nothing';
   static const settings_restore_failed = 'settings.restore_failed';

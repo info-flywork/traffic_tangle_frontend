@@ -9,7 +9,6 @@ class StoreProduct {
     required this.coins,
     this.freezeTime = 0,
     this.magicWand = 0,
-    this.badge,
     this.colorBox = 0,
     this.unlimitedHours = 0,
     this.removeAds = false,
@@ -23,7 +22,6 @@ class StoreProduct {
   final int coins;
   final int freezeTime;
   final int magicWand;
-  final StoreBadge? badge;
   final int colorBox;
   final int unlimitedHours;
   final bool removeAds;
@@ -40,9 +38,6 @@ class StoreProduct {
     if (colorBox > 0) '$colorBox renk kutusu',
   ].join(' • ');
 }
-
-/// Kart rozeti: "+%20" ya da "EN İYİ".
-enum StoreBadge { bonus20, bestValue }
 
 /// Coin ile satılan güçlendirici paketi (stoğa [quantity] adet eklenir).
 class StoreBooster {
@@ -65,22 +60,6 @@ abstract final class StoreCatalog {
 
   /// Reklamları kaldır (tek seferlik; ödeme bağlanınca etkinleşir).
   static const removeAdsPrice = '₺99,99';
-
-  static const coinPacks = [
-    StoreProduct(id: 'traffic_tangle_500', priceLabel: '₺49,99', coins: 500),
-    StoreProduct(
-      id: 'traffic_tangle_1200',
-      priceLabel: '₺99,99',
-      coins: 1200,
-      badge: StoreBadge.bonus20,
-    ),
-    StoreProduct(
-      id: 'traffic_tangle_3000',
-      priceLabel: '₺199,99',
-      coins: 3000,
-      badge: StoreBadge.bestValue,
-    ),
-  ];
 
   static const bundles = [
     StoreProduct(

@@ -14,7 +14,7 @@ import 'package:traffic_tangle/presentation/store/view/store_view.dart';
 class _Shop extends MockBloc<StoreEvent, StoreState> implements StoreBloc {}
 
 void main() {
-  testWidgets('Dar ekran ve mağazadan gelen üç ürün fiyatı', (t) async {
+  testWidgets('Dar ekran ve mağazadan gelen altın paketi fiyatları', (t) async {
     await t.binding.setSurfaceSize(const Size(320, 568));
     addTearDown(() => t.binding.setSurfaceSize(null));
     final b = _Shop();
@@ -22,7 +22,7 @@ void main() {
       StoreState(
         progress: const PlayerProgress(coins: 1330),
         prices: {
-          for (final p in StoreCatalog.coinPacks) p.id: 'TRY ${p.coins}',
+          for (final p in StoreCatalog.goldPacks) p.id: 'TRY ${p.coins}',
         },
       ),
     );
@@ -43,15 +43,22 @@ void main() {
     expect(find.textContaining('henüz satışta değil'), findsOneWidget);
     await t.tap(find.text('Kapat'));
     await t.pumpAndSettle();
-    await t.scrollUntilVisible(find.text('TRY 500'), 180);
+    await t.scrollUntilVisible(find.text('TRY 1000'), 180);
 
     await t.pumpAndSettle();
-    for (final p in StoreCatalog.coinPacks) {
+    for (final p in StoreCatalog.goldPacks) {
       final button = find.text('TRY ${p.coins}');
+      await t.scrollUntilVisible(button, 180);
+      await t.pumpAndSettle();
       expect(button, findsOneWidget);
       await t.tap(button);
       verify(() => b.add(StoreProductBought(p))).called(1);
     }
+    // Alttaki eski "ALTIN PAKETLERİ" bölümü kaldırıldı.
+    await t.drag(find.byType(ListView), const Offset(0, -2000));
+    await t.pumpAndSettle();
+    expect(find.text('store.section_coins'), findsNothing);
+    expect(find.text('store.section_boosters'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 }

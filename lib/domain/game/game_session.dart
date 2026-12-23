@@ -56,7 +56,8 @@ class GameSession {
     session
       .._movesUsed = json['moves'] as int
       .._bonusMoves = json['bonus_moves'] as int? ?? 0
-      .._lowMovesWarned = json['low_moves_warned'] as bool? ?? false;
+      .._lowMovesWarned = json['low_moves_warned'] as bool? ?? false
+      .._adContinueUsed = json['ad_continue_used'] as bool? ?? false;
     return session;
   }
 
@@ -70,11 +71,18 @@ class GameSession {
   int _movesUsed = 0;
   int _bonusMoves = 0;
   bool _lowMovesWarned = false;
+  bool _adContinueUsed = false;
   SessionStatus _status = SessionStatus.playing;
   GameHint? _hint;
   int? _onlyCar;
 
   int get movesUsed => _movesUsed;
+
+  /// Bu denemede reklam izleyip devam etme hakkı kullanıldı mı (yarım
+  /// kayıttan dönünce de geçerli; yeni oturumda hak yenilenir).
+  bool get adContinueUsed => _adContinueUsed;
+
+  void markAdContinueUsed() => _adContinueUsed = true;
 
   /// Hamle sınırı kaldırıldı: bölümler yalnız süreyle biter (null = sınırsız).
   int? get moveLimit => null;
@@ -441,6 +449,7 @@ class GameSession {
     'moves': _movesUsed,
     'bonus_moves': _bonusMoves,
     'low_moves_warned': _lowMovesWarned,
+    'ad_continue_used': _adContinueUsed,
   };
 
   CarView _carView(int i) {

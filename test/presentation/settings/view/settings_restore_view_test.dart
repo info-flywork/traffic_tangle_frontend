@@ -98,7 +98,7 @@ void main() {
       await t.pump();
     }
     await t.pumpAndSettle();
-    await t.tap(find.text('Satın Alımları Geri Yükle'));
+    await t.tap(find.text('Satın Alımları Geri\u00a0Yükle'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 100));
     await t.pump(const Duration(milliseconds: 500));

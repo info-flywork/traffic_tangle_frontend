@@ -100,41 +100,14 @@ class _StoreViewState extends State<StoreView> with StoreViewMixin {
                                       21,
                                     ),
                                   ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 22),
-                                    child: Row(
-                                      spacing: 6,
-                                      children: [
-                                        for (final b in StoreCatalog.boosters)
-                                          Expanded(
-                                            child: _BoosterOffer(
-                                              booster: b,
-                                              onTap: () => onBoosterTap(b),
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 12),
-                                    child: _word(
-                                      LocaleKeys.store_section_coins.tr(),
-                                      21,
-                                    ),
-                                  ),
                                   Row(
-                                    spacing: 9,
+                                    spacing: 6,
                                     children: [
-                                      for (final (i, p)
-                                          in StoreCatalog.coinPacks.indexed)
+                                      for (final b in StoreCatalog.boosters)
                                         Expanded(
-                                          child: _CoinPack(
-                                            index: i,
-                                            product: p,
-                                            price:
-                                                state.prices[p.id] ??
-                                                p.priceLabel,
-                                            onTap: () => onBuyPack(p),
+                                          child: _BoosterOffer(
+                                            booster: b,
+                                            onTap: () => onBoosterTap(b),
                                           ),
                                         ),
                                     ],

@@ -80,8 +80,11 @@ void main() {
   blocTest<StoreBloc, StoreState>(
     'coin paketi reklamsız bayrağını açmaz',
     build: () => StoreBloc(progress, purchases, noAds: noAds),
-    seed: () => StoreState(progress: progress.current),
-    act: (b) => b.add(StoreProductBought(StoreCatalog.coinPacks.first)),
+    seed: () => StoreState(
+      progress: progress.current,
+      prices: {StoreCatalog.goldPacks.first.id: 'TRY 1000'},
+    ),
+    act: (b) => b.add(StoreProductBought(StoreCatalog.goldPacks.first)),
     verify: (_) => expect(noAds.isActive, isFalse),
   );
 

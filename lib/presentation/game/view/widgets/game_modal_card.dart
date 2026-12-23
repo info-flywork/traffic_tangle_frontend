@@ -7,12 +7,16 @@ class GameModalCard extends StatelessWidget {
     required this.state,
     required this.clock,
     required this.onSettings,
+    this.watchAd,
     super.key,
   });
 
   final GameReady state;
   final LevelClockController clock;
   final VoidCallback onSettings;
+
+  /// Süre bitti kartındaki ödüllü reklam (testte sahte).
+  final Future<bool> Function()? watchAd;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +27,7 @@ class GameModalCard extends StatelessWidget {
       GamePhase.hintNoCoin => _HintNoCoinModal(state: state),
       GamePhase.hintNone => const _HintNoneModal(),
       GamePhase.resumeOffer => _ResumeOfferModal(state: state),
-      _ => _OutOfModal(state: state),
+      _ => _OutOfModal(state: state, watchAd: watchAd),
     };
     // Kapat: duraklat / ipucu kartlarında kartı kapatır, süre bitince şehre
     // döner; devam teklifinde yok (seçim zorunlu).
