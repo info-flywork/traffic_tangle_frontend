@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -65,10 +66,7 @@ void main() {
     when(
       () => purchases.purchaseProduct(any()),
     ).thenAnswer((_) async => ProductPurchaseOutcome.purchased);
-    bloc = StoreBloc(progress, purchases, noAds: noAds);
   });
-
-  tearDown(() => bloc.close());
 
   // Fiyat yüklenince ekranda biten bir animasyon yok (pumpAndSettle bitmez);
   // sabit sayıda kare çizilir.
@@ -78,7 +76,12 @@ void main() {
     }
   }
 
-  Future<void> pumpStore(WidgetTester t) async {
+  Future<void> pumpStore(WidgetTester t, {bool priced = true}) async {
+    // Bloc testin içinde kurulur: setUp'ta kurulursa olayları sahte saatin
+    // dışında kalır ve pump ile ilerlemez.
+    bloc = StoreBloc(progress, purchases, noAds: noAds);
+    // Kapanış beklenmez: abonelik iptali sahte saatte kaldığı için bitmez.
+    addTearDown(() => unawaited(bloc.close()));
     await t.binding.setSurfaceSize(const Size(400, 900));
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(
@@ -88,7 +91,11 @@ void main() {
     );
     bloc.add(const StoreStarted());
     await settle(t);
-    expect(bloc.state.prices, isNotEmpty, reason: 'sahte fiyatlar gelmedi');
+    expect(
+      bloc.state.prices.isNotEmpty,
+      priced,
+      reason: 'sahte fiyatlar beklendiği gibi değil',
+    );
   }
 
   testWidgets('iki reklamsız kart görünür, fiyatlı ve "Yakında" yok', (
@@ -148,7 +155,7 @@ void main() {
     t,
   ) async {
     when(() => purchases.productPrices(any())).thenAnswer((_) async => {});
-    await pumpStore(t);
+    await pumpStore(t, priced: false);
     await t.tap(find.text('Reklamları Kaldır'));
     await settle(t);
     expect(find.textContaining('henüz satışta değil'), findsOneWidget);
